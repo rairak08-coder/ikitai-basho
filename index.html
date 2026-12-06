@@ -219,7 +219,7 @@ footer{color:var(--sub);font-size:13px}
   </div>
   <div class="mcard hview"><h3 class="mh">マイマップ</h3>
     <div class="stat"><b id="bN">0</b><span id="bT">「行ったことがある」を押した国が緑色になります。地図の国を押すとその国のページに移動します。</span></div>
-    <div class="wmap"><svg id="wmap" role="img" aria-label="行ったことがある場所の地図"></svg><div class="pop" id="wpop" hidden></div></div>
+    <div class="wmap"><svg id="wmap" role="img" aria-label="行ったことがある場所の地図"></svg><div class="pop" id="wpop" hidden></div><div class="zc"><button type="button" id="wzi" aria-label="拡大">＋</button><button type="button" id="wzo" aria-label="縮小">－</button><button type="button" id="wzr" aria-label="元の大きさに戻す" hidden>⟲</button></div></div>
     <div class="legend"><span><i style="background:#3fb59a"></i>行ったことがある</span><span><i style="background:#f2b632"></i>行きたい</span><span class="jpw"><i style="background:#ffffff;border:1px solid #999"></i>日本</span><span><i style="background:#2f6fd0"></i>行きたい場所のピン</span><span><i style="background:#2a9a80"></i>行った場所のピン</span></div>
     <div class="blist" id="blist"></div>
     <p class="sync" id="sync"></p>
@@ -476,9 +476,9 @@ function drawMarks(){
   const [cx,cy]=P(c.cc);
   const label=(x,y,tx)=>{const l=x>W*.62;return `<text x="${x+(l?-12:12)}" y="${y+5}" text-anchor="${l?"end":"start"}" font-size="14" font-weight="700" fill="var(--ink)" stroke="var(--seaL)" stroke-width="4" paint-order="stroke">${esc(tx)}</text>`};
   $("#mk").innerHTML=`<path d="${[...Array(10)].map((_,j)=>{const r=j%2?3.6:8.5,a=Math.PI/5*j-Math.PI/2;return (j?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1)}).join("")}Z" fill="#f2b632" stroke="#7a4b00" stroke-width="1.2" stroke-linejoin="round"><title>首都 ${esc(c.cap)}</title></path>
-  ${sp.map(s=>{const on=s.i===hi;return `<g class="pin" data-i="${s.i}" style="cursor:pointer"><circle cx="${s.x}" cy="${s.y}" r="14" fill="transparent"/><circle cx="${s.x}" cy="${s.y}" r="${on?5:3.2}" fill="${on?"#ff5c7a":"#6e1a2b"}" stroke="#fff" stroke-width=".6"/></g>`}).join("")}
+  ${sp.map(s=>{const on=s.i===hi;return `<g class="pin" data-i="${s.i}" style="cursor:pointer"><circle cx="${s.x}" cy="${s.y}" r="14" fill="transparent"/><circle cx="${s.x}" cy="${s.y}" r="${on?4:2.3}" fill="${on?"#ff5c7a":"#6e1a2b"}" stroke="#fff" stroke-width=".4"/></g>`}).join("")}
   ${hi>=0&&sp[hi]?label(sp[hi].x+8,sp[hi].y,short(c.spots[hi][0])):""}
-  ${myp.map(q=>{const[x,y]=P([q.lon,q.lat]);const on=q.id===editId||popSel&&popSel.id===q.id;const col=q.st==="been"?"#2a9a80":"#e8a400";return `<g class="mp" data-id="${q.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?5:3.2}" fill="${on?"#ff5c7a":col}" stroke="#3a2a10" stroke-width=".6"/>${on?label(x+2,y,q.name):""}</g>`}).join("")}`;
+  ${myp.map(q=>{const[x,y]=P([q.lon,q.lat]);const on=q.id===editId||popSel&&popSel.id===q.id;const col=q.st==="been"?"#2a9a80":"#e8a400";return `<g class="mp" data-id="${q.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?4:2.3}" fill="${on?"#ff5c7a":col}" stroke="#3a2a10" stroke-width=".4"/>${on?label(x+2,y,q.name):""}</g>`}).join("")}`;
   drawPop(P,W,H);
 }
 function zoomBy(k){if(zoomB)d3.select(ms).transition().duration(reduce?0:300).call(zoomB.scaleBy,k)}
@@ -727,22 +727,37 @@ function drawWorld(){
   if(mode==="jp")return drawJapan();
   const CW=C.filter(c=>!c.jp),list=CW.filter(c=>isBeen(c.k));
   $("#bN").textContent=list.length+"か国・地域";
-  $("#bT").textContent=list.length?`${CW.length}件のうち${Math.round(list.length/CW.length*100)}%を訪問。地図の国を押すとその国のページに移動します。`:"国のページで「行ったことがある」を押すと、ここで緑色になります。地図の国を押すとその国のページに移動します。";
+  $("#bT").textContent=list.length?`${CW.length}件のうち${Math.round(list.length/CW.length*100)}%を訪問。地図の国を押すとその国のページに移動します。ピンチか「＋」で拡大できます。`:"国のページで「行ったことがある」を押すと、ここで緑色になります。地図の国を押すとその国のページに移動します。";
   renderAll();
   $("#blist").innerHTML=list.map(c=>`<button data-k="${c.k}">${esc(short(c.n))}</button>`).join("");
   if(!world||!window.d3)return;
   const W=ws.clientWidth,H=ws.clientHeight;
   const pr=d3.geoEqualEarth().rotate([-150,0]).fitExtent([[6,6],[W-6,H-6]],{type:"Sphere"}),p=d3.geoPath(pr);
   const byId={};CW.forEach(c=>{const f=feat(c);if(f)byId[f.id+"|"+f.properties.name]=c});
-  ws.innerHTML=`<path d="${p({type:"Sphere"})}" fill="var(--seaL)"/>`+world.features.map(f=>{const c=byId[f.id+"|"+f.properties.name];const fill=f.id==="392"?"#ffffff":c&&isBeen(c.k)?"#3fb59a":c&&isWant(c.k)?"#f2b632":"var(--landL)";
-    return `<path class="${c?"c":""}" ${c?`data-k="${c.k}"`:""} d="${p(f)||""}" fill="${fill}" stroke="var(--landS)" stroke-width=".5">${c?`<title>${esc(short(c.n))}</title>`:""}</path>`}).join("")
-    +pins.filter(q=>q.lon!=null).map(q=>{const xy=pr([q.lon,q.lat]);return xy?`<g class="wp" data-id="${q.id}" style="cursor:pointer"><circle cx="${xy[0]}" cy="${xy[1]}" r="9" fill="transparent"/><circle cx="${xy[0]}" cy="${xy[1]}" r="${wSel===q.id?3.4:1.7}" fill="${wSel===q.id?"#ff5c7a":q.st==="been"?"#2a9a80":"#e8a400"}" stroke="#3a2a10" stroke-width=".4"/></g>`:""}).join("");
-  wPop(pr,W,H);
+  wBase(pr,W,H,`<path d="${p({type:"Sphere"})}" fill="var(--seaL)"/>`+world.features.map(f=>{const c=byId[f.id+"|"+f.properties.name];const fill=f.id==="392"?"#ffffff":c&&isBeen(c.k)?"#3fb59a":c&&isWant(c.k)?"#f2b632":"var(--landL)";
+    return `<path class="${c?"c":""}" ${c?`data-k="${c.k}"`:""} d="${p(f)||""}" fill="${fill}" stroke="var(--landS)" stroke-width=".5" vector-effect="non-scaling-stroke">${c?`<title>${esc(short(c.n))}</title>`:""}</path>`}).join(""),pins.filter(q=>q.lon!=null),1.2);
 }
+/* world/japan overview zoom: land scales in #wzl, dots are redrawn at screen size */
+let wB=null,wt=null,wZoom=null;
+function wBase(pr,W,H,land,list,r){
+  const key=mode+"|"+W+"|"+H;if(!wB||wB.key!==key){wt=d3.zoomIdentity;d3.select(ws).property("__zoom",wt)}
+  wB={key,pr,W,H,list,r};
+  if(!wZoom){wZoom=d3.zoom().scaleExtent([1,mode==="jp"?12:20]).filter(ev=>ev.type==="wheel"?true:ev.type.startsWith("touch")?(ev.touches.length>1||(wt&&wt.k>1.01)):!ev.button&&!ev.ctrlKey).on("zoom",ev=>{wt=ev.transform;wApply()});d3.select(ws).call(wZoom).on("dblclick.zoom",null)}
+  wZoom.scaleExtent([1,mode==="jp"?12:20]).translateExtent([[0,0],[W,H]]);
+  ws.innerHTML=`<g id="wzl">${land}</g><g id="wmk"></g>`;wApply();
+}
+function wApply(){if(!wB)return;const t=wt||d3.zoomIdentity,{pr,W,H,list,r}=wB;
+  $("#wzl").setAttribute("transform",t.toString());ws.style.touchAction=t.k>1.01?"none":"pan-y";$("#wzr").hidden=t.k<=1.01;
+  const P=ll=>{const q=pr(ll);return q?t.apply(q):null};
+  $("#wmk").innerHTML=list.map(q=>{const xy=P([q.lon,q.lat]);if(!xy||xy[0]<-10||xy[1]<-10||xy[0]>W+10||xy[1]>H+10)return "";const on=wSel===q.id;return `<g class="wp" data-id="${q.id}" style="cursor:pointer"><circle cx="${xy[0]}" cy="${xy[1]}" r="9" fill="transparent"/><circle cx="${xy[0]}" cy="${xy[1]}" r="${on?3.2:r}" fill="${on?"#ff5c7a":q.st==="been"?"#2a9a80":"#e8a400"}" stroke="#3a2a10" stroke-width=".3"/></g>`}).join("");
+  wPop(P,W,H);
+}
+function wZoomBy(k){if(wZoom)d3.select(ws).transition().duration(reduce?0:300).call(wZoom.scaleBy,k)}
+$("#wzi").addEventListener("click",()=>wZoomBy(2));$("#wzo").addEventListener("click",()=>wZoomBy(.5));$("#wzr").addEventListener("click",()=>{if(wZoom)d3.select(ws).transition().duration(reduce?0:300).call(wZoom.transform,d3.zoomIdentity)});
 function wPop(pr,W,H){
   const el=$("#wpop"),q=wSel&&pins.find(z=>z.id===wSel);
   if(wGrp&&!wSel){const L=wGrp.map(id=>pins.find(z=>z.id===id)).filter(z=>z&&z.lon!=null);if(L.length){const xy=pr([L[0].lon,L[0].lat]);if(xy){el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>この辺りに${L.length}か所</b><ul class="gl">${L.map(z=>{const c=C.find(v=>v.k===z.k);return giBtn(`data-id="${esc(z.id)}"`,z.st==="been"?"#2a9a80":"#e8a400",z.name,[c?short(c.n):"",stL(z)].filter(Boolean).join("・"))}).join("")}</ul>`;place(el,xy[0],xy[1],W,H);return}}}
-  if(q&&q.lon!=null){const c=C.find(z=>z.k===q.k);const[x,y]=pr([q.lon,q.lat]);el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>${esc(q.name)}</b><div class="meta">${esc([c?short(c.n):"",stL(q),q.st==="been"?"":stars(q.pri),q.when].filter(Boolean).join("・"))}</div>${q.todo?`<p>${esc(q.todo)}</p>`:""}<div class="sb"><button class="ed2" data-k="${q.k}" data-id="${q.id}">${c&&c.jp?"この県":"この国"}のページで見る</button></div>`;if(wGrp)el.querySelector(".x").insertAdjacentHTML("afterend",'<button class="bk">← 近くの一覧に戻る</button>');place(el,x,y,W,H)}else el.hidden=true;
+  if(q&&q.lon!=null&&pr([q.lon,q.lat])){const c=C.find(z=>z.k===q.k);const[x,y]=pr([q.lon,q.lat]);el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>${esc(q.name)}</b><div class="meta">${esc([c?short(c.n):"",stL(q),q.st==="been"?"":stars(q.pri),q.when].filter(Boolean).join("・"))}</div>${q.todo?`<p>${esc(q.todo)}</p>`:""}<div class="sb"><button class="ed2" data-k="${q.k}" data-id="${q.id}">${c&&c.jp?"この県":"この国"}のページで見る</button></div>`;if(wGrp)el.querySelector(".x").insertAdjacentHTML("afterend",'<button class="bk">← 近くの一覧に戻る</button>');place(el,x,y,W,H)}else el.hidden=true;
 }
 let wSel=null,wGrp=null;
 $("#wpop").addEventListener("click",e=>{if(e.target.closest(".x")){wSel=null;wGrp=null;drawWorld();return}const gi=e.target.closest(".gi");if(gi){wSel=gi.dataset.id;drawWorld();return}if(e.target.closest(".bk")){wSel=null;drawWorld();return}const b=e.target.closest(".ed2");if(b){wSel=null;wGrp=null;popSel={id:b.dataset.id};popK=b.dataset.k;if(cur&&cur.k===b.dataset.k){drawMap();drawWorld()}else location.hash=b.dataset.k;setTimeout(()=>$("#s-map").scrollIntoView({behavior:"smooth"}),300)}});
@@ -758,10 +773,8 @@ function drawJapan(){
   const pr=d3.geoMercator().rotate([-136,0]).fitExtent([[10,10],[W-10,H-10]],{type:"MultiPoint",coordinates:[[123,24],[146,45.6]]}),p=d3.geoPath(pr);
   const byId={};CJ.forEach(c=>byId[c.id]=c);
   const nb=world?world.features.filter(f=>["410","408","156","643","158"].includes(f.id)):[];
-  ws.innerHTML=`<rect width="${W}" height="${H}" fill="var(--seaL)"/>`+nb.map(f=>`<path d="${p(f)||""}" fill="var(--landL)" stroke="var(--landS)" stroke-width=".5" opacity=".55"/>`).join("")
-    +jpf.features.map(f=>{const c=byId[f.id];const fill=c&&isBeen(c.k)?"#3fb59a":c&&isWant(c.k)?"#f2b632":"var(--landL)";return `<path class="${c?"c":""}" ${c?`data-k="${c.k}"`:""} d="${p(f)||""}" fill="${fill}" stroke="var(--landS)" stroke-width=".7">${c?`<title>${esc(c.n)}</title>`:""}</path>`}).join("")
-    +pins.filter(q=>q.lon!=null&&String(q.k).startsWith("jp-")).map(q=>{const xy=pr([q.lon,q.lat]);return xy?`<g class="wp" data-id="${q.id}" style="cursor:pointer"><circle cx="${xy[0]}" cy="${xy[1]}" r="10" fill="transparent"/><circle cx="${xy[0]}" cy="${xy[1]}" r="${wSel===q.id?3.6:2}" fill="${wSel===q.id?"#ff5c7a":q.st==="been"?"#2a9a80":"#e8a400"}" stroke="#3a2a10" stroke-width=".45"/></g>`:""}).join("");
-  wPop(pr,W,H);
+  wBase(pr,W,H,`<rect x="${-W*12}" y="${-H*12}" width="${W*25}" height="${H*25}" fill="var(--seaL)"/>`+nb.map(f=>`<path d="${p(f)||""}" fill="var(--landL)" stroke="var(--landS)" stroke-width=".5" vector-effect="non-scaling-stroke" opacity=".55"/>`).join("")
+    +jpf.features.map(f=>{const c=byId[f.id];const fill=c&&isBeen(c.k)?"#3fb59a":c&&isWant(c.k)?"#f2b632":"var(--landL)";return `<path class="${c?"c":""}" ${c?`data-k="${c.k}"`:""} d="${p(f)||""}" fill="${fill}" stroke="var(--landS)" stroke-width=".7" vector-effect="non-scaling-stroke">${c?`<title>${esc(c.n)}</title>`:""}</path>`}).join(""),pins.filter(q=>q.lon!=null&&String(q.k).startsWith("jp-")),1.5);
 }
 const ro3=new ResizeObserver(()=>drawWorld());ro3.observe(ws);
 Promise.all([...FILES.map(([k])=>getJSON("data/"+k+".json").then(a=>a.map(c=>Object.assign(c,{r:k})))),getJSON("data/japan.json").then(a=>a.map(c=>Object.assign(c,{r:"jp",jp:true})))]).then(all=>{
