@@ -51,7 +51,13 @@ input::placeholder{color:#f3d6d6}
 .chip .st{color:var(--gold);margin-left:4px}
 .chip.wantc{background:#f2b632;border-color:#f2b632;color:#3a2300}
 .chip.wantc .st{color:#3a2300}
-.chip.been{background:#3fb59a;border-color:#3fb59a;color:#06291f}
+.chip.been{background:#9edcc6;border-color:#9edcc6;color:#06291f}
+.chip.been.l2{background:#3fb59a;border-color:#3fb59a}
+.chip.been.l3{background:#137a5e;border-color:#137a5e;color:#fff}
+.bseg{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bseg .lb{font-size:14px;color:#cfe;opacity:.85}
+.been-b[data-l="1"][aria-pressed=true]{background:#9edcc6;border-color:#9edcc6}
+.been-b[data-l="3"][aria-pressed=true]{background:#137a5e;border-color:#137a5e;color:#fff}
 .chip.been[aria-current=true]{background:#fff;color:var(--red);box-shadow:0 0 0 3px #3fb59a}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .been-b{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #7fe0c8;background:transparent;color:#7fe0c8;cursor:pointer;font-weight:700}
@@ -220,7 +226,7 @@ footer{color:var(--sub);font-size:13px}
   <div class="mcard hview"><h3 class="mh">マイマップ</h3>
     <div class="stat"><b id="bN">0</b><span id="bT">「行ったことがある」を押した国が緑色になります。地図の国を押すとその国のページに移動します。</span></div>
     <div class="wmap"><svg id="wmap" role="img" aria-label="行ったことがある場所の地図"></svg><div class="pop" id="wpop" hidden></div><div class="zc"><button type="button" id="wzi" aria-label="拡大">＋</button><button type="button" id="wzo" aria-label="縮小">－</button><button type="button" id="wzr" aria-label="元の大きさに戻す" hidden>⟲</button></div></div>
-    <div class="legend"><span><i style="background:#3fb59a"></i>行ったことがある</span><span><i style="background:#f2b632"></i>行きたい</span><span class="jpw"><i style="background:#ffffff;border:1px solid #999"></i>日本</span><span><i style="background:#2f6fd0"></i>行きたい場所のピン</span><span><i style="background:#2a9a80"></i>行った場所のピン</span></div>
+    <div class="legend"><span><i style="background:#137a5e"></i>住んだ</span><span><i style="background:#3fb59a"></i>泊まった</span><span><i style="background:#9edcc6"></i>訪れた</span><span><i style="background:#f2b632"></i>行きたい</span><span class="jpw"><i style="background:#ffffff;border:1px solid #999"></i>日本</span><span><i style="background:#e8a400"></i>行きたい場所のピン</span><span><i style="background:#2a9a80"></i>行った場所のピン</span></div>
     <div class="blist" id="blist"></div>
     <p class="sync" id="sync"></p>
   </div>
@@ -231,7 +237,7 @@ footer{color:var(--sub);font-size:13px}
     <div>
       <div class="name"><h2 id="cName">　</h2><span id="cEn"></span></div>
       <p class="lead" id="cLead"></p>
-      <div class="btns"><button class="been-b" id="been" aria-pressed="false">行ったことがある</button><button class="want" id="want" aria-pressed="false">☆ 行きたい国に追加</button><button class="addh" id="addHere">＋ 場所を書き込む</button></div>
+      <div class="btns"><span class="bseg" id="been" role="group" aria-label="行ったことがある"><button class="been-b" data-l="1" aria-pressed="false">訪れた</button><button class="been-b" data-l="2" aria-pressed="false">泊まった</button><button class="been-b" data-l="3" aria-pressed="false">住んだ</button></span><button class="want" id="want" aria-pressed="false">☆ 行きたい国に追加</button><button class="addh" id="addHere">＋ 場所を書き込む</button></div>
       <dl class="facts" id="facts"></dl>
     </div>
   </div>
@@ -246,7 +252,7 @@ footer{color:var(--sub);font-size:13px}
     <h3>地図と観光地</h3><p class="sub" id="mapSub">地図の点か下の一覧をタップすると、詳しい内容が出ます。地図はピンチ（パソコンはホイール）か右上の「＋」で拡大でき、拡大すると細かい海岸線や国境に切り替わります。「＋ 行きたい」「＋ 行った」を押すと、その観光地にそのままピンが立ちます。</p>
     <div class="geo">
       <div class="mapcol"><div class="map"><svg id="map" role="img" aria-label="国内の観光地の地図"></svg><div class="msg" id="mmsg">地図を読み込み中…</div><div class="pop" id="pop" hidden></div><div class="zc"><button type="button" id="zi" aria-label="拡大">＋</button><button type="button" id="zo" aria-label="縮小">－</button><button type="button" id="zr" aria-label="元の大きさに戻す" hidden>⟲</button></div><span class="zst" id="zst"></span></div>
-        <div class="legend"><span><i style="background:#6e1a2b"></i>観光地</span><span><b style="color:#d99a00;font-size:15px;margin-right:4px">★</b><span id="capL">首都</span></span><span class="admL"><i style="width:16px;height:0;border-radius:0;border-top:1.5px dashed #b9a27a;vertical-align:4px"></i>州・県などの境界</span><span><i style="background:#2f6fd0"></i>行きたい場所のピン</span><span><i style="background:#2a9a80"></i>行った場所のピン</span></div>
+        <div class="legend"><span><i style="background:#6e1a2b"></i>観光地</span><span><b style="color:#d99a00;font-size:15px;margin-right:4px">★</b><span id="capL">首都</span></span><span class="admL"><i style="width:16px;height:0;border-radius:0;border-top:1.5px dashed #b9a27a;vertical-align:4px"></i>州・県などの境界</span><span><i style="background:#e8a400"></i>行きたい場所のピン</span><span><i style="background:#2a9a80"></i>行った場所のピン</span></div>
         <div class="mine" id="mine">
           <h4>自分のピン</h4>
           <p class="hint" id="mineHint">「＋ 行きたい場所」か「＋ 行った場所」を押してから地図の上をタップすると、その場所にピンを立てて内容を書き込めます。</p>
@@ -328,6 +334,9 @@ let C=[],cur=null,region="asia",onlyWant=false,world=null,land110=null,hi=-1;
 let pins=[];try{pins=JSON.parse(localStorage.getItem("cg-pins")||"[]")}catch(e){}
 const isBeen=k=>!!been[k]||pins.some(q=>q.k===k&&q.st==="been");
 const isWant=k=>!!want[k];
+const LV=["","訪れた","泊まった","住んだ"],LVC=["","#9edcc6","#3fb59a","#137a5e"];
+const lvOf=k=>Math.max(+been[k]||0,pins.some(q=>q.k===k&&q.st==="been")?1:0);
+const bcol=k=>LVC[lvOf(k)]||"#3fb59a";
 const savePins=()=>{try{localStorage.setItem("cg-pins",JSON.stringify(pins))}catch(e){}queueCloud()};
 let want={},been={},onlyBeen=false;try{want=JSON.parse(localStorage.getItem("cg-want")||"{}");been=JSON.parse(localStorage.getItem("cg-been")||"{}")}catch(e){}
 const saveWant=()=>{try{localStorage.setItem("cg-want",JSON.stringify(want));localStorage.setItem("cg-been",JSON.stringify(been))}catch(e){}queueCloud()};
@@ -340,12 +349,12 @@ function chips(){
   const q=$("#q").value.trim().toLowerCase();
   const M=C.filter(inMode);let cs=q?M.filter(c=>(c.n+c.en+c.cap+c.spots.map(s=>s[0]).join("")).toLowerCase().includes(q)):M.filter(c=>mode==="jp"?c.g===jreg:c.r===region);
   if(onlyWant||onlyBeen)cs=(q?cs:M).filter(c=>(!onlyWant||isWant(c.k))&&(!onlyBeen||isBeen(c.k)));
-  $("#chips").innerHTML=cs.length?cs.map(c=>`<button class="chip${c.w?" warn":""}${isBeen(c.k)?" been":isWant(c.k)?" wantc":""}" data-k="${c.k}" aria-current="${c===cur}"${c.w?' title="危険情報あり"':""}>${esc(c.n)}${isWant(c.k)?'<span class="st" aria-label="行きたい">★</span>':""}</button>`).join(""):`<p class="empty">${onlyBeen&&!Object.keys(been).length?"まだ「行ったことがある」に登録した国がありません。国を選んでボタンを押してください。":onlyWant&&!Object.keys(want).length?"まだ「行きたい」に登録した国がありません。国を選んで★ボタンを押してください。":"見つかりませんでした"}</p>`;
+  $("#chips").innerHTML=cs.length?cs.map(c=>`<button class="chip${c.w?" warn":""}${isBeen(c.k)?" been l"+lvOf(c.k):isWant(c.k)?" wantc":""}" data-k="${c.k}" aria-current="${c===cur}"${c.w?' title="危険情報あり"':""}>${esc(c.n)}${isWant(c.k)?'<span class="st" aria-label="行きたい">★</span>':""}</button>`).join(""):`<p class="empty">${onlyBeen&&!Object.keys(been).length?"まだ「行ったことがある」に登録した国がありません。国を選んでボタンを押してください。":onlyWant&&!Object.keys(want).length?"まだ「行きたい」に登録した国がありません。国を選んで★ボタンを押してください。":"見つかりませんでした"}</p>`;
 }
 function render(){
   const c=cur;hi=-1;if(popK!==c.k){popSel=null;popK=c.k}else if(popSel&&popSel.i!=null)hi=popSel.i;$("#pf").hidden=true;editId=null;moveId=null;if(adding)setAdding(false);
   $("#cName").textContent=c.n;$("#cEn").textContent=c.en;$("#cLead").textContent=c.lead;$("#navName").textContent=short(c.n);
-  const w=!!want[c.k],bn=!!been[c.k];$("#been").setAttribute("aria-pressed",bn);$("#been").textContent=bn?"✓ 行ったことがある":"行ったことがある";$("#want").setAttribute("aria-pressed",w);$("#want").textContent=(w?"★ 行きたい":"☆ 行きたい")+(c.jp?"県":"国")+(w?"に登録済み":"に追加");
+  const w=!!want[c.k];beenUI(c.k);$("#want").setAttribute("aria-pressed",w);$("#want").textContent=(w?"★ 行きたい":"☆ 行きたい")+(c.jp?"県":"国")+(w?"に登録済み":"に追加");
   $("#facts").innerHTML=(c.jp?[["県庁所在地",c.cap],["地方",c.g],["東京から",c.fl],["ベストシーズン",c.s]]:[["首都",c.cap],["言語",c.lang],["通貨",c.cur],["時差",c.tz],["飛行時間",c.fl]]).map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("");
   $("#alert").hidden=!c.w;$("#alertT").textContent=c.w||"";
   $("#placeT").innerHTML=(c.jp?[["地方",c.g],["県庁所在地",c.cap],["東京から",c.fl],["ベストシーズン",c.s]]:[["地域",FILES.find(f=>f[0]===c.r)[1]],["首都",c.cap],["ベストシーズン",c.s]]).map(([a,b])=>`<tr><th>${a}</th><td>${esc(b)}</td></tr>`).join("");
@@ -375,7 +384,8 @@ $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)
 $("#q").addEventListener("input",chips);
 document.querySelector(".mode").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.m!==mode)setMode(b.dataset.m)});
 $("#onlyWant").addEventListener("click",()=>{onlyWant=!onlyWant;$("#onlyWant").setAttribute("aria-pressed",onlyWant);chips()});
-$("#been").addEventListener("click",()=>{if(!cur)return;if(been[cur.k])delete been[cur.k];else been[cur.k]=1;saveWant();render()});
+function beenUI(k){const l=+been[k]||0;document.querySelectorAll("#been .been-b").forEach(b=>{const on=+b.dataset.l===l;b.setAttribute("aria-pressed",on);b.textContent=(on?"✓ ":"")+LV[+b.dataset.l]})}
+$("#been").addEventListener("click",e=>{const b=e.target.closest(".been-b");if(!b||!cur)return;const l=+b.dataset.l;if((+been[cur.k]||0)===l)delete been[cur.k];else been[cur.k]=l;saveWant();render()});
 $("#onlyBeen").addEventListener("click",()=>{onlyBeen=!onlyBeen;$("#onlyBeen").setAttribute("aria-pressed",onlyBeen);chips()});
 $("#want").addEventListener("click",()=>{if(!cur)return;if(want[cur.k])delete want[cur.k];else want[cur.k]=1;saveWant();render()});
 $("#spots").addEventListener("click",e=>{const sb=e.target.closest(".sp");if(sb){spotPin(+sb.dataset.i,sb.dataset.st);return}if(e.target.closest("a"))return;const li=e.target.closest("li");if(!li)return;hi=+li.dataset.i;popSel={i:hi};document.querySelectorAll("#spots li").forEach(x=>x.classList.toggle("on",+x.dataset.i===hi));drawMap();if(innerWidth<=820)$(".map").scrollIntoView({behavior:"smooth",block:"center"})});
@@ -399,7 +409,7 @@ function drawGlobe(){
   <circle cx="${W/2}" cy="${H/2}" r="${R}" fill="url(#sea)"/>
   <path d="${p(d3.geoGraticule10())}" fill="none" stroke="#ffffff22" stroke-width=".7"/>
   <path d="${p(land110)}" fill="#e7dccb" stroke="#1c4f78" stroke-width=".5"/>
-  ${world?C.filter(x=>!x.jp&&(isBeen(x.k)||isWant(x.k))&&x!==cur).map(x=>{const g=feat(x);return g?`<path d="${p(g)||""}" fill="${isBeen(x.k)?"#3fb59a":"#f2b632"}" stroke="#1c4f78" stroke-width=".5"/>`:""}).join(""):""}
+  ${world?C.filter(x=>!x.jp&&(isBeen(x.k)||isWant(x.k))&&x!==cur).map(x=>{const g=feat(x);return g?`<path d="${p(g)||""}" fill="${isBeen(x.k)?bcol(x.k):"#f2b632"}" stroke="#1c4f78" stroke-width=".5"/>`:""}).join(""):""}
   ${japan?`<path d="${p(japan)}" fill="#fff"/>`:""}
   ${sel?`<path d="${p(sel)}" fill="#ff5c7a" stroke="#fff" stroke-width="${cur.jp?.6:1.5}"/>`:""}
   <path d="${p({type:"LineString",coordinates:[TOKYO,cur.cc]})||""}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
@@ -576,7 +586,7 @@ async function pushCloud(){if(!cloudRef)return;if(cloudBusy){cloudDirty=true;ret
 function applyCloud(d){want=d.want&&typeof d.want==="object"?{...d.want}:{};been=d.been&&typeof d.been==="object"?{...d.been}:{};pins=Array.isArray(d.pins)?d.pins.map(q=>({...q})):[];
   try{localStorage.setItem("cg-want",JSON.stringify(want));localStorage.setItem("cg-been",JSON.stringify(been));localStorage.setItem("cg-pins",JSON.stringify(pins))}catch(e){}
   refreshAll()}
-function refreshAll(){if(!C.length)return;chips();drawWorld();if(cur&&document.body.dataset.view==="country"){const w=!!want[cur.k],bn=!!been[cur.k];$("#been").setAttribute("aria-pressed",bn);$("#been").textContent=bn?"✓ 行ったことがある":"行ったことがある";$("#want").setAttribute("aria-pressed",w);$("#want").textContent=(w?"★ 行きたい":"☆ 行きたい")+(cur.jp?"県":"国")+(w?"に登録済み":"に追加");drawMap();drawGlobe();if(!$("#pf").hidden)return;renderMine()}}
+function refreshAll(){if(!C.length)return;chips();drawWorld();if(cur&&document.body.dataset.view==="country"){const w=!!want[cur.k];beenUI(cur.k);$("#want").setAttribute("aria-pressed",w);$("#want").textContent=(w?"★ 行きたい":"☆ 行きたい")+(cur.jp?"県":"国")+(w?"に登録済み":"に追加");drawMap();drawGlobe();if(!$("#pf").hidden)return;renderMine()}}
 async function initCloud(n){const cl=window.claude;if(!cl||typeof cl.use!=="function"){if(n<60)setTimeout(()=>initCloud(n+1),250);else setSync("off");return}
   setSync("wait");
   try{const [db,us]=await Promise.all([cl.use("db"),cl.use("user")]);if(!db||!us){setSync("off");return}
@@ -690,7 +700,7 @@ function mkPin(o,c,ll,approx){return{st:/行った|済|been/i.test(o.st||"")?"be
 $("#doImp").addEventListener("click",async()=>{
   const btn=$("#doImp"),msg=$("#impMsg");
   const blocks=$("#imp").value.replace(/\r/g,"").split(/\n\s*\n|^-{3,}$/m).map(b=>b.trim()).filter(Boolean);const added=[],errs=[],free=[],geo=[];
-  let recN=0;blocks.forEach((b,i)=>{if(/^\s*【記録】|^\s*(行ったことがある|行きたい)\s*[:：]/m.test(b)&&!/^\s*場所\s*[:：]/m.test(b)){b.split("\n").forEach(l=>{const m=l.match(/^\s*(行ったことがある|行きたい)\s*[:：]\s*(.*)$/);if(!m)return;const tgt=m[1]==="行きたい"?want:been;m[2].split(/[、,，]/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const c=findC(x);if(c&&!tgt[c.k]){tgt[c.k]=1;recN++}})});saveWant();return}
+  let recN=0;blocks.forEach((b,i)=>{if(/^\s*【記録】|^\s*(行ったことがある|行きたい|住んだことがある|泊まったことがある)\s*[:：]/m.test(b)&&!/^\s*場所\s*[:：]/m.test(b)){b.split("\n").forEach(l=>{const m=l.match(/^\s*(行ったことがある|行きたい|住んだことがある|泊まったことがある)\s*[:：]\s*(.*)$/);if(!m)return;const tgt=m[1]==="行きたい"?want:been,v=m[1]==="住んだことがある"?3:m[1]==="泊まったことがある"?2:1;m[2].split(/[、,，]/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const c=findC(x);if(c&&(+tgt[c.k]||0)<v){tgt[c.k]=v;recN++}})});saveWant();return}
     const o={};b.split("\n").forEach(l=>{const m=l.match(/^\s*([^:：]+)[:：]\s*(.*)$/);if(m&&KEY[m[1].trim()])o[KEY[m[1].trim()]]=m[2].trim()});
     const c=o.k&&findC(o.k);if(!o.name||!c){if(sampleFn)free.push(b);else errs.push(`${i+1}件目：${!o.name?"「場所」":"国・都道府県"}が読み取れません`);return}
     const ll0=parseLL(o.ll)||parseLL(o.addr);const au=ll0?null:autoLL(c,o.name);
@@ -712,7 +722,7 @@ $("#doImp").addEventListener("click",async()=>{
 async function copy(txt,btn){const old=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent="コピーしました"}catch(e){$("#imp").value=txt;$("#imp").select();btn.textContent="下の欄に表示しました。手動でコピーしてください"}setTimeout(()=>btn.textContent=old,2500)}
 $("#cpTpl").addEventListener("click",e=>copy($("#tpl").textContent,e.currentTarget));
 function recText(){const nm=o=>Object.keys(o).map(k=>C.find(c=>c.k===k)).filter(Boolean).map(c=>short(c.n)).join("、");
-  const head=["【記録】",`行ったことがある: ${nm(been)}`,`行きたい: ${nm(want)}`].join("\n");return [head,...pins.map(toText)].join("\n\n")}
+  const by=l=>Object.fromEntries(Object.keys(been).filter(k=>(+been[k]||1)===l).map(k=>[k,1]));const head=["【記録】",`住んだことがある: ${nm(by(3))}`,`泊まったことがある: ${nm(by(2))}`,`行ったことがある: ${nm(by(1))}`,`行きたい: ${nm(want)}`].join("\n");return [head,...pins.map(toText)].join("\n\n")}
 $("#cpAll").addEventListener("click",e=>copy(recText(),e.currentTarget));
 function renderAll(){return;
   $("#apH").textContent=`自分のピン（${pins.length}件）`;
@@ -727,14 +737,14 @@ function drawWorld(){
   if(mode==="jp")return drawJapan();
   const CW=C.filter(c=>!c.jp),list=CW.filter(c=>isBeen(c.k));
   $("#bN").textContent=list.length+"か国・地域";
-  $("#bT").textContent=list.length?`${CW.length}件のうち${Math.round(list.length/CW.length*100)}%を訪問。地図の国を押すとその国のページに移動します。ピンチか「＋」で拡大できます。`:"国のページで「行ったことがある」を押すと、ここで緑色になります。地図の国を押すとその国のページに移動します。";
+  $("#bT").textContent=list.length?`${CW.length}件のうち${Math.round(list.length/CW.length*100)}%を訪問。地図の国を押すとその国のページに移動します。ピンチか「＋」で拡大できます。`:"国のページで「訪れた」「泊まった」「住んだ」を押すと、ここで緑色になります（住んだほど濃い緑）。地図の国を押すとその国のページに移動します。";
   renderAll();
   $("#blist").innerHTML=list.map(c=>`<button data-k="${c.k}">${esc(short(c.n))}</button>`).join("");
   if(!world||!window.d3)return;
   const W=ws.clientWidth,H=ws.clientHeight;
   const pr=d3.geoEqualEarth().rotate([-150,0]).fitExtent([[6,6],[W-6,H-6]],{type:"Sphere"}),p=d3.geoPath(pr);
   const byId={};CW.forEach(c=>{const f=feat(c);if(f)byId[f.id+"|"+f.properties.name]=c});
-  wBase(pr,W,H,`<path d="${p({type:"Sphere"})}" fill="var(--seaL)"/>`+world.features.map(f=>{const c=byId[f.id+"|"+f.properties.name];const fill=f.id==="392"?"#ffffff":c&&isBeen(c.k)?"#3fb59a":c&&isWant(c.k)?"#f2b632":"var(--landL)";
+  wBase(pr,W,H,`<path d="${p({type:"Sphere"})}" fill="var(--seaL)"/>`+world.features.map(f=>{const c=byId[f.id+"|"+f.properties.name];const fill=f.id==="392"?"#ffffff":c&&isBeen(c.k)?bcol(c.k):c&&isWant(c.k)?"#f2b632":"var(--landL)";
     return `<path class="${c?"c":""}" ${c?`data-k="${c.k}"`:""} d="${p(f)||""}" fill="${fill}" stroke="var(--landS)" stroke-width=".5" vector-effect="non-scaling-stroke">${c?`<title>${esc(short(c.n))}</title>`:""}</path>`}).join(""),pins.filter(q=>q.lon!=null),1.2);
 }
 /* world/japan overview zoom: land scales in #wzl, dots are redrawn at screen size */
@@ -766,7 +776,7 @@ $("#blist").addEventListener("click",e=>{const b=e.target.closest("button");if(b
 function drawJapan(){
   const CJ=C.filter(c=>c.jp),list=CJ.filter(c=>isBeen(c.k));
   $("#bN").textContent=list.length+"都道府県";
-  $("#bT").textContent=list.length?`47都道府県のうち${Math.round(list.length/47*100)}%を訪問。地図の県を押すとその県のページに移動します。`:"県のページで「行ったことがある」を押すと、ここで緑色になります。地図の県を押すとその県のページに移動します。";
+  $("#bT").textContent=list.length?`47都道府県のうち${Math.round(list.length/47*100)}%を訪問。地図の県を押すとその県のページに移動します。`:"県のページで「訪れた」「泊まった」「住んだ」を押すと、ここで緑色になります（住んだほど濃い緑）。地図の県を押すとその県のページに移動します。";
   $("#blist").innerHTML=list.map(c=>`<button data-k="${c.k}">${esc(c.n)}</button>`).join("");
   if(!jpf||!window.d3)return;
   const W=ws.clientWidth,H=ws.clientHeight;
@@ -774,7 +784,7 @@ function drawJapan(){
   const byId={};CJ.forEach(c=>byId[c.id]=c);
   const nb=world?world.features.filter(f=>["410","408","156","643","158"].includes(f.id)):[];
   wBase(pr,W,H,`<rect x="${-W*12}" y="${-H*12}" width="${W*25}" height="${H*25}" fill="var(--seaL)"/>`+nb.map(f=>`<path d="${p(f)||""}" fill="var(--landL)" stroke="var(--landS)" stroke-width=".5" vector-effect="non-scaling-stroke" opacity=".55"/>`).join("")
-    +jpf.features.map(f=>{const c=byId[f.id];const fill=c&&isBeen(c.k)?"#3fb59a":c&&isWant(c.k)?"#f2b632":"var(--landL)";return `<path class="${c?"c":""}" ${c?`data-k="${c.k}"`:""} d="${p(f)||""}" fill="${fill}" stroke="var(--landS)" stroke-width=".7" vector-effect="non-scaling-stroke">${c?`<title>${esc(c.n)}</title>`:""}</path>`}).join(""),pins.filter(q=>q.lon!=null&&String(q.k).startsWith("jp-")),1.5);
+    +jpf.features.map(f=>{const c=byId[f.id];const fill=c&&isBeen(c.k)?bcol(c.k):c&&isWant(c.k)?"#f2b632":"var(--landL)";return `<path class="${c?"c":""}" ${c?`data-k="${c.k}"`:""} d="${p(f)||""}" fill="${fill}" stroke="var(--landS)" stroke-width=".7" vector-effect="non-scaling-stroke">${c?`<title>${esc(c.n)}</title>`:""}</path>`}).join(""),pins.filter(q=>q.lon!=null&&String(q.k).startsWith("jp-")),1.5);
 }
 const ro3=new ResizeObserver(()=>drawWorld());ro3.observe(ws);
 Promise.all([...FILES.map(([k])=>getJSON("data/"+k+".json").then(a=>a.map(c=>Object.assign(c,{r:k})))),getJSON("data/japan.json").then(a=>a.map(c=>Object.assign(c,{r:"jp",jp:true})))]).then(all=>{
