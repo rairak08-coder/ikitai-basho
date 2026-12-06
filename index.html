@@ -476,9 +476,9 @@ function drawMarks(){
   const [cx,cy]=P(c.cc);
   const label=(x,y,tx)=>{const l=x>W*.62;return `<text x="${x+(l?-12:12)}" y="${y+5}" text-anchor="${l?"end":"start"}" font-size="14" font-weight="700" fill="var(--ink)" stroke="var(--seaL)" stroke-width="4" paint-order="stroke">${esc(tx)}</text>`};
   $("#mk").innerHTML=`<path d="${[...Array(10)].map((_,j)=>{const r=j%2?3.6:8.5,a=Math.PI/5*j-Math.PI/2;return (j?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1)}).join("")}Z" fill="#f2b632" stroke="#7a4b00" stroke-width="1.2" stroke-linejoin="round"><title>首都 ${esc(c.cap)}</title></path>
-  ${sp.map(s=>{const on=s.i===hi;return `<g class="pin" data-i="${s.i}" style="cursor:pointer"><circle cx="${s.x}" cy="${s.y}" r="14" fill="transparent"/><circle cx="${s.x}" cy="${s.y}" r="${on?7:5}" fill="${on?"#f2b632":"#6e1a2b"}" stroke="#fff" stroke-width="1.2"/></g>`}).join("")}
+  ${sp.map(s=>{const on=s.i===hi;return `<g class="pin" data-i="${s.i}" style="cursor:pointer"><circle cx="${s.x}" cy="${s.y}" r="14" fill="transparent"/><circle cx="${s.x}" cy="${s.y}" r="${on?5:3.2}" fill="${on?"#ff5c7a":"#6e1a2b"}" stroke="#fff" stroke-width=".6"/></g>`}).join("")}
   ${hi>=0&&sp[hi]?label(sp[hi].x+8,sp[hi].y,short(c.spots[hi][0])):""}
-  ${myp.map(q=>{const[x,y]=P([q.lon,q.lat]);const on=q.id===editId||popSel&&popSel.id===q.id;const col=q.st==="been"?"#2a9a80":"#2f6fd0";return `<g class="mp" data-id="${q.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?7:5}" fill="${on?"#f2b632":col}" stroke="#fff" stroke-width="1.2"/>${on?label(x+2,y,q.name):""}</g>`}).join("")}`;
+  ${myp.map(q=>{const[x,y]=P([q.lon,q.lat]);const on=q.id===editId||popSel&&popSel.id===q.id;const col=q.st==="been"?"#2a9a80":"#e8a400";return `<g class="mp" data-id="${q.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?5:3.2}" fill="${on?"#ff5c7a":col}" stroke="#3a2a10" stroke-width=".6"/>${on?label(x+2,y,q.name):""}</g>`}).join("")}`;
   drawPop(P,W,H);
 }
 function zoomBy(k){if(zoomB)d3.select(ms).transition().duration(reduce?0:300).call(zoomB.scaleBy,k)}
@@ -500,7 +500,7 @@ function nearHits(svg,sel,e,R){const r=svg.getBoundingClientRect(),px=e.clientX-
 const giBtn=(attr,col,n,m)=>`<li><button class="gi" ${attr}><i style="background:${col}"></i><span>${esc(n)}<small>${esc(m)}</small></span></button></li>`;
 function drawPop(pr,W,H){const el=$("#pop");if(!popSel||!cur){el.hidden=true;return}
   const c=cur;let x,y,h;
-  if(popSel.grp){const it=popSel.grp.map(g=>{if(g.i!=null){const sp=c.spots[g.i];if(!sp)return null;const pq=pins.find(z=>z.k===c.k&&z.name===sp[0]);return{a:`data-i="${g.i}"`,n:short(sp[0]),ll:[sp[2],sp[3]],col:pq?(pq.st==="been"?"#2a9a80":"#2f6fd0"):"#6e1a2b",m:"観光地"+(pq?"・"+stL(pq):"")}}const q=pins.find(z=>z.id===g.id);if(q&&popSel.grp.some(o=>o.i!=null&&c.spots[o.i]&&c.spots[o.i][0]===q.name))return null;return q&&q.lon!=null&&{a:`data-id="${esc(q.id)}"`,n:q.name,ll:[q.lon,q.lat],col:q.st==="been"?"#2a9a80":"#2f6fd0",m:stL(q)+"（自分のピン）"}}).filter(Boolean);
+  if(popSel.grp){const it=popSel.grp.map(g=>{if(g.i!=null){const sp=c.spots[g.i];if(!sp)return null;const pq=pins.find(z=>z.k===c.k&&z.name===sp[0]);return{a:`data-i="${g.i}"`,n:short(sp[0]),ll:[sp[2],sp[3]],col:pq?(pq.st==="been"?"#2a9a80":"#e8a400"):"#6e1a2b",m:"観光地"+(pq?"・"+stL(pq):"")}}const q=pins.find(z=>z.id===g.id);if(q&&popSel.grp.some(o=>o.i!=null&&c.spots[o.i]&&c.spots[o.i][0]===q.name))return null;return q&&q.lon!=null&&{a:`data-id="${esc(q.id)}"`,n:q.name,ll:[q.lon,q.lat],col:q.st==="been"?"#2a9a80":"#e8a400",m:stL(q)+"（自分のピン）"}}).filter(Boolean);
     if(!it.length){el.hidden=true;return}[x,y]=pr(it[0].ll);
     el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>この辺りに${it.length}か所</b><ul class="gl">${it.map(v=>giBtn(v.a,v.col,v.n,v.m)).join("")}</ul>`;place(el,x,y,W,H);return}
   if(popSel.i!=null){const s=c.spots[popSel.i];if(!s){el.hidden=true;return}[x,y]=pr([s[2],s[3]]);
@@ -518,7 +518,7 @@ $("#pop").addEventListener("click",e=>{
 /* my pins */
 let mapPr=null,adding=false,editId=null,moveId=null;
 const CAT=["観光","食べ物","体験","自然","買い物","宿","その他"];
-const PINc=c=>`<svg class="pinI" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22 L6 12 A7 7 0 1 1 18 12 Z" fill="${c}"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>`;const pinOf=q=>PINc(q.st==="been"?"#2a9a80":"#2f6fd0");const stL=q=>q.st==="been"?"行った":"行きたい";
+const PINc=c=>`<svg class="pinI" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22 L6 12 A7 7 0 1 1 18 12 Z" fill="${c}"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>`;const pinOf=q=>PINc(q.st==="been"?"#2a9a80":"#e8a400");const stL=q=>q.st==="been"?"行った":"行きたい";
 const stars=n=>"★".repeat(+n||0);
 let addSt="want";
 function setAdding(on,st){adding=on;if(st)addSt=st;$(".map").classList.toggle("adding",on);[["#addPin","want","＋ 行きたい場所"],["#addBeen","been","＋ 行った場所"]].forEach(([id,v,t])=>{const a=on&&addSt===v;$(id).setAttribute("aria-pressed",a);$(id).textContent=a?"地図をタップ（もう一度押すと中止）":t})}
@@ -736,12 +736,12 @@ function drawWorld(){
   const byId={};CW.forEach(c=>{const f=feat(c);if(f)byId[f.id+"|"+f.properties.name]=c});
   ws.innerHTML=`<path d="${p({type:"Sphere"})}" fill="var(--seaL)"/>`+world.features.map(f=>{const c=byId[f.id+"|"+f.properties.name];const fill=f.id==="392"?"#ffffff":c&&isBeen(c.k)?"#3fb59a":c&&isWant(c.k)?"#f2b632":"var(--landL)";
     return `<path class="${c?"c":""}" ${c?`data-k="${c.k}"`:""} d="${p(f)||""}" fill="${fill}" stroke="var(--landS)" stroke-width=".5">${c?`<title>${esc(short(c.n))}</title>`:""}</path>`}).join("")
-    +pins.filter(q=>q.lon!=null).map(q=>{const xy=pr([q.lon,q.lat]);return xy?`<g class="wp" data-id="${q.id}" style="cursor:pointer"><circle cx="${xy[0]}" cy="${xy[1]}" r="9" fill="transparent"/><circle cx="${xy[0]}" cy="${xy[1]}" r="${wSel===q.id?4.5:2.4}" fill="${wSel===q.id?"#f2b632":q.st==="been"?"#2a9a80":"#2f6fd0"}" stroke="#fff" stroke-width=".8"/></g>`:""}).join("");
+    +pins.filter(q=>q.lon!=null).map(q=>{const xy=pr([q.lon,q.lat]);return xy?`<g class="wp" data-id="${q.id}" style="cursor:pointer"><circle cx="${xy[0]}" cy="${xy[1]}" r="9" fill="transparent"/><circle cx="${xy[0]}" cy="${xy[1]}" r="${wSel===q.id?3.4:1.7}" fill="${wSel===q.id?"#ff5c7a":q.st==="been"?"#2a9a80":"#e8a400"}" stroke="#3a2a10" stroke-width=".4"/></g>`:""}).join("");
   wPop(pr,W,H);
 }
 function wPop(pr,W,H){
   const el=$("#wpop"),q=wSel&&pins.find(z=>z.id===wSel);
-  if(wGrp&&!wSel){const L=wGrp.map(id=>pins.find(z=>z.id===id)).filter(z=>z&&z.lon!=null);if(L.length){const xy=pr([L[0].lon,L[0].lat]);if(xy){el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>この辺りに${L.length}か所</b><ul class="gl">${L.map(z=>{const c=C.find(v=>v.k===z.k);return giBtn(`data-id="${esc(z.id)}"`,z.st==="been"?"#2a9a80":"#2f6fd0",z.name,[c?short(c.n):"",stL(z)].filter(Boolean).join("・"))}).join("")}</ul>`;place(el,xy[0],xy[1],W,H);return}}}
+  if(wGrp&&!wSel){const L=wGrp.map(id=>pins.find(z=>z.id===id)).filter(z=>z&&z.lon!=null);if(L.length){const xy=pr([L[0].lon,L[0].lat]);if(xy){el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>この辺りに${L.length}か所</b><ul class="gl">${L.map(z=>{const c=C.find(v=>v.k===z.k);return giBtn(`data-id="${esc(z.id)}"`,z.st==="been"?"#2a9a80":"#e8a400",z.name,[c?short(c.n):"",stL(z)].filter(Boolean).join("・"))}).join("")}</ul>`;place(el,xy[0],xy[1],W,H);return}}}
   if(q&&q.lon!=null){const c=C.find(z=>z.k===q.k);const[x,y]=pr([q.lon,q.lat]);el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>${esc(q.name)}</b><div class="meta">${esc([c?short(c.n):"",stL(q),q.st==="been"?"":stars(q.pri),q.when].filter(Boolean).join("・"))}</div>${q.todo?`<p>${esc(q.todo)}</p>`:""}<div class="sb"><button class="ed2" data-k="${q.k}" data-id="${q.id}">${c&&c.jp?"この県":"この国"}のページで見る</button></div>`;if(wGrp)el.querySelector(".x").insertAdjacentHTML("afterend",'<button class="bk">← 近くの一覧に戻る</button>');place(el,x,y,W,H)}else el.hidden=true;
 }
 let wSel=null,wGrp=null;
@@ -760,7 +760,7 @@ function drawJapan(){
   const nb=world?world.features.filter(f=>["410","408","156","643","158"].includes(f.id)):[];
   ws.innerHTML=`<rect width="${W}" height="${H}" fill="var(--seaL)"/>`+nb.map(f=>`<path d="${p(f)||""}" fill="var(--landL)" stroke="var(--landS)" stroke-width=".5" opacity=".55"/>`).join("")
     +jpf.features.map(f=>{const c=byId[f.id];const fill=c&&isBeen(c.k)?"#3fb59a":c&&isWant(c.k)?"#f2b632":"var(--landL)";return `<path class="${c?"c":""}" ${c?`data-k="${c.k}"`:""} d="${p(f)||""}" fill="${fill}" stroke="var(--landS)" stroke-width=".7">${c?`<title>${esc(c.n)}</title>`:""}</path>`}).join("")
-    +pins.filter(q=>q.lon!=null&&String(q.k).startsWith("jp-")).map(q=>{const xy=pr([q.lon,q.lat]);return xy?`<g class="wp" data-id="${q.id}" style="cursor:pointer"><circle cx="${xy[0]}" cy="${xy[1]}" r="10" fill="transparent"/><circle cx="${xy[0]}" cy="${xy[1]}" r="${wSel===q.id?5:3}" fill="${wSel===q.id?"#f2b632":q.st==="been"?"#2a9a80":"#2f6fd0"}" stroke="#fff" stroke-width=".9"/></g>`:""}).join("");
+    +pins.filter(q=>q.lon!=null&&String(q.k).startsWith("jp-")).map(q=>{const xy=pr([q.lon,q.lat]);return xy?`<g class="wp" data-id="${q.id}" style="cursor:pointer"><circle cx="${xy[0]}" cy="${xy[1]}" r="10" fill="transparent"/><circle cx="${xy[0]}" cy="${xy[1]}" r="${wSel===q.id?3.6:2}" fill="${wSel===q.id?"#ff5c7a":q.st==="been"?"#2a9a80":"#e8a400"}" stroke="#3a2a10" stroke-width=".45"/></g>`:""}).join("");
   wPop(pr,W,H);
 }
 const ro3=new ResizeObserver(()=>drawWorld());ro3.observe(ws);
