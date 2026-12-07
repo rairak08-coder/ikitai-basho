@@ -192,7 +192,7 @@ textarea#imp{font:14px/1.6 ui-monospace,Menlo,monospace;width:100%;min-height:18
 .photo svg{width:16px;height:16px}
 .sb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .sp{font:inherit;font-size:14px;font-weight:700;min-height:36px;padding:0 12px;margin-top:6px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.sp.w[aria-pressed=true]{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
+.sp.w[aria-pressed=true]{background:#e8a400;border-color:#e8a400;color:#3a2300}
 .sp.b[aria-pressed=true]{background:#2a9a80;border-color:#2a9a80;color:#fff}
 .place{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:18px}
 .place th,.place td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -482,12 +482,16 @@ function applyZoom(){
 function drawMarks(){
   if(!mapBase)return;const{pr,W,H}=mapBase,c=cur,t=zt||d3.zoomIdentity;
   const P=ll=>{const q=pr(ll);return q?t.apply(q):[NaN,NaN]};
-  const myp=pins.filter(q=>q.k===c.k&&q.lon!=null);
-  const sp=c.spots.map((s,i)=>{const[x,y]=P([s[2],s[3]]);return{x,y,i}});
+  const spN=new Set(c.spots.map(s=>s[0]));
+  const myp=pins.filter(q=>q.k===c.k&&q.lon!=null&&!spN.has(q.name));
+  const spq=s=>pins.find(z=>z.k===c.k&&z.name===s[0]);
+  const spc=s=>{const q=spq(s);return q?(q.st==="been"?"#2a9a80":"#e8a400"):"#6e1a2b"};
+  const sp=c.spots.map((s,i)=>{const[x,y]=P([s[2],s[3]]);return{x,y,i,col:spc(s)}});
+  document.querySelectorAll("#spots li").forEach(li=>{const n=li.querySelector(".num"),s0=c.spots[+li.dataset.i];if(!n||!s0)return;const q=spq(s0);n.style.background=q?(q.st==="been"?"#2a9a80":"#e8a400"):"";n.style.color=q?(q.st==="been"?"#fff":"#3a2300"):""});
   const [cx,cy]=P(c.cc);
   const label=(x,y,tx)=>{const l=x>W*.62;return `<text x="${x+(l?-12:12)}" y="${y+5}" text-anchor="${l?"end":"start"}" font-size="14" font-weight="700" fill="var(--ink)" stroke="var(--seaL)" stroke-width="4" paint-order="stroke">${esc(tx)}</text>`};
   $("#mk").innerHTML=`<path d="${[...Array(10)].map((_,j)=>{const r=j%2?3.6:8.5,a=Math.PI/5*j-Math.PI/2;return (j?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1)}).join("")}Z" fill="#f2b632" stroke="#7a4b00" stroke-width="1.2" stroke-linejoin="round"><title>首都 ${esc(c.cap)}</title></path>
-  ${sp.map(s=>{const on=s.i===hi;return `<g class="pin" data-i="${s.i}" style="cursor:pointer"><circle cx="${s.x}" cy="${s.y}" r="14" fill="transparent"/><circle cx="${s.x}" cy="${s.y}" r="${on?4:2.3}" fill="${on?"#ff5c7a":"#6e1a2b"}" stroke="#fff" stroke-width=".4"/></g>`}).join("")}
+  ${sp.map(s=>{const on=s.i===hi;return `<g class="pin" data-i="${s.i}" style="cursor:pointer"><circle cx="${s.x}" cy="${s.y}" r="14" fill="transparent"/><circle cx="${s.x}" cy="${s.y}" r="${on?4:2.3}" fill="${on?"#ff5c7a":s.col}" stroke="${s.col==="#6e1a2b"?"#fff":"#3a2a10"}" stroke-width=".4"/></g>`}).join("")}
   ${hi>=0&&sp[hi]?label(sp[hi].x+8,sp[hi].y,short(c.spots[hi][0])):""}
   ${myp.map(q=>{const[x,y]=P([q.lon,q.lat]);const on=q.id===editId||popSel&&popSel.id===q.id;const col=q.st==="been"?"#2a9a80":"#e8a400";return `<g class="mp" data-id="${q.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?4:2.3}" fill="${on?"#ff5c7a":col}" stroke="#3a2a10" stroke-width=".4"/>${on?label(x+2,y,q.name):""}</g>`}).join("")}`;
   drawPop(P,W,H);
