@@ -667,7 +667,7 @@ function openForm(q,ll){const fw=document.querySelector("#s-mine .wrap.folded");
 function closeForm(){$("#pf").hidden=true;editId=null;$("#mineHint").textContent="「＋ 行きたい場所」か「＋ 行った場所」を押してから地図の上をタップすると、その場所にピンを立てて内容を書き込めます。";drawMap()}
 let mineTab=localStorage.getItem("cg-mtab")==="been"?"been":"want",catTab="";
 const CGRP=[["","すべて"],["観光","観光"],["食べ物","食べ物"],["他","その他"]];
-const inCat=(q,c)=>!c||(c==="他"?!["観光","食べ物"].includes(q.cat):q.cat===c);
+const SIGHT=["観光","体験","自然"];const inCat=(q,c)=>!c||(c==="他"?![...SIGHT,"食べ物"].includes(q.cat):c==="観光"?SIGHT.includes(q.cat):q.cat===c);
 $("#ctabs").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;catTab=b.dataset.c;renderMine()});
 $("#mtabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;mineTab=b.dataset.t;try{localStorage.setItem("cg-mtab",mineTab)}catch(_){}renderMine()});
 function renderMine(){
