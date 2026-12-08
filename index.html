@@ -142,6 +142,15 @@ body[data-view=country] .hview{display:none!important}
 .ph a{position:absolute;right:0;bottom:0;font-size:10px;line-height:1.4;padding:1px 5px;background:#0008;color:#fff;text-decoration:none;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .ph.sm a{display:none}
 .ph.none{display:none}
+.mlist li>.ph{grid-column:1/-1;height:150px;margin:6px 0 0}
+.mlist .mup{grid-column:1/-1}
+.mlist .mup .photo{min-height:32px;font-size:13px;padding:4px 10px;margin-top:4px}
+.card .ph{height:150px;margin:6px 0 8px}
+.card .sb{display:flex;flex-wrap:wrap;gap:6px}
+.spotsD{margin-top:4px}
+.spotsD>summary{cursor:pointer;font-weight:700;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);list-style-position:inside}
+.spotsD[open]>summary{margin-bottom:10px}
+#addPin{background:#e8a400;border-color:#e8a400;color:#3a2300}
 .ph .phDel{position:absolute;right:4px;bottom:4px;font:inherit;font-size:11px;padding:2px 8px;border-radius:999px;border:0;background:#000a;color:#fff;cursor:pointer}
 .ph.sm .phDel{display:none}
 .pop .gi .ph.th,.ph.th{flex:none;width:52px;height:52px;margin:0 0 0 auto;border-radius:6px}
@@ -293,7 +302,7 @@ footer{color:var(--sub);font-size:13px}
         </div></div>
       <div>
         <table class="place"><tbody id="placeT"></tbody></table>
-        <ol class="spots" id="spots"></ol>
+        <details class="spotsD" id="spotsD"><summary>おすすめの観光地<span id="spotsN"></span></summary><ol class="spots" id="spots"></ol></details>
       </div>
     </div>
   </div></section>
@@ -378,8 +387,9 @@ function render(){
   $("#alert").hidden=!c.w;$("#alertT").textContent=c.w||"";
   $("#placeT").innerHTML=(c.jp?[["地方",c.g],["県庁所在地",c.cap],["東京から",c.fl],["ベストシーズン",c.s]]:[["地域",FILES.find(f=>f[0]===c.r)[1]],["首都",c.cap],["ベストシーズン",c.s]]).map(([a,b])=>`<tr><th>${a}</th><td>${esc(b)}</td></tr>`).join("");
   $("#spots").innerHTML=c.spots.map((s,i)=>`<li data-i="${i}"><span class="num">${i+1}</span><b>${esc(s[0])}</b><div>${phBox(s[0],[s[2],s[3]],0,c.k)}<p>${esc(s[1])}</p><div class="sb"><a class="photo" href="${img(short(s[0])+" "+short(c.n))}" target="_blank" rel="noopener">${CAM}写真を見る</a>${upBtn(c.k,s[0])}${spotBtns(c,s)}</div></div></li>`).join("");
-  document.querySelectorAll("#spots .ph").forEach(d=>phIO?phIO.observe(d):fillPh(d.parentNode));
-  $("#foods").innerHTML=c.foods.filter(f=>f[0]!=="―").map(([a,b])=>`<div class="card"><h4>${esc(a)}</h4><p>${esc(b)}</p><a class="photo" href="${img(short(a)+" "+short(c.n)+" 料理")}" target="_blank" rel="noopener">${CAM}写真を見る</a></div>`).join("");
+  document.querySelectorAll("#spots .ph").forEach(d=>phIO?phIO.observe(d):fillPh(d.parentNode));$("#spotsN").textContent=`（${c.spots.length}か所）`;
+  $("#foods").innerHTML=c.foods.filter(f=>f[0]!=="―").map(([a,b])=>`<div class="card"><h4>${esc(a)}</h4>${phBox(a,null,0,c.k)}<p>${esc(b)}</p><div class="sb"><a class="photo" href="${img(short(a)+" "+short(c.n)+" 料理")}" target="_blank" rel="noopener">${CAM}写真を見る</a>${upBtn(c.k,a)}</div></div>`).join("");
+  document.querySelectorAll("#foods .ph").forEach(d=>phIO?phIO.observe(d):fillPh(d.parentNode));
   $("#tips").innerHTML=c.tips.map(([a,b])=>`<li><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:""}</li>`).join("");
   $("#s-entry").style.display=c.jp?"none":"";document.querySelector('.nav a[data-s="s-entry"]').style.display=c.jp?"none":"";$("#capL").textContent=c.jp?"県庁所在地":"首都";document.querySelectorAll(".admL").forEach(x=>x.style.display=c.jp?"none":"");
   if(!c.jp)$("#entryT").innerHTML=[["入国",c.v==="SCH"?SCH:c.v],["チップ",c.t],["電源",c.p],["通貨",c.cur]].map(([a,b])=>`<tr><th>${a}</th><td>${esc(b)}</td></tr>`).join("");
@@ -566,6 +576,7 @@ document.addEventListener("click",e=>{const u=e.target.closest(".phUp");if(u){e.
 function confirmDel(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent="もう一度押すと消します";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="写真を消す"}},3000);return false}
 function fillPh(root){[...(root.matches&&root.matches(".ph[data-n]")?[root]:[]),...root.querySelectorAll(".ph[data-n]")].filter(d=>!d.dataset.done).forEach(d=>{d.dataset.done=1;const key=phKey(d.dataset.k,d.dataset.n);(d.dataset.k?myPhoto(key):Promise.resolve(null)).then(b=>{if(b){const u=phURL[key]||(phURL[key]=URL.createObjectURL(b));d.classList.remove("none");d.innerHTML=`<img src="${u}" alt="${esc(d.dataset.n)}の写真"><button type="button" class="phDel">写真を消す</button>`;d.parentNode&&d.parentNode.querySelectorAll(".phUp").forEach(x=>x.lastChild.textContent="写真を変える");return}photoFor(d.dataset.n,d.dataset.ll?d.dataset.ll.split(",").map(Number):null).then(r=>{if(!r){d.classList.add("none");return}d.innerHTML=`<img src="${esc(r.src)}" alt="${esc(d.dataset.n)}の写真" loading="lazy" onerror="this.parentNode.classList.add('none')"><a href="${esc(r.u)}" target="_blank" rel="noopener">写真: Wikipedia「${esc(r.t)}」</a>`})})})}
 const phIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){phIO.unobserve(e.target);fillPh(e.target)}}),{rootMargin:"200px"}):null;
+if($("#spotsD")){$("#spotsD").open=localStorage.getItem("cg-spots-open")==="1";$("#spotsD").addEventListener("toggle",()=>{try{localStorage.setItem("cg-spots-open",$("#spotsD").open?"1":"0")}catch(e){}})}
 function drawPop(pr,W,H){const el=$("#pop");if(!popSel||!cur){el.hidden=true;return}
   const c=cur;let x,y,h;
   if(popSel.grp){const it=popSel.grp.map(g=>{if(g.i!=null){const sp=c.spots[g.i];if(!sp)return null;const pq=pins.find(z=>z.k===c.k&&z.name===sp[0]);return{a:`data-i="${g.i}"`,ph:phBox(sp[0],[sp[2],sp[3]],2,c.k),n:short(sp[0]),ll:[sp[2],sp[3]],col:pq?(pq.st==="been"?"#2a9a80":"#e8a400"):"#6e1a2b",m:"観光地"+(pq?"・"+stL(pq):"")}}const q=pins.find(z=>z.id===g.id);if(q&&popSel.grp.some(o=>o.i!=null&&c.spots[o.i]&&c.spots[o.i][0]===q.name))return null;return q&&q.lon!=null&&{a:`data-id="${esc(q.id)}"`,ph:phBox(q.name,q.approx?null:[q.lon,q.lat],2,q.k),n:q.name,ll:[q.lon,q.lat],col:q.st==="been"?"#2a9a80":"#e8a400",m:stL(q)+"（自分のピン）"}}).filter(Boolean);
@@ -603,7 +614,8 @@ function openForm(q,ll){
 function closeForm(){$("#pf").hidden=true;editId=null;$("#mineHint").textContent="「＋ 行きたい場所」か「＋ 行った場所」を押してから地図の上をタップすると、その場所にピンを立てて内容を書き込めます。";drawMap()}
 function renderMine(){
   if(!cur)return;const list=pins.filter(q=>q.k===cur.k).sort((a,b)=>(a.st==="been")-(b.st==="been")||(b.pri||0)-(a.pri||0));
-  $("#mlist").innerHTML=list.length?list.map(q=>`<li>${pinOf(q)}<div><b>${esc(q.name)}</b><small>${esc([stL(q),q.st==="been"?"":stars(q.pri),q.cat,q.when].filter(Boolean).join("・"))}</small>${q.todo?`<small>${esc(q.todo)}</small>`:""}${q.lon==null?'<small style="color:#c0392b">位置が未設定です。「編集」から地図で選んでください</small>':q.approx?'<small style="color:#b26a00">名前から場所が分からなかったので、仮に首都に立てています。「編集」→「地図で位置を選び直す」で直せます</small>':""}</div><button class="ed" data-id="${q.id}">編集</button></li>`).join(""):"";
+  $("#mlist").innerHTML=list.length?list.map(q=>`<li>${pinOf(q)}<div><b>${esc(q.name)}</b><small>${esc([stL(q),q.st==="been"?"":stars(q.pri),q.cat,q.when].filter(Boolean).join("・"))}</small>${q.todo?`<small>${esc(q.todo)}</small>`:""}${q.lon==null?'<small style="color:#c0392b">位置が未設定です。「編集」から地図で選んでください</small>':q.approx?'<small style="color:#b26a00">名前から場所が分からなかったので、仮に首都に立てています。「編集」→「地図で位置を選び直す」で直せます</small>':""}</div><button class="ed" data-id="${q.id}">編集</button>${phBox(q.name,q.approx||q.lon==null?null:[q.lon,q.lat],0,q.k)}<div class="mup">${upBtn(q.k,q.name)}</div></li>`).join(""):"";
+  document.querySelectorAll("#mlist .ph").forEach(d=>phIO?phIO.observe(d):fillPh(d.parentNode));
 }
 ["#addPin","#addBeen"].forEach(id=>$(id).addEventListener("click",e=>{moveId=null;const st=e.currentTarget.dataset.st;setAdding(!(adding&&addSt===st),st);if(adding&&innerWidth<=820)$(".map").scrollIntoView({behavior:"smooth",block:"center"})}));
 $("#f-st").addEventListener("change",stLabels);
