@@ -302,7 +302,7 @@ input[type=search]{border-color:#e6d6cc;background:#fffaf6;color:#4a3b3a}
   <div class="tabs hview" id="tabs" role="tablist"></div>
   <div class="chips hview" id="chips"><p class="empty">読み込み中…</p></div>
   <div class="hero cview">
-    <div><div class="globe"><svg id="globe" role="img" aria-label="地球儀で見た国の位置"></svg><div class="msg" id="gmsg">地図を読み込み中…</div></div><div class="glg"><span><i style="background:#e88c8c"></i>表示中の国</span><span><i style="background:#e6bf6a"></i>行きたい</span><span><i style="background:#9fb894"></i>行ったことがある</span></div></div>
+    <div><div class="globe"><svg id="globe" role="img" aria-label="地球儀で見た国の位置"></svg><div class="msg" id="gmsg">地図を読み込み中…</div></div><div class="glg"><span><i style="background:#e88c8c"></i><span id="glgCur">表示中の国</span></span><span><i style="background:#e6bf6a"></i>行きたい</span><span><i style="background:#9fb894"></i>行ったことがある</span></div></div>
     <div>
       <div class="name"><h2 id="cName">　</h2><span id="cEn"></span></div>
       <p class="lead" id="cLead"></p>
@@ -472,7 +472,24 @@ $("#back").addEventListener("click",()=>{history.pushState("",document.title,loc
 /* globe */
 const gs=$("#globe");let rot=[-127,-22],anim=0;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function drawRegion(){/* Japanese prefecture: show its 地方 (e.g. 関東) instead of the globe */
+  const W=gs.clientWidth,H=gs.clientHeight;if(!W||!H)return;
+  const byId={};C.forEach(x=>{if(x.jp)byId[x.id]=x});
+  const sub=id=>id==="JP-01"?"北海道":id==="JP-47"?"沖縄":/^(北海道・東北)$/.test(byId[id].g)?"東北":byId[id].g==="九州・沖縄"?"九州":byId[id].g;
+  const rg=sub(cur.id),reg=jpf.features.filter(f=>byId[f.id]&&sub(f.id)===rg);
+  const trim=f=>{const c=byId[f.id];if(f.geometry.type!=="MultiPolygon"||!c.cc||c.cc[1]<30)return f;const ar=f.geometry.coordinates.map(q=>d3.geoArea({type:"Polygon",coordinates:q})),mx=Math.max(...ar),ps=f.geometry.coordinates.filter((q,i)=>ar[i]>=mx*.05);return ps.length?{type:"Feature",geometry:{type:"MultiPolygon",coordinates:ps}}:f};
+  const pr=d3.geoMercator().fitExtent([[18,18],[W-18,H-18]],{type:"FeatureCollection",features:reg.map(trim)}),p=d3.geoPath(pr);
+  const nb=world?world.features.filter(f=>["410","408","156","643","158"].includes(f.id)):[];
+  const lab=reg.map(f=>{const c=byId[f.id],[x,y]=p.centroid(trim(f));return `<text x="${x}" y="${y+4}" text-anchor="middle" font-size="${c===cur?14:12}" font-weight="700" fill="${c===cur?"#fff":"#5b4646"}" stroke="${c===cur?"#b86a68":"#fdfaf6"}" stroke-width="3" paint-order="stroke">${esc(c.n.replace(/[都府県]$/,""))}</text>`}).join("");
+  gs.innerHTML=`<defs><clipPath id="rgc"><rect width="${W}" height="${H}" rx="28"/></clipPath></defs><g clip-path="url(#rgc)"><rect width="${W}" height="${H}" fill="#dde9ec"/>
+  ${nb.map(f=>`<path d="${p(f)||""}" fill="#f1ebe3" stroke="#c9bfb4" stroke-width=".6"/>`).join("")}
+  ${jpf.features.map(f=>{const c=byId[f.id];if(!c)return"";const inR=sub(f.id)===rg;const fill=c===cur?"#e88c8c":isBeen(c.k)?bcol(c.k):isWant(c.k)?"#e6bf6a":inR?"#fbf6ef":"#eee7de";return `<path d="${p(f)||""}" fill="${fill}" stroke="${inR?"#b9a99c":"#d4c8bc"}" stroke-width="${inR?1:.6}" opacity="${inR?1:.75}"/>`}).join("")}
+  ${lab}<text x="16" y="${H-14}" font-size="13" font-weight="700" fill="#8f807b">${esc(rg==="沖縄"||rg==="北海道"?rg:rg.replace(/地方$/,"")+"地方")}</text></g>
+  <rect x=".5" y=".5" width="${W-1}" height="${H-1}" rx="28" fill="none" stroke="#e3d6cb"/>`;
+}
 function drawGlobe(){
+  if($("#glgCur"))$("#glgCur").textContent=cur&&cur.jp?"表示中の県":"表示中の国";
+  if(cur&&cur.jp&&jpf&&window.d3)return drawRegion();
   if(!land110||!cur)return;
   const W=gs.clientWidth,H=gs.clientHeight,R=Math.min(W,H)/2-8;
   const pr=d3.geoOrthographic().scale(R).translate([W/2,H/2]).rotate(rot).clipAngle(90),p=d3.geoPath(pr);
