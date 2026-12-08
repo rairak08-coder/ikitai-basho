@@ -148,6 +148,10 @@ body[data-view=country] .hview{display:none!important}
 .card .ph{height:150px;margin:6px 0 8px}
 .card .sb{display:flex;flex-wrap:wrap;gap:6px}
 .spotsD{margin-top:4px}
+.fh{cursor:pointer;user-select:none;-webkit-user-select:none}
+.fh::after{content:"▾";display:inline-block;margin-left:8px;font-size:.7em;color:var(--sub);transition:transform .2s;vertical-align:.12em}
+.folded>.fh::after{transform:rotate(-90deg)}
+.folded>:not(.fh){display:none!important}
 .spotsD>summary{cursor:pointer;font-weight:700;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);list-style-position:inside}
 .spotsD[open]>summary{margin-bottom:10px}
 #addPin{background:#e8a400;border-color:#e8a400;color:#3a2300}
@@ -576,6 +580,13 @@ document.addEventListener("click",e=>{const u=e.target.closest(".phUp");if(u){e.
 function confirmDel(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent="もう一度押すと消します";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="写真を消す"}},3000);return false}
 function fillPh(root){[...(root.matches&&root.matches(".ph[data-n]")?[root]:[]),...root.querySelectorAll(".ph[data-n]")].filter(d=>!d.dataset.done).forEach(d=>{d.dataset.done=1;const key=phKey(d.dataset.k,d.dataset.n);(d.dataset.k?myPhoto(key):Promise.resolve(null)).then(b=>{if(b){const u=phURL[key]||(phURL[key]=URL.createObjectURL(b));d.classList.remove("none");d.innerHTML=`<img src="${u}" alt="${esc(d.dataset.n)}の写真"><button type="button" class="phDel">写真を消す</button>`;d.parentNode&&d.parentNode.querySelectorAll(".phUp").forEach(x=>x.lastChild.textContent="写真を変える");return}photoFor(d.dataset.n,d.dataset.ll?d.dataset.ll.split(",").map(Number):null).then(r=>{if(!r){d.classList.add("none");return}d.innerHTML=`<img src="${esc(r.src)}" alt="${esc(d.dataset.n)}の写真" loading="lazy" onerror="this.parentNode.classList.add('none')"><a href="${esc(r.u)}" target="_blank" rel="noopener">写真: Wikipedia「${esc(r.t)}」</a>`})})})}
 const phIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){phIO.unobserve(e.target);fillPh(e.target)}}),{rootMargin:"200px"}):null;
+/* every section on a country page can be folded by tapping its heading (remembered on this device) */
+let FOLD={};try{FOLD=JSON.parse(localStorage.getItem("cg-fold")||"{}")}catch(e){}
+document.querySelectorAll("main.cview .sec>.wrap>h3, #mine>h4").forEach(h=>{const box=h.parentNode,id=box.closest("[id]").id;h.classList.add("fh");h.setAttribute("role","button");h.setAttribute("tabindex","0");
+  const set=f=>{box.classList.toggle("folded",f);h.setAttribute("aria-expanded",!f);if(f)FOLD[id]=1;else delete FOLD[id];try{localStorage.setItem("cg-fold",JSON.stringify(FOLD))}catch(e){}};
+  box.classList.toggle("folded",!!FOLD[id]);h.setAttribute("aria-expanded",!FOLD[id]);
+  h.addEventListener("click",()=>set(!box.classList.contains("folded")));h.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();h.click()}})});
+document.querySelector(".nav").addEventListener("click",e=>{const a=e.target.closest("a[data-s]");if(!a)return;const sec=document.getElementById(a.dataset.s);const w=sec&&sec.querySelector(".folded");if(w){w.querySelector(".fh").click()}},true);
 if($("#spotsD")){$("#spotsD").open=localStorage.getItem("cg-spots-open")==="1";$("#spotsD").addEventListener("toggle",()=>{try{localStorage.setItem("cg-spots-open",$("#spotsD").open?"1":"0")}catch(e){}})}
 function drawPop(pr,W,H){const el=$("#pop");if(!popSel||!cur){el.hidden=true;return}
   const c=cur;let x,y,h;
