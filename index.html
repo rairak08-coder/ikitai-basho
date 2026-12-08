@@ -148,11 +148,14 @@ body[data-view=country] .hview{display:none!important}
 .card .ph{height:150px;margin:6px 0 8px}
 .card .sb{display:flex;flex-wrap:wrap;gap:6px}
 .spotsD{margin-top:4px}
-.fh{cursor:pointer;user-select:none;-webkit-user-select:none}
-.fh::after{content:"▾";display:inline-block;margin-left:8px;font-size:.7em;color:var(--sub);transition:transform .2s;vertical-align:.12em}
-.folded>.fh::after{transform:rotate(-90deg)}
+.fh,.spotsD>summary{cursor:pointer;user-select:none;-webkit-user-select:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fh::after,.spotsD>summary::after{content:"";flex:none;width:10px;height:10px;margin-right:6px;border-right:3px solid var(--red2);border-bottom:3px solid var(--red2);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.folded>.fh::after,.spotsD:not([open])>summary::after{transform:rotate(-45deg)}
+.spotsD>summary{list-style:none}
+.spotsD>summary::-webkit-details-marker{display:none}
+#mine>h4,.spotsD>summary{font-size:20px;font-weight:900;color:var(--red2)}
 .folded>:not(.fh){display:none!important}
-.spotsD>summary{cursor:pointer;font-weight:700;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);list-style-position:inside}
+.spotsD>summary{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .spotsD[open]>summary{margin-bottom:10px}
 #addPin{background:#e8a400;border-color:#e8a400;color:#3a2300}
 .ph .phDel{position:absolute;right:4px;bottom:4px;font:inherit;font-size:11px;padding:2px 8px;border-radius:999px;border:0;background:#000a;color:#fff;cursor:pointer}
@@ -306,7 +309,7 @@ footer{color:var(--sub);font-size:13px}
         </div></div>
       <div>
         <table class="place"><tbody id="placeT"></tbody></table>
-        <details class="spotsD" id="spotsD"><summary>おすすめの観光地<span id="spotsN"></span></summary><ol class="spots" id="spots"></ol></details>
+        <details class="spotsD" id="spotsD"><summary><span>おすすめの観光地<small id="spotsN" style="font-size:15px;font-weight:700"></small></span></summary><ol class="spots" id="spots"></ol></details>
       </div>
     </div>
   </div></section>
