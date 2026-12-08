@@ -144,6 +144,9 @@ body[data-view=country] .hview{display:none!important}
 .ph.none{display:none}
 .mlist li>.ph{grid-column:1/-1;height:150px;margin:6px 0 0}
 .mlist .mup{grid-column:1/-1}
+.ctabs{display:flex;gap:6px;margin-top:10px}
+.ctabs button{flex:1 1 0;white-space:nowrap;font:inherit;font-size:13px;min-height:34px;padding:0 4px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--sub);cursor:pointer}
+.ctabs button[aria-pressed=true]{background:#c98a84;border-color:#c98a84;color:#fff;font-weight:700}
 .mtabs{display:flex;gap:0;margin-top:14px;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
 .mtabs button{flex:1;font:inherit;font-size:15px;font-weight:700;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--sub);cursor:pointer}
 .mtabs button[data-t="want"][aria-selected=true]{background:#d9a441;color:#3a2300}
@@ -342,7 +345,7 @@ input[type=search]{border-color:#e6d6cc;background:#fffaf6;color:#4a3b3a}
             <label class="full">メモ<textarea id="f-memo" maxlength="500" placeholder="行き方、予算、参考にしたSNSなど"></textarea></label>
             <div class="row full"><button class="bt pri" type="submit">保存</button><button class="bt" type="button" id="f-cancel">キャンセル</button><button class="bt" type="button" id="f-move">地図で位置を選び直す</button><button class="bt del" type="button" id="f-del">このピンを削除</button></div>
           </form>
-          <div class="mtabs" id="mtabs" role="tablist"><button type="button" role="tab" data-t="want"></button><button type="button" role="tab" data-t="been"></button></div><ul class="mlist" id="mlist"></ul>
+          <div class="mtabs" id="mtabs" role="tablist"><button type="button" role="tab" data-t="want"></button><button type="button" role="tab" data-t="been"></button></div><div class="ctabs" id="ctabs"></div><ul class="mlist" id="mlist"></ul>
         </div>
   </div></section>
   <section class="sec band" id="s-spots"><div class="wrap">
@@ -662,13 +665,18 @@ function openForm(q,ll){const fw=document.querySelector("#s-mine .wrap.folded");
   drawMap();$("#f-name").focus({preventScroll:true});f.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function closeForm(){$("#pf").hidden=true;editId=null;$("#mineHint").textContent="「＋ 行きたい場所」か「＋ 行った場所」を押してから地図の上をタップすると、その場所にピンを立てて内容を書き込めます。";drawMap()}
-let mineTab=localStorage.getItem("cg-mtab")==="been"?"been":"want";
+let mineTab=localStorage.getItem("cg-mtab")==="been"?"been":"want",catTab="";
+const CGRP=[["","すべて"],["観光","観光"],["食べ物","食べ物"],["他","その他"]];
+const inCat=(q,c)=>!c||(c==="他"?!["観光","食べ物"].includes(q.cat):q.cat===c);
+$("#ctabs").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;catTab=b.dataset.c;renderMine()});
 $("#mtabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;mineTab=b.dataset.t;try{localStorage.setItem("cg-mtab",mineTab)}catch(_){}renderMine()});
 function renderMine(){
   if(!cur)return;const all=pins.filter(q=>q.k===cur.k),nw=all.filter(q=>q.st!=="been").length,nb=all.length-nw;
   document.querySelectorAll("#mtabs button").forEach(b=>{const w=b.dataset.t==="want";b.textContent=(w?"行きたい":"行った")+"（"+(w?nw:nb)+"）";b.setAttribute("aria-selected",b.dataset.t===mineTab)});
-  const list=all.filter(q=>(q.st==="been")===(mineTab==="been")).sort((a,b)=>(a.st==="been")-(b.st==="been")||(b.pri||0)-(a.pri||0));
-  $("#mlist").innerHTML=list.length?list.map(q=>`<li>${pinOf(q)}<div><b>${esc(q.name)}</b><small>${esc([stL(q),q.st==="been"?"":stars(q.pri),q.cat,q.when].filter(Boolean).join("・"))}</small>${q.todo?`<small>${esc(q.todo)}</small>`:""}${q.lon==null?'<small style="color:#c0392b">位置が未設定です。「編集」から地図で選んでください</small>':q.approx?'<small style="color:#b26a00">名前から場所が分からなかったので、仮に首都に立てています。「編集」→「地図で位置を選び直す」で直せます</small>':""}</div><button class="ed" data-id="${q.id}">編集</button>${phBox(q.name,q.approx||q.lon==null?null:[q.lon,q.lat],0,q.k)}<div class="mup">${upBtn(q.k,q.name)}</div></li>`).join(""):`<li class="mempty">${mineTab==="been"?"「行った」のピンはまだありません。":"「行きたい」のピンはまだありません。"}</li>`;
+  const inTab=all.filter(q=>(q.st==="been")===(mineTab==="been"));
+  $("#ctabs").innerHTML=CGRP.map(([c,l])=>`<button type="button" data-c="${c}" aria-pressed="${catTab===c}">${l}（${inTab.filter(q=>inCat(q,c)).length}）</button>`).join("");
+  const list=inTab.filter(q=>inCat(q,catTab)).sort((a,b)=>(a.st==="been")-(b.st==="been")||(b.pri||0)-(a.pri||0));
+  $("#mlist").innerHTML=list.length?list.map(q=>`<li>${pinOf(q)}<div><b>${esc(q.name)}</b><small>${esc([stL(q),q.st==="been"?"":stars(q.pri),q.cat,q.when].filter(Boolean).join("・"))}</small>${q.todo?`<small>${esc(q.todo)}</small>`:""}${q.lon==null?'<small style="color:#c0392b">位置が未設定です。「編集」から地図で選んでください</small>':q.approx?'<small style="color:#b26a00">名前から場所が分からなかったので、仮に首都に立てています。「編集」→「地図で位置を選び直す」で直せます</small>':""}</div><button class="ed" data-id="${q.id}">編集</button>${phBox(q.name,q.approx||q.lon==null?null:[q.lon,q.lat],0,q.k)}<div class="mup">${upBtn(q.k,q.name)}</div></li>`).join(""):`<li class="mempty">${(mineTab==="been"?"「行った」":"「行きたい」")+(catTab?"の「"+CGRP.find(x=>x[0]===catTab)[1]+"」":"")}のピンはまだありません。</li>`;
   document.querySelectorAll("#mlist .ph").forEach(d=>phIO?phIO.observe(d):fillPh(d.parentNode));
 }
 ["#addPin","#addBeen"].forEach(id=>$(id).addEventListener("click",e=>{moveId=null;const st=e.currentTarget.dataset.st;setAdding(!(adding&&addSt===st),st);if(adding&&innerWidth<=820)$(".map").scrollIntoView({behavior:"smooth",block:"center"})}));
