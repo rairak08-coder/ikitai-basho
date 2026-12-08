@@ -727,7 +727,7 @@ const RT=document.createElement("div");RT.id="rt";RT.hidden=true;document.body.a
 let rtDest=null;
 function openRt(n,ll){rtDest={n,ll};const h=homeGet();
   RT.innerHTML=`<div class="rtc" role="dialog" aria-label="行き方"><button class="x" aria-label="閉じる">×</button><b class="rtt">${esc(n)}への行き方</b>
-  <label class="rth">出発地（自宅の住所 または 最寄駅）<span><input id="rtIn" placeholder="例：世田谷区三軒茶屋2丁目 / 三軒茶屋駅" value="${esc(h?h.t:"")}"><button type="button" id="rtSave">${h?"変更":"保存"}</button></span></label>
+  <label class="rth">出発地（自宅の住所 または 最寄駅）<span><input id="rtIn" placeholder="例：東京都世田谷区三軒茶屋2丁目 / 三軒茶屋駅" value="${esc(h?h.t:"")}"><button type="button" id="rtSave">${h?"変更":"保存"}</button></span></label>
   <p class="rtm" id="rtMsg">${h?`出発地：${esc(h.label||h.t)}`:"自宅の住所か最寄駅を入れると、時間の目安が出ます。この端末の中にだけ保存されます。"}</p><div id="rtBody"></div></div>`;
   RT.hidden=false;document.body.style.overflow="hidden";rtFill()}
 function closeRt(){RT.hidden=true;document.body.style.overflow=""}
