@@ -180,6 +180,7 @@ body[data-view=country] .hview{display:none!important}
 
 .mine{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .mine h4{margin:0 0 4px;font-size:18px;color:#2f6fd0}
+#mine.mine{margin:0;padding:0;border:0;background:none}
 .mine .hint{margin:0 0 12px;font-size:14px;color:var(--sub)}
 .bt{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .bt.pri{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
@@ -282,16 +283,22 @@ footer{color:var(--sub);font-size:13px}
 </header>
 <div class="alert cview" id="alert" hidden><div class="wrap"><b>注意</b><span id="alertT"></span></div></div>
 <nav class="nav cview" aria-label="項目"><div class="wrap">
-  <a href="#" class="cn" data-s="top" id="navName"></a><a href="#" data-s="s-map">地図と観光地</a><a href="#" data-s="s-food">食べ物</a><a href="#" data-s="s-tips">知っておきたいこと</a><a href="#" data-s="s-entry">入国・お金・電源</a>
+  <a href="#" class="cn" data-s="top" id="navName"></a><a href="#" data-s="s-map">地図</a><a href="#" data-s="s-mine">自分のピン</a><a href="#" data-s="s-spots">おすすめ</a><a href="#" data-s="s-food">食べ物</a><a href="#" data-s="s-tips">知っておきたいこと</a><a href="#" data-s="s-entry">入国・お金・電源</a>
 </div></nav>
 <main class="cview">
   <section class="sec band" id="s-map"><div class="wrap">
-    <h3>地図と観光地</h3><p class="sub" id="mapSub">地図の点か下の一覧をタップすると、詳しい内容が出ます。地図はピンチ（パソコンはホイール）か右上の「＋」で拡大でき、拡大すると細かい海岸線や国境に切り替わります。「＋ 行きたい」「＋ 行った」を押すと、その観光地にそのままピンが立ちます。</p>
+    <h3>地図と基本情報</h3><p class="sub" id="mapSub">地図の点か下の一覧をタップすると、詳しい内容が出ます。地図はピンチ（パソコンはホイール）か右上の「＋」で拡大でき、拡大すると細かい海岸線や国境に切り替わります。「＋ 行きたい」「＋ 行った」を押すと、その観光地にそのままピンが立ちます。</p>
     <div class="geo">
       <div class="mapcol"><div class="map"><svg id="map" role="img" aria-label="国内の観光地の地図"></svg><div class="msg" id="mmsg">地図を読み込み中…</div><div class="pop" id="pop" hidden></div><div class="zc"><button type="button" id="zi" aria-label="拡大">＋</button><button type="button" id="zo" aria-label="縮小">－</button><button type="button" id="zr" aria-label="元の大きさに戻す" hidden>⟲</button></div><span class="zst" id="zst"></span></div>
         <div class="legend"><span><i style="background:#6e1a2b"></i>観光地</span><span><b style="color:#d99a00;font-size:15px;margin-right:4px">★</b><span id="capL">首都</span></span><span class="admL"><i style="width:16px;height:0;border-radius:0;border-top:1.5px dashed #b9a27a;vertical-align:4px"></i>州・県などの境界</span><span><i style="background:#e8a400"></i>行きたい場所のピン</span><span><i style="background:#2a9a80"></i>行った場所のピン</span></div>
+      </div>
+      <div><table class="place"><tbody id="placeT"></tbody></table></div>
+    </div>
+  </div></section>
+  <section class="sec band" id="s-mine"><div class="wrap">
+    <h3>自分のピン</h3>
         <div class="mine" id="mine">
-          <h4>自分のピン</h4>
+          
           <p class="hint" id="mineHint">「＋ 行きたい場所」か「＋ 行った場所」を押してから地図の上をタップすると、その場所にピンを立てて内容を書き込めます。</p>
           <div class="row"><button class="bt pri" id="addPin" data-st="want" aria-pressed="false">＋ 行きたい場所</button><button class="bt pri gr" id="addBeen" data-st="been" aria-pressed="false">＋ 行った場所</button><button class="bt" id="addNoMap">住所や文章で追加</button></div>
           <form class="pf" id="pf" hidden>
@@ -308,12 +315,11 @@ footer{color:var(--sub);font-size:13px}
             <div class="row full"><button class="bt pri" type="submit">保存</button><button class="bt" type="button" id="f-cancel">キャンセル</button><button class="bt" type="button" id="f-move">地図で位置を選び直す</button><button class="bt del" type="button" id="f-del">このピンを削除</button></div>
           </form>
           <ul class="mlist" id="mlist"></ul>
-        </div></div>
-      <div>
-        <table class="place"><tbody id="placeT"></tbody></table>
-        <details class="spotsD" id="spotsD"><summary><span>おすすめの観光地<small id="spotsN" style="font-size:15px;font-weight:700"></small></span></summary><ol class="spots" id="spots"></ol></details>
-      </div>
-    </div>
+        </div>
+  </div></section>
+  <section class="sec band" id="s-spots"><div class="wrap">
+    <h3><span>おすすめの観光地<small id="spotsN" style="font-size:15px;font-weight:700"></small></span></h3>
+    <ol class="spots" id="spots"></ol>
   </div></section>
   <section class="sec band" id="s-food"><div class="wrap"><h3>食べ物</h3><p class="sub">現地で食べたい名物</p><div class="grid" id="foods"></div></div></section>
   <section class="sec band" id="s-tips"><div class="wrap"><h3>知っておきたいこと</h3><p class="sub">マナー・治安・ルール・便利な情報</p><ul class="list" id="tips"></ul></div></section>
@@ -587,7 +593,7 @@ function fillPh(root){[...(root.matches&&root.matches(".ph[data-n]")?[root]:[]),
 const phIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){phIO.unobserve(e.target);fillPh(e.target)}}),{rootMargin:"200px"}):null;
 /* every section on a country page can be folded by tapping its heading (remembered on this device) */
 let FOLD={};try{FOLD=JSON.parse(localStorage.getItem("cg-fold")||"{}")}catch(e){}
-document.querySelectorAll("main.cview .sec>.wrap>h3, #mine>h4").forEach(h=>{const box=h.parentNode,id=box.closest("[id]").id;h.classList.add("fh");h.setAttribute("role","button");h.setAttribute("tabindex","0");
+document.querySelectorAll("main.cview .sec>.wrap>h3").forEach(h=>{const box=h.parentNode,id=box.closest("[id]").id;h.classList.add("fh");h.setAttribute("role","button");h.setAttribute("tabindex","0");
   const set=f=>{box.classList.toggle("folded",f);h.setAttribute("aria-expanded",!f);if(f)FOLD[id]=1;else delete FOLD[id];try{localStorage.setItem("cg-fold",JSON.stringify(FOLD))}catch(e){}};
   box.classList.toggle("folded",!!FOLD[id]);h.setAttribute("aria-expanded",!FOLD[id]);
   h.addEventListener("click",()=>set(!box.classList.contains("folded")));h.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();h.click()}})});
@@ -616,10 +622,10 @@ const CAT=["観光","食べ物","体験","自然","買い物","宿","その他"]
 const PINc=c=>`<svg class="pinI" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22 L6 12 A7 7 0 1 1 18 12 Z" fill="${c}"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>`;const pinOf=q=>PINc(q.st==="been"?"#2a9a80":"#e8a400");const stL=q=>q.st==="been"?"行った":"行きたい";
 const stars=n=>"★".repeat(+n||0);
 let addSt="want";
-function setAdding(on,st){adding=on;if(st)addSt=st;$(".map").classList.toggle("adding",on);[["#addPin","want","＋ 行きたい場所"],["#addBeen","been","＋ 行った場所"]].forEach(([id,v,t])=>{const a=on&&addSt===v;$(id).setAttribute("aria-pressed",a);$(id).textContent=a?"地図をタップ（もう一度押すと中止）":t})}
+function setAdding(on,st){adding=on;if(on){const mw=document.querySelector("#s-map .wrap.folded");if(mw)mw.querySelector(".fh").click()}if(st)addSt=st;$(".map").classList.toggle("adding",on);[["#addPin","want","＋ 行きたい場所"],["#addBeen","been","＋ 行った場所"]].forEach(([id,v,t])=>{const a=on&&addSt===v;$(id).setAttribute("aria-pressed",a);$(id).textContent=a?"地図をタップ（もう一度押すと中止）":t})}
 function stLabels(){const b=$("#f-st").value==="been";$("#whenL").firstChild.textContent=b?"行った時期":"行きたい時期";$("#todoL").firstChild.textContent=b?"したこと・思い出":"やりたいこと";$("#f-todo").placeholder=b?"例：夕日を見ながらディナー":"例：天井の仏塔の写真を撮る"}
 function parseLL(v){const m=String(v||"").match(/(-?\d+(?:\.\d+)?)\s*[,、，\s]\s*(-?\d+(?:\.\d+)?)/);if(!m)return null;const la=+m[1],lo=+m[2];return Math.abs(la)<=90&&Math.abs(lo)<=180?[lo,la]:null}
-function openForm(q,ll){
+function openForm(q,ll){const fw=document.querySelector("#s-mine .wrap.folded");if(fw)fw.querySelector(".fh").click();
   editId=q?q.id:null;const f=$("#pf");f.hidden=false;$("#f-st").value=q?(q.st==="been"?"been":"want"):addSt;stLabels();
   $("#f-name").value=q?q.name:"";$("#f-todo").value=q?q.todo||"":"";$("#f-when").value=q?q.when||"":"";$("#f-pri").value=q?String(q.pri||2):"2";$("#f-cat").value=q&&CAT.includes(q.cat)?q.cat:"観光";$("#f-memo").value=q?q.memo||"":"";
   formLL=q&&q.lon!=null&&!q.approx?[q.lon,q.lat]:(ll||null);formLLsrc=ll&&!q?"tap":q?"pin":"";$("#f-addr").value=q?q.addr||"":"";$("#f-free").value="";$("#freeMsg").textContent="";
