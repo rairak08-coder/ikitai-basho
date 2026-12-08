@@ -487,9 +487,35 @@ function drawRegion(){/* Japanese prefecture: show its 地方 (e.g. 関東) inst
   ${lab}<text x="16" y="${H-14}" font-size="13" font-weight="700" fill="#8f807b">${esc(rg==="沖縄"||rg==="北海道"?rg:rg.replace(/地方$/,"")+"地方")}</text></g>
   <rect x=".5" y=".5" width="${W-1}" height="${H-1}" rx="28" fill="none" stroke="#e3d6cb"/>`;
 }
+let areaKey="";
+function drawArea(){/* country page: flat map of the surrounding area instead of the globe */
+  const W=gs.clientWidth,H=gs.clientHeight;if(!W||!H)return;
+  const key=cur.k+"|"+W+"|"+H+"|"+JSON.stringify(want)+JSON.stringify(been)+pins.length;if(key===areaKey&&gs.querySelector("#arc"))return;areaKey=key;
+  const byId={};C.forEach(x=>{if(!x.jp&&x.id)byId[x.id]=x});
+  const trim=(f,r=.05)=>{if(!f||f.geometry.type!=="MultiPolygon")return f;const ar=f.geometry.coordinates.map(q=>d3.geoArea({type:"Polygon",coordinates:q})),mx=Math.max(...ar);return{type:"Feature",geometry:{type:"MultiPolygon",coordinates:f.geometry.coordinates.filter((q,i)=>ar[i]>=mx*r)}}};
+  const sel=feat(cur),ts=sel?trim(sel):null;
+  let lo0,la0,lo1,la1;if(ts){[[lo0,la0],[lo1,la1]]=d3.geoBounds(trim(sel,.25));if(lo1<lo0)lo1+=360}else{lo0=lo1=cur.cc[0];la0=la1=cur.cc[1]}
+  const clon=(lo0+lo1)/2,clat=Math.max(-70,Math.min(70,(la0+la1)/2)),hs=Math.min(170,Math.max((lo1-lo0)*.8,16)),vs=Math.max((la1-la0)*.8,11);
+  const box={type:"MultiPoint",coordinates:[[clon-hs,Math.max(-78,clat-vs)],[clon+hs,Math.min(78,clat+vs)],[clon-hs,Math.min(78,clat+vs)],[clon+hs,Math.max(-78,clat-vs)],[clon,Math.max(-78,clat-vs)],[clon,Math.min(78,clat+vs)]]};
+  const pr=d3.geoMercator().rotate([-clon,0]).fitExtent([[14,14],[W-14,H-14]],box),p=d3.geoPath(pr);
+  const fill=f=>{const c=byId[f.id];if(c===cur||f===sel)return"#e88c8c";if(!c)return"#f1ebe3";return isBeen(c.k)?bcol(c.k):isWant(c.k)?"#e6bf6a":"#fbf6ef"};
+  const land=world.features.map(f=>{const d=p(f);return d?`<path d="${d}" fill="${fill(f)}" stroke="${f===sel?"#b86a68":"#c9bfb4"}" stroke-width="${f===sel?1.2:.6}"/>`:""}).join("");
+  const inV=([x,y])=>x>12&&x<W-12&&y>12&&y<H-12,placed=[];
+  const fits=([x,y],w)=>!placed.some(([a,b,c])=>Math.abs(a-x)<(w+c)/2+4&&Math.abs(b-y)<16);
+  let lab="";const tx=(xy,t,me)=>{const w=t.length*(me?14:11);placed.push([xy[0],xy[1],w]);return `<text x="${xy[0]}" y="${xy[1]+4}" text-anchor="middle" font-size="${me?14:11}" font-weight="700" fill="${me?"#fff":"#6b5a57"}" stroke="${me?"#b86a68":"#fdfaf6"}" stroke-width="3" paint-order="stroke">${esc(t)}</text>`};
+  let mxy=ts?p.centroid(ts):pr(cur.cc);if(!mxy||!isFinite(mxy[0])||!inV(mxy))mxy=pr(cur.cc);
+  let dot="";if(!ts||p.area(ts)<80)dot=`<circle cx="${mxy[0]}" cy="${mxy[1]}" r="9" fill="#e88c8c" opacity=".35"/><circle cx="${mxy[0]}" cy="${mxy[1]}" r="4.5" fill="#e88c8c" stroke="#b86a68" stroke-width="1.2"/>`;
+  lab+=tx(dot?[mxy[0],mxy[1]-14]:mxy,cur.n,true);
+  const nb=world.features.filter(f=>f!==sel&&byId[f.id]).map(f=>({f,c:byId[f.id],a:p.area(f)})).filter(o=>o.a>500&&o.c.cc&&d3.geoDistance(o.c.cc,[clon,clat])<1.3).sort((a,b)=>b.a-a.a);
+  let n=0;for(const o of nb){if(n>=14)break;const t=trim(o.f),xy=p.centroid(t);if(!xy||!isFinite(xy[0])||!inV(xy))continue;const nm=o.c.n;if(!fits(xy,nm.length*11))continue;lab+=tx(xy,nm,false);n++}
+  gs.innerHTML=`<defs><clipPath id="arc"><rect width="${W}" height="${H}" rx="28"/></clipPath></defs><g clip-path="url(#arc)"><rect width="${W}" height="${H}" fill="#dde9ec"/>${land}${dot}${lab}</g>
+  <rect x=".5" y=".5" width="${W-1}" height="${H-1}" rx="28" fill="none" stroke="#e3d6cb"/>`;
+}
 function drawGlobe(){
   if($("#glgCur"))$("#glgCur").textContent=cur&&cur.jp?"表示中の県":"表示中の国";
   if(cur&&cur.jp&&jpf&&window.d3)return drawRegion();
+  if(cur&&!cur.jp&&world&&window.d3)return drawArea();
+  areaKey="";
   if(!land110||!cur)return;
   const W=gs.clientWidth,H=gs.clientHeight,R=Math.min(W,H)/2-8;
   const pr=d3.geoOrthographic().scale(R).translate([W/2,H/2]).rotate(rot).clipAngle(90),p=d3.geoPath(pr);
