@@ -144,6 +144,10 @@ body[data-view=country] .hview{display:none!important}
 .ph.none{display:none}
 .ph .phDel{position:absolute;right:4px;bottom:4px;font:inherit;font-size:11px;padding:2px 8px;border-radius:999px;border:0;background:#000a;color:#fff;cursor:pointer}
 .ph.sm .phDel{display:none}
+.pop .gi .ph.th,.ph.th{flex:none;width:52px;height:52px;margin:0 0 0 auto;border-radius:6px}
+.ph.th a,.ph.th .phDel{display:none}
+.gi span{flex:1;min-width:0}
+.pop .gl{max-height:none}
 .phUp{cursor:pointer;font:inherit;font-size:14px;font-weight:700}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:99;font-size:14px}
 .spots li .ph{height:140px;margin:6px 0 4px}
@@ -527,7 +531,7 @@ function place(el,x,y,W,H){el.hidden=false;el.style.maxHeight=(H-16)+"px";el.sty
 function nearHits(svg,sel,e,R){const r=svg.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;const out=[];
   svg.querySelectorAll(sel).forEach(g=>{const c=g.querySelector("circle");if(!c)return;const d=Math.hypot(+c.getAttribute("cx")-px,+c.getAttribute("cy")-py);if(d<=R)out.push({d,o:g.dataset.i!=null?{i:+g.dataset.i}:{id:g.dataset.id}})});
   return out.sort((a,b)=>a.d-b.d).map(x=>x.o)}
-const giBtn=(attr,col,n,m)=>`<li><button class="gi" ${attr}><i style="background:${col}"></i><span>${esc(n)}<small>${esc(m)}</small></span></button></li>`;
+const giBtn=(attr,col,n,m,ph)=>`<li><button class="gi" ${attr}><i style="background:${col}"></i><span>${esc(n)}<small>${esc(m)}</small></span>${ph||""}</button></li>`;
 /* one photo per place: Wikipedia page image, looked up by name (cached on this device) */
 let IMGC={};try{IMGC=JSON.parse(localStorage.getItem("cg-img2")||"{}");localStorage.removeItem("cg-img")}catch(e){}
 const imgReq={};
@@ -544,7 +548,7 @@ function photoFor(name,ll){const key=name+"|"+(ll?ll.map(v=>(+v).toFixed(2)).joi
   const exact=()=>fetch(Q+"titles="+encodeURIComponent(base)).then(r=>r.json()).then(d=>pick(d,false));
   const search=()=>ll?fetch(Q+"generator=search&gsrlimit=5&gsrsearch="+encodeURIComponent(base)).then(r=>r.json()).then(d=>pick(d,true)):null;
   return imgReq[key]=exact().then(r=>r||search()).then(r=>{r=r||null;IMGC[key]=r;try{localStorage.setItem("cg-img2",JSON.stringify(IMGC))}catch(e){}return r}).catch(()=>null).finally(()=>{delete imgReq[key]})}
-const phBox=(name,ll,sm,k)=>`<div class="ph${sm?" sm":""}" data-n="${esc(name)}" data-k="${esc(k||"")}" data-ll="${ll?ll.join(","):""}"></div>`;
+const phBox=(name,ll,sm,k)=>`<div class="ph${sm===2?" th":sm?" sm":""}" data-n="${esc(name)}" data-k="${esc(k||"")}" data-ll="${ll?ll.join(","):""}"></div>`;
 /* own photos: stored on this device in IndexedDB, keyed by place (country key + name) */
 const phKey=(k,n)=>k+"|"+n;
 let phDBp=null;const phDB=()=>phDBp||(phDBp=new Promise((ok,ng)=>{try{const r=indexedDB.open("cg-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("ph");r.onsuccess=()=>ok(r.result);r.onerror=()=>ng(r.error)}catch(e){ng(e)}}));
@@ -564,9 +568,9 @@ function fillPh(root){[...(root.matches&&root.matches(".ph[data-n]")?[root]:[]),
 const phIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){phIO.unobserve(e.target);fillPh(e.target)}}),{rootMargin:"200px"}):null;
 function drawPop(pr,W,H){const el=$("#pop");if(!popSel||!cur){el.hidden=true;return}
   const c=cur;let x,y,h;
-  if(popSel.grp){const it=popSel.grp.map(g=>{if(g.i!=null){const sp=c.spots[g.i];if(!sp)return null;const pq=pins.find(z=>z.k===c.k&&z.name===sp[0]);return{a:`data-i="${g.i}"`,n:short(sp[0]),ll:[sp[2],sp[3]],col:pq?(pq.st==="been"?"#2a9a80":"#e8a400"):"#6e1a2b",m:"観光地"+(pq?"・"+stL(pq):"")}}const q=pins.find(z=>z.id===g.id);if(q&&popSel.grp.some(o=>o.i!=null&&c.spots[o.i]&&c.spots[o.i][0]===q.name))return null;return q&&q.lon!=null&&{a:`data-id="${esc(q.id)}"`,n:q.name,ll:[q.lon,q.lat],col:q.st==="been"?"#2a9a80":"#e8a400",m:stL(q)+"（自分のピン）"}}).filter(Boolean);
+  if(popSel.grp){const it=popSel.grp.map(g=>{if(g.i!=null){const sp=c.spots[g.i];if(!sp)return null;const pq=pins.find(z=>z.k===c.k&&z.name===sp[0]);return{a:`data-i="${g.i}"`,ph:phBox(sp[0],[sp[2],sp[3]],2,c.k),n:short(sp[0]),ll:[sp[2],sp[3]],col:pq?(pq.st==="been"?"#2a9a80":"#e8a400"):"#6e1a2b",m:"観光地"+(pq?"・"+stL(pq):"")}}const q=pins.find(z=>z.id===g.id);if(q&&popSel.grp.some(o=>o.i!=null&&c.spots[o.i]&&c.spots[o.i][0]===q.name))return null;return q&&q.lon!=null&&{a:`data-id="${esc(q.id)}"`,ph:phBox(q.name,q.approx?null:[q.lon,q.lat],2,q.k),n:q.name,ll:[q.lon,q.lat],col:q.st==="been"?"#2a9a80":"#e8a400",m:stL(q)+"（自分のピン）"}}).filter(Boolean);
     if(!it.length){el.hidden=true;return}[x,y]=pr(it[0].ll);
-    el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>この辺りに${it.length}か所</b><ul class="gl">${it.map(v=>giBtn(v.a,v.col,v.n,v.m)).join("")}</ul>`;place(el,x,y,W,H);return}
+    el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>この辺りに${it.length}か所</b><ul class="gl">${it.map(v=>giBtn(v.a,v.col,v.n,v.m,v.ph)).join("")}</ul>`;place(el,x,y,W,H);fillPh(el);return}
   if(popSel.i!=null){const s=c.spots[popSel.i];if(!s){el.hidden=true;return}[x,y]=pr([s[2],s[3]]);
     h=`<button class="x" aria-label="閉じる">×</button><b>${popSel.i+1}. ${esc(s[0])}</b>${phBox(s[0],[s[2],s[3]],0,c.k)}<p>${esc(s[1])}</p><div class="sb"><a class="photo" href="${img(short(s[0])+" "+short(c.n))}" target="_blank" rel="noopener">${CAM}写真を見る</a>${upBtn(c.k,s[0])}<a class="photo" href="${gmap(s[3],s[2])}" target="_blank" rel="noopener">Googleマップ</a>${spotBtns(c,s)}</div>`}
   else{const q=pins.find(z=>z.id===popSel.id);if(!q||q.lon==null){el.hidden=true;return}[x,y]=pr([q.lon,q.lat]);
@@ -820,7 +824,7 @@ function wZoomBy(k){if(wZoom)d3.select(ws).transition().duration(reduce?0:300).c
 $("#wzi").addEventListener("click",()=>wZoomBy(2));$("#wzo").addEventListener("click",()=>wZoomBy(.5));$("#wzr").addEventListener("click",()=>{if(wZoom)d3.select(ws).transition().duration(reduce?0:300).call(wZoom.transform,d3.zoomIdentity)});
 function wPop(pr,W,H){
   const el=$("#wpop"),q=wSel&&pins.find(z=>z.id===wSel);
-  if(wGrp&&!wSel){const L=wGrp.map(id=>pins.find(z=>z.id===id)).filter(z=>z&&z.lon!=null);if(L.length){const xy=pr([L[0].lon,L[0].lat]);if(xy){el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>この辺りに${L.length}か所</b><ul class="gl">${L.map(z=>{const c=C.find(v=>v.k===z.k);return giBtn(`data-id="${esc(z.id)}"`,z.st==="been"?"#2a9a80":"#e8a400",z.name,[c?short(c.n):"",stL(z)].filter(Boolean).join("・"))}).join("")}</ul>`;place(el,xy[0],xy[1],W,H);return}}}
+  if(wGrp&&!wSel){const L=wGrp.map(id=>pins.find(z=>z.id===id)).filter(z=>z&&z.lon!=null);if(L.length){const xy=pr([L[0].lon,L[0].lat]);if(xy){el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>この辺りに${L.length}か所</b><ul class="gl">${L.map(z=>{const c=C.find(v=>v.k===z.k);return giBtn(`data-id="${esc(z.id)}"`,z.st==="been"?"#2a9a80":"#e8a400",z.name,[c?short(c.n):"",stL(z)].filter(Boolean).join("・"),phBox(z.name,z.approx?null:[z.lon,z.lat],2,z.k))}).join("")}</ul>`;place(el,xy[0],xy[1],W,H);fillPh(el);return}}}
   if(q&&q.lon!=null&&pr([q.lon,q.lat])){const c=C.find(z=>z.k===q.k);const[x,y]=pr([q.lon,q.lat]);el.innerHTML=`<button class="x" aria-label="閉じる">×</button>${phBox(q.name,q.approx?null:[q.lon,q.lat],1,q.k)}<b>${esc(q.name)}</b><div class="meta">${esc([c?short(c.n):"",stL(q),q.st==="been"?"":stars(q.pri),q.when].filter(Boolean).join("・"))}</div>${q.todo?`<p>${esc(q.todo)}</p>`:""}<div class="sb"><button class="ed2" data-k="${q.k}" data-id="${q.id}">${c&&c.jp?"この県":"この国"}のページで見る</button></div>`;if(wGrp)el.querySelector(".x").insertAdjacentHTML("afterend",'<button class="bk">← 近くの一覧に戻る</button>');place(el,x,y,W,H);fillPh(el)}else el.hidden=true;
 }
 let wSel=null,wGrp=null;
