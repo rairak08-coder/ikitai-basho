@@ -278,6 +278,16 @@ input[type=search]{border-color:#e6d6cc;background:#fffaf6;color:#4a3b3a}
 .mode button[aria-pressed=true]{background:#c98a84;color:#fff}
 .sec h3,.sec>.wrap>h3.fh,#mine>h4{color:#b0645f}
 .bt,.sp,.photo,.ed{border-radius:999px}
+#rt{position:fixed;inset:0;background:rgba(70,50,50,.35);z-index:60;display:flex;align-items:flex-end;justify-content:center}#rt[hidden]{display:none}
+.rtc{background:#fffaf6;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));position:relative;box-shadow:0 -6px 24px rgba(90,60,60,.15)}
+.rtc .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:24px;color:#8f807b;cursor:pointer}
+.rtt{display:block;font-size:18px;color:#b0645f;margin:0 30px 12px 0}
+.rth{display:block;font-size:13px;color:#8f807b;font-weight:700}.rth span{display:flex;gap:8px;margin-top:6px}.rth input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.rth button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:0 16px;background:#c98a84;color:#fff}
+.rtm{font-size:13px;color:#6b5a57;margin:8px 0 6px}
+.rtr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.rtr>div{flex:1}.rtr b{font-size:17px}.rtr small,.rts small{display:block;font-size:12px;color:#8f807b}.rtr .photo{margin:0}
+.ri{width:38px;height:38px;border-radius:50%;background:#f4e7dc;color:#b0645f;display:grid;place-items:center;flex:none}.ri svg,.rtB svg{width:20px;height:20px}
+.rts{border-top:1px solid var(--line);padding-top:12px}.rts ul{list-style:none;margin:8px 0;padding:0}.rts li{display:flex;align-items:center;gap:10px;padding:8px 0}.rts li>div{flex:1}.rts .photo{margin:0}.rtw{color:#8f807b;font-size:13px}
+.rtn{font-size:12px;color:#8f807b;line-height:1.6;margin:4px 0 0}
 </style>
 </head>
 <body data-view="home">
@@ -679,9 +689,9 @@ function drawPop(pr,W,H){const el=$("#pop");if(!popSel||!cur){el.hidden=true;ret
     if(!it.length){el.hidden=true;return}[x,y]=pr(it[0].ll);
     el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>この辺りに${it.length}か所</b><ul class="gl">${it.map(v=>giBtn(v.a,v.col,v.n,v.m,v.ph)).join("")}</ul>`;place(el,x,y,W,H);fillPh(el);return}
   if(popSel.i!=null){const s=c.spots[popSel.i];if(!s){el.hidden=true;return}[x,y]=pr([s[2],s[3]]);
-    h=`<button class="x" aria-label="閉じる">×</button><b>${popSel.i+1}. ${esc(s[0])}</b>${phBox(s[0],[s[2],s[3]],0,c.k)}<p>${esc(s[1])}</p><div class="sb"><a class="photo" href="${img(short(s[0])+" "+short(c.n))}" target="_blank" rel="noopener">${CAM}写真を見る</a>${upBtn(c.k,s[0])}<a class="photo" href="${gmap(s[3],s[2])}" target="_blank" rel="noopener">Googleマップ</a>${spotBtns(c,s)}</div>`}
+    h=`<button class="x" aria-label="閉じる">×</button><b>${popSel.i+1}. ${esc(s[0])}</b>${phBox(s[0],[s[2],s[3]],0,c.k)}<p>${esc(s[1])}</p><div class="sb"><a class="photo" href="${img(short(s[0])+" "+short(c.n))}" target="_blank" rel="noopener">${CAM}写真を見る</a>${upBtn(c.k,s[0])}<a class="photo" href="${gmap(s[3],s[2])}" target="_blank" rel="noopener">Googleマップ</a>${c.jp?rtBtn(s[0],[s[2],s[3]]):""}${spotBtns(c,s)}</div>`}
   else{const q=pins.find(z=>z.id===popSel.id);if(!q||q.lon==null){el.hidden=true;return}[x,y]=pr([q.lon,q.lat]);
-    h=`<button class="x" aria-label="閉じる">×</button><b>${esc(q.name)}</b>${phBox(q.name,q.approx?null:[q.lon,q.lat],0,q.k)}<div class="meta">${esc([stL(q),q.st==="been"?"":stars(q.pri),q.cat,q.when].filter(Boolean).join("・"))}</div>${q.todo?`<p>${q.st==="been"?"思い出":"やりたいこと"}：${esc(q.todo)}</p>`:""}${q.addr?`<p>住所：${esc(q.addr)}</p>`:""}${q.memo?`<p>メモ：${esc(q.memo)}</p>`:""}${q.approx?`<p style="color:#b26a00">仮の位置（${c.jp?"県庁所在地":"首都"}）です</p>`:""}<div class="sb"><a class="photo" href="${img(q.name+" "+short(c.n))}" target="_blank" rel="noopener">${CAM}写真を見る</a>${upBtn(q.k,q.name)}<a class="photo" href="${gmap(q.lat,q.lon)}" target="_blank" rel="noopener">Googleマップ</a><button class="ed2" data-id="${q.id}">編集</button></div>`}
+    h=`<button class="x" aria-label="閉じる">×</button><b>${esc(q.name)}</b>${phBox(q.name,q.approx?null:[q.lon,q.lat],0,q.k)}<div class="meta">${esc([stL(q),q.st==="been"?"":stars(q.pri),q.cat,q.when].filter(Boolean).join("・"))}</div>${q.todo?`<p>${q.st==="been"?"思い出":"やりたいこと"}：${esc(q.todo)}</p>`:""}${q.addr?`<p>住所：${esc(q.addr)}</p>`:""}${q.memo?`<p>メモ：${esc(q.memo)}</p>`:""}${q.approx?`<p style="color:#b26a00">仮の位置（${c.jp?"県庁所在地":"首都"}）です</p>`:""}<div class="sb"><a class="photo" href="${img(q.name+" "+short(c.n))}" target="_blank" rel="noopener">${CAM}写真を見る</a>${upBtn(q.k,q.name)}<a class="photo" href="${gmap(q.lat,q.lon)}" target="_blank" rel="noopener">Googleマップ</a>${c.jp&&!q.approx?rtBtn(q.name,[q.lon,q.lat]):""}<button class="ed2" data-id="${q.id}">編集</button></div>`}
   if(popSel.back)h=h.replace("</button>",'</button><button class="bk">← 近くの一覧に戻る</button>');el.innerHTML=h;place(el,x,y,W,H);fillPh(el)}
 $("#pop").addEventListener("click",e=>{
   const gi=e.target.closest(".gi");if(gi){const back=popSel&&popSel.grp;if(gi.dataset.i!=null){hi=+gi.dataset.i;popSel={i:hi,back};document.querySelectorAll("#spots li").forEach(x=>x.classList.toggle("on",+x.dataset.i===hi))}else{hi=-1;popSel={id:gi.dataset.id,back}}drawMap();return}
@@ -689,6 +699,54 @@ $("#pop").addEventListener("click",e=>{
   if(e.target.closest(".x")){popSel=null;hi=-1;document.querySelectorAll("#spots li").forEach(x=>x.classList.remove("on"));drawMap();return}
   const sb=e.target.closest(".sp");if(sb){spotPin(+sb.dataset.i,sb.dataset.st);return}
   const ed=e.target.closest(".ed2");if(ed){const q=pins.find(z=>z.id===ed.dataset.id);popSel=null;openForm(q)}});
+
+/* route from home (Japan only) */
+const RTI={car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg>',train:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 20l-2 2M15 20l2 2M9 14h.01M15 14h.01"/></svg>'};
+const rtBtn=(n,ll)=>`<button type="button" class="photo rtB" data-n="${esc(n)}" data-ll="${ll[0]},${ll[1]}">${RTI.train}行き方</button>`;
+const homeGet=()=>{try{return JSON.parse(localStorage.getItem("cg-home")||"null")}catch(e){return null}};
+const kmOf=(a,b)=>d3.geoDistance(a,b)*6371;
+const fmtMin=m=>{m=m<60?Math.max(5,Math.round(m/5)*5):Math.round(m/10)*10;return m<60?`約${m}分`:`約${Math.floor(m/60)}時間${m%60?m%60+"分":""}`};
+const carMin=d=>{const r=d*1.3;return r/(r<10?22:r<40?32:r<150?55:75)*60+5};
+const trainMin=d=>15+d*1.25/(d<15?25:d<60?40:d<250?90:160)*60;
+const gdir=(o,ll,m)=>"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(o)+"&destination="+(+ll[1]).toFixed(5)+","+(+ll[0]).toFixed(5)+"&travelmode="+m;
+const ovp=q=>fetch("https://overpass-api.de/api/interpreter?data="+encodeURIComponent("[out:json][timeout:20];"+q)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const jpName=t=>t["name:ja"]||t.name||"";
+async function staByName(t){const n=t.replace(/^(ＪＲ|JR|東京メトロ|都営|地下鉄|私鉄)\s*/i,"").replace(/駅.*$/,"").trim();if(!n)return null;
+  const d=await ovp(`node["railway"~"^(station|halt)$"]["name"="${n.replace(/["\\]/g,"")}"](24,122,46,146);out 10;`);const e=(d.elements||[])[0];return e?{ll:[e.lon,e.lat],label:jpName(e.tags)+"駅"}:null}
+async function homeFind(t){t=t.trim();const pc=C.find(c=>c.jp&&t.includes(c.n))||C.find(c=>c.jp&&t.startsWith(c.n.replace(/[都府県]$/,"")));
+  if(pc&&!/駅/.test(t)){const r=await jpLocal(pc,t);if(r)return{ll:r.ll,label:r.place}}
+  try{const s=await staByName(t);if(s)return s}catch(e){}
+  if(pc){const r=await jpLocal(pc,t);if(r)return{ll:r.ll,label:r.place}}
+  return null}
+async function nearSta(ll){const key=ll.map(v=>(+v).toFixed(4)).join(",");let cache={};try{cache=JSON.parse(localStorage.getItem("cg-sta")||"{}")}catch(e){}if(cache[key])return cache[key];
+  let out=[];for(const r of [2500,8000]){const d=await ovp(`node["railway"~"^(station|halt)$"](around:${r},${ll[1]},${ll[0]});out 40;`);const by={};
+    (d.elements||[]).forEach(e=>{const n=jpName(e.tags);if(!n)return;const m=kmOf(ll,[e.lon,e.lat])*1000;const o=by[n]||(by[n]={n,m,ll:[e.lon,e.lat],ops:[]});if(m<o.m){o.m=m;o.ll=[e.lon,e.lat]}const op=e.tags.operator;if(op&&!o.ops.includes(op))o.ops.push(op)});
+    out=Object.values(by).sort((a,b)=>a.m-b.m).slice(0,3);if(out.length)break}
+  out=out.map(o=>({n:o.n.replace(/駅$/,""),m:Math.round(o.m),ll:o.ll,ops:o.ops.slice(0,3)}));cache[key]=out;try{localStorage.setItem("cg-sta",JSON.stringify(cache))}catch(e){}return out}
+const RT=document.createElement("div");RT.id="rt";RT.hidden=true;document.body.appendChild(RT);
+let rtDest=null;
+function openRt(n,ll){rtDest={n,ll};const h=homeGet();
+  RT.innerHTML=`<div class="rtc" role="dialog" aria-label="行き方"><button class="x" aria-label="閉じる">×</button><b class="rtt">${esc(n)}への行き方</b>
+  <label class="rth">出発地（自宅の住所 または 最寄駅）<span><input id="rtIn" placeholder="例：世田谷区三軒茶屋2丁目 / 三軒茶屋駅" value="${esc(h?h.t:"")}"><button type="button" id="rtSave">${h?"変更":"保存"}</button></span></label>
+  <p class="rtm" id="rtMsg">${h?`出発地：${esc(h.label||h.t)}`:"自宅の住所か最寄駅を入れると、時間の目安が出ます。この端末の中にだけ保存されます。"}</p><div id="rtBody"></div></div>`;
+  RT.hidden=false;document.body.style.overflow="hidden";rtFill()}
+function closeRt(){RT.hidden=true;document.body.style.overflow=""}
+async function rtFill(){const h=homeGet(),{n,ll}=rtDest,b=$("#rtBody");if(!b)return;
+  const stHTML=`<div class="rts"><b>${esc(short(n))}の最寄駅</b><ul id="rtSta"><li class="rtw">駅を探しています…</li></ul><p class="rtn">どの改札・どの出口を出るかは、上の「電車ルート・出口」を押すとGoogleマップの経路に「○○改札」「A1出口」のように出ます（駅によっては出ないこともあります）。</p></div>`;
+  if(!h){b.innerHTML=stHTML}else{const d=h.ll?kmOf(h.ll,ll):null;
+    b.innerHTML=`<div class="rtr"><span class="ri">${RTI.car}</span><div><b>車　${d!=null?fmtMin(carMin(d)):"—"}</b><small>${d!=null?`直線で約${d<10?d.toFixed(1):Math.round(d)}km・距離からの目安`:"出発地の位置が分からないため目安なし"}</small></div><a class="photo" href="${gdir(h.t,ll,"driving")}" target="_blank" rel="noopener">車ルート</a></div>
+    <div class="rtr"><span class="ri">${RTI.train}</span><div><b>電車　${d!=null?(d<1.5?"徒歩圏":fmtMin(trainMin(d))):"—"}</b><small>${d!=null?"目安です。乗り換えや本数で前後します":"「電車ルート・出口」で正確な時間を見られます"}</small></div><a class="photo" href="${gdir(h.t,ll,"transit")}" target="_blank" rel="noopener">電車ルート・出口</a></div>${stHTML}`}
+  const ul=$("#rtSta");
+  try{const L=await nearSta(ll);if(!ul.isConnected)return;
+    ul.innerHTML=L.length?L.map(o=>`<li><div><b>${esc(o.n)}駅</b>　徒歩約${Math.max(1,Math.ceil(o.m*1.3/80))}分<small>約${o.m<1000?o.m+"m":(o.m/1000).toFixed(1)+"km"}${o.ops.length?"・"+esc(o.ops.join("、")):""}</small></div><a class="photo" href="https://www.google.com/maps/dir/?api=1&origin=${(+o.ll[1]).toFixed(5)},${(+o.ll[0]).toFixed(5)}&destination=${(+ll[1]).toFixed(5)},${(+ll[0]).toFixed(5)}&travelmode=walking" target="_blank" rel="noopener">駅から徒歩ルート</a></li>`).join(""):'<li class="rtw">近くに駅が見つかりませんでした（バスや車で行く場所かもしれません）</li>'}
+  catch(e){if(ul.isConnected)ul.innerHTML='<li class="rtw">駅を調べられませんでした（電波の良いところでもう一度開いてください）</li>'}}
+RT.addEventListener("click",async e=>{if(e.target===RT||e.target.closest(".x")){closeRt();return}
+  if(e.target.closest("#rtSave")){const t=$("#rtIn").value.trim(),m=$("#rtMsg");if(!t){localStorage.removeItem("cg-home");m.textContent="出発地を消しました";rtFill();return}
+    m.textContent="場所を調べています…";let r=null;try{r=await homeFind(t)}catch(err){}
+    localStorage.setItem("cg-home",JSON.stringify({t,ll:r?r.ll:null,label:r?r.label:""}));
+    m.textContent=r?`出発地：${r.label||t}`:"位置が分からなかったので、時間の目安は出せません（Googleマップのルートは使えます）。都道府県から書くか「○○駅」と入れてみてください";$("#rtSave").textContent="変更";rtFill()}});
+RT.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="rtIn"){e.preventDefault();$("#rtSave").click()}if(e.key==="Escape")closeRt()});
+document.addEventListener("click",e=>{const b=e.target.closest(".rtB");if(!b)return;e.stopPropagation();openRt(b.dataset.n,b.dataset.ll.split(",").map(Number))},true);
 
 /* my pins */
 let mapPr=null,adding=false,editId=null,moveId=null;
@@ -719,7 +777,7 @@ function renderMine(){
   const inTab=all.filter(q=>(q.st==="been")===(mineTab==="been"));
   $("#ctabs").innerHTML=CGRP.map(([c,l])=>`<button type="button" data-c="${c}" aria-pressed="${catTab===c}">${l}（${inTab.filter(q=>inCat(q,c)).length}）</button>`).join("");
   const list=inTab.filter(q=>inCat(q,catTab)).sort((a,b)=>(a.st==="been")-(b.st==="been")||(b.pri||0)-(a.pri||0));
-  $("#mlist").innerHTML=list.length?list.map(q=>`<li>${pinOf(q)}<div><b>${esc(q.name)}</b><small>${esc([stL(q),q.st==="been"?"":stars(q.pri),q.cat,q.when].filter(Boolean).join("・"))}</small>${q.todo?`<small>${esc(q.todo)}</small>`:""}${q.lon==null?'<small style="color:#c0392b">位置が未設定です。「編集」から地図で選んでください</small>':q.approx?'<small style="color:#b26a00">名前から場所が分からなかったので、仮に首都に立てています。「編集」→「地図で位置を選び直す」で直せます</small>':""}</div><button class="ed" data-id="${q.id}">編集</button>${phBox(q.name,q.approx||q.lon==null?null:[q.lon,q.lat],0,q.k)}<div class="mup">${upBtn(q.k,q.name)}<a class="photo" href="${img(q.name+" "+short(cur.n))}" target="_blank" rel="noopener">${CAM}写真を見る</a></div></li>`).join(""):`<li class="mempty">${(mineTab==="been"?"「行った」":"「行きたい」")+(catTab?"の「"+CGRP.find(x=>x[0]===catTab)[1]+"」":"")}のピンはまだありません。</li>`;
+  $("#mlist").innerHTML=list.length?list.map(q=>`<li>${pinOf(q)}<div><b>${esc(q.name)}</b><small>${esc([stL(q),q.st==="been"?"":stars(q.pri),q.cat,q.when].filter(Boolean).join("・"))}</small>${q.todo?`<small>${esc(q.todo)}</small>`:""}${q.lon==null?'<small style="color:#c0392b">位置が未設定です。「編集」から地図で選んでください</small>':q.approx?'<small style="color:#b26a00">名前から場所が分からなかったので、仮に首都に立てています。「編集」→「地図で位置を選び直す」で直せます</small>':""}</div><button class="ed" data-id="${q.id}">編集</button>${phBox(q.name,q.approx||q.lon==null?null:[q.lon,q.lat],0,q.k)}<div class="mup">${upBtn(q.k,q.name)}<a class="photo" href="${img(q.name+" "+short(cur.n))}" target="_blank" rel="noopener">${CAM}写真を見る</a>${cur.jp&&q.lon!=null&&!q.approx?rtBtn(q.name,[q.lon,q.lat]):""}</div></li>`).join(""):`<li class="mempty">${(mineTab==="been"?"「行った」":"「行きたい」")+(catTab?"の「"+CGRP.find(x=>x[0]===catTab)[1]+"」":"")}のピンはまだありません。</li>`;
   document.querySelectorAll("#mlist .ph").forEach(d=>phIO?phIO.observe(d):fillPh(d.parentNode));
 }
 ["#addPin","#addBeen"].forEach(id=>$(id).addEventListener("click",e=>{moveId=null;const st=e.currentTarget.dataset.st;setAdding(!(adding&&addSt===st),st);if(adding&&innerWidth<=820)$(".map").scrollIntoView({behavior:"smooth",block:"center"})}));
