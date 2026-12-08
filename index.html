@@ -288,6 +288,11 @@ input[type=search]{border-color:#e6d6cc;background:#fffaf6;color:#4a3b3a}
 .ri{width:38px;height:38px;border-radius:50%;background:#f4e7dc;color:#b0645f;display:grid;place-items:center;flex:none}.ri svg,.rtB svg{width:20px;height:20px}
 .rts{border-top:1px solid var(--line);padding-top:12px}.rts ul{list-style:none;margin:8px 0;padding:0}.rts li{display:flex;align-items:center;gap:10px;padding:8px 0}.rts li>div{flex:1}.rts .photo{margin:0}.rtw{color:#8f807b;font-size:13px}
 .rtn{font-size:12px;color:#8f807b;line-height:1.6;margin:4px 0 0}
+.ph .phPos{position:absolute;left:6px;top:6px;font:inherit;font-size:11px;padding:3px 9px;border-radius:999px;border:0;background:#0009;color:#fff;cursor:pointer;z-index:2}
+.ph.sm .phPos,.ph.th .phPos{display:none}
+.ph.adj{outline:3px solid #e88c8c;outline-offset:-3px}.ph.adj img{touch-action:none;cursor:grab}.ph.adj .phPos,.ph.adj .phDel,.ph.adj a{display:none}
+.ph .phHint{position:absolute;left:0;right:0;top:0;padding:5px 8px;font-size:11px;background:#000a;color:#fff;pointer-events:none;text-align:center}
+.ph .phDone{position:absolute;right:6px;bottom:6px;font:inherit;font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px;border:0;background:#c98a84;color:#fff;cursor:pointer}
 </style>
 </head>
 <body data-view="home">
@@ -673,7 +678,29 @@ function alertPh(){const m=document.createElement("div");m.className="toast";m.t
 document.addEventListener("click",e=>{const u=e.target.closest(".phUp");if(u){e.stopPropagation();phTarget=phKey(u.dataset.k,u.dataset.n);phIn.click();return}
   const d=e.target.closest(".phDel");if(d){e.stopPropagation();const box=d.closest(".ph");const key=phKey(box.dataset.k,box.dataset.n);if(!confirmDel(d))return;phTx("readwrite",st=>st.delete(key)).then(()=>refreshPh(key))}},true);
 function confirmDel(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent="もう一度押すと消します";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="写真を消す"}},3000);return false}
-function fillPh(root){[...(root.matches&&root.matches(".ph[data-n]")?[root]:[]),...root.querySelectorAll(".ph[data-n]")].filter(d=>!d.dataset.done).forEach(d=>{d.dataset.done=1;const key=phKey(d.dataset.k,d.dataset.n);(d.dataset.k?myPhoto(key):Promise.resolve(null)).then(b=>{if(b){const u=phURL[key]||(phURL[key]=URL.createObjectURL(b));d.classList.remove("none");d.innerHTML=`<img src="${u}" alt="${esc(d.dataset.n)}の写真"><button type="button" class="phDel">写真を消す</button>`;d.parentNode&&d.parentNode.querySelectorAll(".phUp").forEach(x=>x.lastChild.textContent="写真を変える");return}photoFor(d.dataset.n,d.dataset.ll?d.dataset.ll.split(",").map(Number):null).then(r=>{if(!r){d.classList.add("none");return}d.innerHTML=`<img src="${esc(r.src)}" alt="${esc(d.dataset.n)}の写真" loading="lazy" onerror="this.parentNode.classList.add('none')"><a href="${esc(r.u)}" target="_blank" rel="noopener">写真: Wikipedia「${esc(r.t)}」</a>`})})})}
+/* photo position: drag to choose which part shows in the frame (saved per place on this device) */
+let PHPOS={};try{PHPOS=JSON.parse(localStorage.getItem("cg-phpos")||"{}")}catch(e){}
+const posOf=key=>{const v=PHPOS[key];return v?`${v[0]}% ${v[1]}%`:"50% 50%"};
+const POSB='<button type="button" class="phPos">位置を調整</button>';
+let phAdj=null;
+function adjEnd(save){if(!phAdj)return;const{d,key,pos}=phAdj;phAdj=null;d.classList.remove("adj");d.querySelectorAll(".phDone,.phHint").forEach(x=>x.remove());
+  if(save){PHPOS[key]=pos.map(v=>Math.round(v));try{localStorage.setItem("cg-phpos",JSON.stringify(PHPOS))}catch(e){}}
+  document.querySelectorAll(".ph[data-n] img").forEach(im=>{const b=im.closest(".ph");if(phKey(b.dataset.k,b.dataset.n)===key)im.style.objectPosition=posOf(key)})}
+document.addEventListener("click",e=>{const b=e.target.closest(".phPos");if(b){e.stopPropagation();e.preventDefault();const d=b.closest(".ph");if(phAdj)adjEnd(true);
+    const key=phKey(d.dataset.k,d.dataset.n),v=PHPOS[key]||[50,50];phAdj={d,key,pos:[v[0],v[1]]};d.classList.add("adj");
+    d.insertAdjacentHTML("beforeend",'<span class="phHint">写真を指で動かして位置を合わせてください</span><button type="button" class="phDone">完了</button>');return}
+  const dn=e.target.closest(".phDone");if(dn){e.stopPropagation();e.preventDefault();adjEnd(true);return}
+  if(phAdj&&e.target.closest(".ph.adj")){e.stopPropagation();e.preventDefault()}},true);
+let drag=null;
+document.addEventListener("pointerdown",e=>{if(!phAdj)return;const im=e.target.closest(".ph.adj img");if(!im||im.closest(".ph")!==phAdj.d)return;e.preventDefault();
+  const bw=im.clientWidth,bh=im.clientHeight,nw=im.naturalWidth||bw,nh=im.naturalHeight||bh,sc=Math.max(bw/nw,bh/nh);
+  drag={x:e.clientX,y:e.clientY,p:[...phAdj.pos],ow:nw*sc-bw,oh:nh*sc-bh,im};try{im.setPointerCapture(e.pointerId)}catch(_){}},true);
+document.addEventListener("pointermove",e=>{if(!drag||!phAdj)return;e.preventDefault();const c=v=>Math.max(0,Math.min(100,v));
+  const x=drag.ow>1?c(drag.p[0]-(e.clientX-drag.x)/drag.ow*100):drag.p[0],y=drag.oh>1?c(drag.p[1]-(e.clientY-drag.y)/drag.oh*100):drag.p[1];
+  phAdj.pos=[x,y];drag.im.style.objectPosition=`${x}% ${y}%`},{capture:true,passive:false});
+const dragEnd=()=>{drag=null};document.addEventListener("pointerup",dragEnd,true);document.addEventListener("pointercancel",dragEnd,true);
+document.addEventListener("touchmove",e=>{if(drag)e.preventDefault()},{passive:false});
+function fillPh(root){[...(root.matches&&root.matches(".ph[data-n]")?[root]:[]),...root.querySelectorAll(".ph[data-n]")].filter(d=>!d.dataset.done).forEach(d=>{d.dataset.done=1;const key=phKey(d.dataset.k,d.dataset.n);(d.dataset.k?myPhoto(key):Promise.resolve(null)).then(b=>{if(b){const u=phURL[key]||(phURL[key]=URL.createObjectURL(b));d.classList.remove("none");d.innerHTML=`<img src="${u}" alt="${esc(d.dataset.n)}の写真" style="object-position:${posOf(key)}"><button type="button" class="phDel">写真を消す</button>${POSB}`;d.parentNode&&d.parentNode.querySelectorAll(".phUp").forEach(x=>x.lastChild.textContent="写真を変える");return}photoFor(d.dataset.n,d.dataset.ll?d.dataset.ll.split(",").map(Number):null).then(r=>{if(!r){d.classList.add("none");return}d.innerHTML=`<img src="${esc(r.src)}" alt="${esc(d.dataset.n)}の写真" style="object-position:${posOf(key)}" loading="lazy" onerror="this.parentNode.classList.add('none')"><a href="${esc(r.u)}" target="_blank" rel="noopener">写真: Wikipedia「${esc(r.t)}」</a>${POSB}`})})})}
 const phIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){phIO.unobserve(e.target);fillPh(e.target)}}),{rootMargin:"200px"}):null;
 /* every section on a country page can be folded by tapping its heading (remembered on this device) */
 let FOLD={};try{FOLD=JSON.parse(localStorage.getItem("cg-fold")||"{}")}catch(e){}
