@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#6e1a2b">
+<meta name="theme-color" content="#f6e9e1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="行きたい場所">
@@ -22,7 +22,7 @@
    COLOUR passport burgundy band, white pages, gold for the chosen country, sea blue
    TYPE Zen Kaku Gothic New 900 for names, 400/500 for text
    LAYOUT laptop: title, region tabs, country chips, globe | name + facts; below, map | numbered sights. Phone: stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141011);--ink:light-dark(#1d1416,#f3ecec);--sub:light-dark(#6b5a5d,#b8a9ab);--line:light-dark(#eadfe0,#3a2d30);--card:light-dark(#faf6f6,#1d1719);--red:#6e1a2b;--red2:light-dark(#8c2236,#ff9aa8);--gold:#f2b632;--seaL:light-dark(#d9e9f3,#13283a);--landL:light-dark(#f1ece4,#2a2426);--landS:light-dark(#d6cfc4,#3d3437);--sel:light-dark(#fbe7b0,#5a4413);--adm:light-dark(#b9a27a,#8a7a5c)}
+:root{color-scheme:light dark;--bg:light-dark(#fdfaf6,#1a1615);--ink:light-dark(#463b3a,#f1e9e6);--sub:light-dark(#8f807b,#b9aaa5);--line:light-dark(#efe5dc,#3a302e);--card:light-dark(#f8f1ea,#231d1c);--red:#a87b86;--red2:light-dark(#b0645f,#ff9aa8);--gold:#e6bf6a;--seaL:light-dark(#dde9ec,#13283a);--landL:light-dark(#f5efe7,#2a2426);--landS:light-dark(#d6cfc4,#3d3437);--sel:light-dark(#fbe7b0,#5a4413);--adm:light-dark(#b9a27a,#8a7a5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
@@ -49,28 +49,28 @@ input::placeholder{color:#f3d6d6}
 .chip[aria-current=true]{background:#fff;color:var(--red);border-color:#fff;font-weight:700}
 .chip.warn{border-style:dashed}
 .chip .st{color:var(--gold);margin-left:4px}
-.chip.wantc{background:#f2b632;border-color:#f2b632;color:#3a2300}
+.chip.wantc{background:#e6bf6a;border-color:#e6bf6a;color:#3a2300}
 .chip.wantc .st{color:#3a2300}
-.chip.been{background:#9edcc6;border-color:#9edcc6;color:#06291f}
-.chip.been.l2{background:#3fb59a;border-color:#3fb59a}
-.chip.been.l3{background:#137a5e;border-color:#137a5e;color:#fff}
+.chip.been{background:#d3dfcb;border-color:#d3dfcb;color:#2f3b2b}
+.chip.been.l2{background:#9fb894;border-color:#9fb894}
+.chip.been.l3{background:#6b8c64;border-color:#6b8c64;color:#fff}
 .bseg{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
 .bseg .lb{font-size:14px;color:#cfe;opacity:.85}
-.been-b[data-l="1"][aria-pressed=true]{background:#9edcc6;border-color:#9edcc6}
-.been-b[data-l="3"][aria-pressed=true]{background:#137a5e;border-color:#137a5e;color:#fff}
-.chip.been[aria-current=true]{background:#fff;color:var(--red);box-shadow:0 0 0 3px #3fb59a}
+.been-b[data-l="1"][aria-pressed=true]{background:#d3dfcb;border-color:#d3dfcb}
+.been-b[data-l="3"][aria-pressed=true]{background:#6b8c64;border-color:#6b8c64;color:#fff}
+.chip.been[aria-current=true]{background:#fff;color:var(--red);box-shadow:0 0 0 3px #9fb894}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .been-b{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #7fe0c8;background:transparent;color:#7fe0c8;cursor:pointer;font-weight:700}
-.been-b[aria-pressed=true]{background:#3fb59a;border-color:#3fb59a;color:#06291f}
+.been-b[aria-pressed=true]{background:#9fb894;border-color:#9fb894;color:#2f3b2b}
 .wmap{position:relative;width:100%;aspect-ratio:2/1.05;border-radius:14px;overflow:hidden;background:var(--seaL);border:1px solid var(--line)}
 .wmap svg{position:absolute;inset:0;width:100%;height:100%}
 .wmap path.c{cursor:pointer}
 .stat{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin:0 0 16px}
-.stat b{font-size:clamp(36px,5vw,52px);line-height:1;font-weight:900;color:#2a9a80}
+.stat b{font-size:clamp(36px,5vw,52px);line-height:1;font-weight:900;color:#7fa077}
 .stat span{color:var(--sub);font-size:15px}
 #blist{display:none!important}
 .blist{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.blist button{font:inherit;font-size:14px;padding:4px 12px;min-height:34px;border-radius:999px;border:1px solid #3fb59a;background:color-mix(in srgb,#3fb59a 15%,var(--bg));color:var(--ink);cursor:pointer}
+.blist button{font:inherit;font-size:14px;padding:4px 12px;min-height:34px;border-radius:999px;border:1px solid #9fb894;background:color-mix(in srgb,#9fb894 15%,var(--bg));color:var(--ink);cursor:pointer}
 .empty{color:#f3d6d6;font-size:15px;margin:8px 0}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:24px}
@@ -146,8 +146,8 @@ body[data-view=country] .hview{display:none!important}
 .mlist .mup{grid-column:1/-1}
 .mtabs{display:flex;gap:0;margin-top:14px;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
 .mtabs button{flex:1;font:inherit;font-size:15px;font-weight:700;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--sub);cursor:pointer}
-.mtabs button[data-t="want"][aria-selected=true]{background:#e8a400;color:#3a2300}
-.mtabs button[data-t="been"][aria-selected=true]{background:#2a9a80;color:#fff}
+.mtabs button[data-t="want"][aria-selected=true]{background:#d9a441;color:#3a2300}
+.mtabs button[data-t="been"][aria-selected=true]{background:#7fa077;color:#fff}
 .mlist .mempty{display:block;color:var(--sub);font-size:14px;border-style:dashed}
 .mlist .mup .photo{min-height:32px;font-size:13px;padding:4px 10px;margin-top:4px}
 .card .ph{height:150px;margin:6px 0 8px}
@@ -164,7 +164,7 @@ body[data-view=country] .hview{display:none!important}
 .folded>:not(.fh){display:none!important}
 .spotsD>summary{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .spotsD[open]>summary{margin-bottom:10px}
-#addPin{background:#e8a400;border-color:#e8a400;color:#3a2300}
+#addPin{background:#d9a441;border-color:#d9a441;color:#3a2300}
 .ph .phDel{position:absolute;right:4px;bottom:4px;font:inherit;font-size:11px;padding:2px 8px;border-radius:999px;border:0;background:#000a;color:#fff;cursor:pointer}
 .ph.sm .phDel{display:none}
 .pop .gi .ph.th,.ph.th{flex:none;width:52px;height:52px;margin:0 0 0 auto;border-radius:6px}
@@ -184,16 +184,16 @@ body[data-view=country] .hview{display:none!important}
 .pop .ed2{font:inherit;font-size:14px;font-weight:700;min-height:36px;padding:0 12px;margin-top:6px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 
 .mine{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.mine h4{margin:0 0 4px;font-size:18px;color:#2f6fd0}
+.mine h4{margin:0 0 4px;font-size:18px;color:#c98a84}
 #mine.mine{margin:0;padding:0;border:0;background:none}
 .mine .hint{margin:0 0 12px;font-size:14px;color:var(--sub)}
 .bt{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.bt.pri{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
+.bt.pri{background:#c98a84;border-color:#c98a84;color:#fff}
 .bt.del{color:#c0392b}
-.bt.pri.gr{background:#2a9a80;border-color:#2a9a80}
-.bt[aria-pressed=true]{background:#2f6fd0;color:#fff;border-color:#2f6fd0}
+.bt.pri.gr{background:#7fa077;border-color:#7fa077}
+.bt[aria-pressed=true]{background:#c98a84;color:#fff;border-color:#c98a84}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.map.adding{outline:3px dashed #2f6fd0;outline-offset:-3px}
+.map.adding{outline:3px dashed #c98a84;outline-offset:-3px}
 .map.adding svg{cursor:crosshair}
 .mlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .mlist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
@@ -207,7 +207,7 @@ form.pf label{display:grid;gap:4px;font-size:14px;color:var(--sub)}
 form.pf .full{grid-column:1/-1}
 form.pf input,form.pf select,form.pf textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
 form.pf textarea{min-height:72px;resize:vertical}
-form.pf input:focus-visible,form.pf select:focus-visible,form.pf textarea:focus-visible,textarea#imp:focus-visible{outline:3px solid #2f6fd0;outline-offset:1px}
+form.pf input:focus-visible,form.pf select:focus-visible,form.pf textarea:focus-visible,textarea#imp:focus-visible{outline:3px solid #c98a84;outline-offset:1px}
 .req{color:#c0392b}
 .geo2{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--sub)}
 .geo2:has(#geoBtn[hidden]):has(#geoMsg:empty){display:none}
@@ -215,7 +215,7 @@ form.pf input:focus-visible,form.pf select:focus-visible,form.pf textarea:focus-
 .fmt pre{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:14px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .fmt h4{margin:0 0 8px;font-size:18px}
 textarea#imp{font:14px/1.6 ui-monospace,Menlo,monospace;width:100%;min-height:180px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink)}
-.ok{font-size:14px;margin:8px 0 0;color:#2a9a80;min-height:1.4em}
+.ok{font-size:14px;margin:8px 0 0;color:#7fa077;min-height:1.4em}
 .allpins{margin-top:24px}
 .allpins h4{margin:0 0 8px;font-size:18px}
 .allpins .grp{margin-bottom:12px}
@@ -234,8 +234,8 @@ textarea#imp{font:14px/1.6 ui-monospace,Menlo,monospace;width:100%;min-height:18
 .photo svg{width:16px;height:16px}
 .sb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .sp{font:inherit;font-size:14px;font-weight:700;min-height:36px;padding:0 12px;margin-top:6px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.sp.w[aria-pressed=true]{background:#e8a400;border-color:#e8a400;color:#3a2300}
-.sp.b[aria-pressed=true]{background:#2a9a80;border-color:#2a9a80;color:#fff}
+.sp.w[aria-pressed=true]{background:#d9a441;border-color:#d9a441;color:#3a2300}
+.sp.b[aria-pressed=true]{background:#7fa077;border-color:#7fa077;color:#fff}
 .place{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:18px}
 .place th,.place td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .place th{font-weight:500;color:var(--sub);width:8em;white-space:nowrap}
@@ -252,6 +252,29 @@ textarea#imp{font:14px/1.6 ui-monospace,Menlo,monospace;width:100%;min-height:18
 footer{color:var(--sub);font-size:13px}
 @media(max-width:820px){.hero,.geo{grid-template-columns:minmax(0,1fr)}.globe{max-width:380px}}
 @media(max-width:600px){input[type=search]{width:100%}.ctrl{width:100%}.place th{width:6.5em;white-space:normal}.chips{max-height:180px}}
+
+/* soft "kusumi" palette (rai's wish): cream, dusty rose, sage, mustard */
+.cover{background:linear-gradient(165deg,#f9ebe5 0%,#f4e7dc 55%,#efe4d8 100%);color:#4a3b3a}
+.top p,.tab,.empty,.globe .msg,.glg,.name span,.facts dt,.mode button,input::placeholder,.bseg .lb{color:#9a8580}
+input[type=search]{border-color:#e6d6cc;background:#fffaf6;color:#4a3b3a}
+.tog,.back{border-color:#dfcbc0;color:#6d5754}
+.back:hover{background:#fff6}
+.tabs{border-bottom-color:#e8d9cf}
+.tab[aria-selected=true]{color:#4a3b3a;border-bottom-color:#c98a84}
+.chip{border-color:#e8d9cf;background:#fffaf6;color:#5a4a48}
+.chip:hover{background:#fff}
+.chip[aria-current=true],.chip.been[aria-current=true]{background:#c98a84;color:#fff;border-color:#c98a84}
+.chip .st,.want{color:#b2852b}
+.lead{color:#5d4c4a}
+.been-b{border-color:#9fb894;color:#6b8c64}
+.been-b[aria-pressed=true]{color:#2f3b2b}
+.addh{border-color:#c98a84;background:#c98a84;color:#fff}
+.facts{background:#ecdcd2;border-color:#ecdcd2}
+.facts div{background:#fdf6f1}
+.mode{background:#fff7f2!important;border:1px solid #ecdcd2}
+.mode button[aria-pressed=true]{background:#c98a84;color:#fff}
+.sec h3,.sec>.wrap>h3.fh,#mine>h4{color:#b0645f}
+.bt,.sp,.photo,.ed{border-radius:999px}
 </style>
 </head>
 <body data-view="home">
@@ -269,14 +292,14 @@ footer{color:var(--sub);font-size:13px}
   <div class="mcard hview"><h3 class="mh">マイマップ</h3>
     <div class="stat"><b id="bN">0</b><span id="bT">「行ったことがある」を押した国が緑色になります。地図の国を押すとその国のページに移動します。</span></div>
     <div class="wmap"><svg id="wmap" role="img" aria-label="行ったことがある場所の地図"></svg><div class="pop" id="wpop" hidden></div><div class="zc"><button type="button" id="wzi" aria-label="拡大">＋</button><button type="button" id="wzo" aria-label="縮小">－</button><button type="button" id="wzr" aria-label="元の大きさに戻す" hidden>⟲</button></div></div>
-    <div class="legend"><span><i style="background:#137a5e"></i>住んだ</span><span><i style="background:#3fb59a"></i>泊まった</span><span><i style="background:#9edcc6"></i>訪れた</span><span><i style="background:#f2b632"></i>行きたい</span><span class="jpw"><i style="background:#ffffff;border:1px solid #999"></i>日本</span><span><i style="background:#e8a400"></i>行きたい場所のピン</span><span><i style="background:#2a9a80"></i>行った場所のピン</span></div>
+    <div class="legend"><span><i style="background:#6b8c64"></i>住んだ</span><span><i style="background:#9fb894"></i>泊まった</span><span><i style="background:#d3dfcb"></i>訪れた</span><span><i style="background:#e6bf6a"></i>行きたい</span><span class="jpw"><i style="background:#ffffff;border:1px solid #999"></i>日本</span><span><i style="background:#d9a441"></i>行きたい場所のピン</span><span><i style="background:#7fa077"></i>行った場所のピン</span></div>
     <div class="blist" id="blist"></div>
     <p class="sync" id="sync"></p>
   </div>
   <div class="tabs hview" id="tabs" role="tablist"></div>
   <div class="chips hview" id="chips"><p class="empty">読み込み中…</p></div>
   <div class="hero cview">
-    <div><div class="globe"><svg id="globe" role="img" aria-label="地球儀で見た国の位置"></svg><div class="msg" id="gmsg">地図を読み込み中…</div></div><div class="glg"><span><i style="background:#ff5c7a"></i>表示中の国</span><span><i style="background:#f2b632"></i>行きたい</span><span><i style="background:#3fb59a"></i>行ったことがある</span></div></div>
+    <div><div class="globe"><svg id="globe" role="img" aria-label="地球儀で見た国の位置"></svg><div class="msg" id="gmsg">地図を読み込み中…</div></div><div class="glg"><span><i style="background:#e88c8c"></i>表示中の国</span><span><i style="background:#e6bf6a"></i>行きたい</span><span><i style="background:#9fb894"></i>行ったことがある</span></div></div>
     <div>
       <div class="name"><h2 id="cName">　</h2><span id="cEn"></span></div>
       <p class="lead" id="cLead"></p>
@@ -295,7 +318,7 @@ footer{color:var(--sub);font-size:13px}
     <h3>地図と基本情報</h3><p class="sub" id="mapSub">地図の点か下の一覧をタップすると、詳しい内容が出ます。地図はピンチ（パソコンはホイール）か右上の「＋」で拡大でき、拡大すると細かい海岸線や国境に切り替わります。「＋ 行きたい」「＋ 行った」を押すと、その観光地にそのままピンが立ちます。</p>
     <div class="geo">
       <div class="mapcol"><div class="map"><svg id="map" role="img" aria-label="国内の観光地の地図"></svg><div class="msg" id="mmsg">地図を読み込み中…</div><div class="pop" id="pop" hidden></div><div class="zc"><button type="button" id="zi" aria-label="拡大">＋</button><button type="button" id="zo" aria-label="縮小">－</button><button type="button" id="zr" aria-label="元の大きさに戻す" hidden>⟲</button></div><span class="zst" id="zst"></span></div>
-        <div class="legend"><span><i style="background:#6e1a2b"></i>観光地</span><span><b style="color:#d99a00;font-size:15px;margin-right:4px">★</b><span id="capL">首都</span></span><span class="admL"><i style="width:16px;height:0;border-radius:0;border-top:1.5px dashed #b9a27a;vertical-align:4px"></i>州・県などの境界</span><span><i style="background:#e8a400"></i>行きたい場所のピン</span><span><i style="background:#2a9a80"></i>行った場所のピン</span></div>
+        <div class="legend"><span><i style="background:#a87b86"></i>観光地</span><span><b style="color:#c9973a;font-size:15px;margin-right:4px">★</b><span id="capL">首都</span></span><span class="admL"><i style="width:16px;height:0;border-radius:0;border-top:1.5px dashed #b9a27a;vertical-align:4px"></i>州・県などの境界</span><span><i style="background:#d9a441"></i>行きたい場所のピン</span><span><i style="background:#7fa077"></i>行った場所のピン</span></div>
       </div>
       <div><table class="place"><tbody id="placeT"></tbody></table></div>
     </div>
@@ -382,9 +405,9 @@ let C=[],cur=null,region="asia",onlyWant=false,world=null,land110=null,hi=-1;
 let pins=[];try{pins=JSON.parse(localStorage.getItem("cg-pins")||"[]")}catch(e){}
 const isBeen=k=>!!been[k]||pins.some(q=>q.k===k&&q.st==="been");
 const isWant=k=>!!want[k];
-const LV=["","訪れた","泊まった","住んだ"],LVC=["","#9edcc6","#3fb59a","#137a5e"];
+const LV=["","訪れた","泊まった","住んだ"],LVC=["","#d3dfcb","#9fb894","#6b8c64"];
 const lvOf=k=>Math.max(+been[k]||0,pins.some(q=>q.k===k&&q.st==="been")?1:0);
-const bcol=k=>LVC[lvOf(k)]||"#3fb59a";
+const bcol=k=>LVC[lvOf(k)]||"#9fb894";
 const savePins=()=>{try{localStorage.setItem("cg-pins",JSON.stringify(pins))}catch(e){}queueCloud()};
 let want={},been={},onlyBeen=false;try{want=JSON.parse(localStorage.getItem("cg-want")||"{}");been=JSON.parse(localStorage.getItem("cg-been")||"{}")}catch(e){}
 const saveWant=()=>{try{localStorage.setItem("cg-want",JSON.stringify(want));localStorage.setItem("cg-been",JSON.stringify(been))}catch(e){}queueCloud()};
@@ -452,19 +475,19 @@ function drawGlobe(){
   const pr=d3.geoOrthographic().scale(R).translate([W/2,H/2]).rotate(rot).clipAngle(90),p=d3.geoPath(pr);
   const sel=world?feat(cur):null;
   const vis=pt=>d3.geoDistance(pt,[-rot[0],-rot[1]])<Math.PI/2-.02;
-  const pin=(ll,f,r)=>{if(!vis(ll))return"";const[x,y]=pr(ll);return `<circle cx="${x}" cy="${y}" r="${r+5}" fill="${f}" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#2a0d14" stroke-width="1.5"/>`};
-  const lab=(ll,t)=>{if(!vis(ll))return"";const[x,y]=pr(ll),l=x>W*.6;return `<text x="${x+(l?-12:12)}" y="${y+5}" text-anchor="${l?"end":"start"}" font-size="14" font-weight="700" fill="#fff" stroke="#2a0d14" stroke-width="4" paint-order="stroke">${esc(t)}</text>`};
+  const pin=(ll,f,r)=>{if(!vis(ll))return"";const[x,y]=pr(ll);return `<circle cx="${x}" cy="${y}" r="${r+5}" fill="${f}" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#5b4646" stroke-width="1.5"/>`};
+  const lab=(ll,t)=>{if(!vis(ll))return"";const[x,y]=pr(ll),l=x>W*.6;return `<text x="${x+(l?-12:12)}" y="${y+5}" text-anchor="${l?"end":"start"}" font-size="14" font-weight="700" fill="#fff" stroke="#5b4646" stroke-width="4" paint-order="stroke">${esc(t)}</text>`};
   const japan=land110.features.find(f=>f.id==="392");
-  gs.innerHTML=`<defs><radialGradient id="sea" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#5aa2d1"/><stop offset="1" stop-color="#1c4f78"/></radialGradient></defs>
+  gs.innerHTML=`<defs><radialGradient id="sea" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#c3dae2"/><stop offset="1" stop-color="#93b3bf"/></radialGradient></defs>
   <circle cx="${W/2}" cy="${H/2}" r="${R}" fill="url(#sea)"/>
   <path d="${p(d3.geoGraticule10())}" fill="none" stroke="#ffffff22" stroke-width=".7"/>
-  <path d="${p(land110)}" fill="#e7dccb" stroke="#1c4f78" stroke-width=".5"/>
-  ${world?C.filter(x=>!x.jp&&(isBeen(x.k)||isWant(x.k))&&x!==cur).map(x=>{const g=feat(x);return g?`<path d="${p(g)||""}" fill="${isBeen(x.k)?bcol(x.k):"#f2b632"}" stroke="#1c4f78" stroke-width=".5"/>`:""}).join(""):""}
+  <path d="${p(land110)}" fill="#f6efe6" stroke="#93b3bf" stroke-width=".5"/>
+  ${world?C.filter(x=>!x.jp&&(isBeen(x.k)||isWant(x.k))&&x!==cur).map(x=>{const g=feat(x);return g?`<path d="${p(g)||""}" fill="${isBeen(x.k)?bcol(x.k):"#e6bf6a"}" stroke="#93b3bf" stroke-width=".5"/>`:""}).join(""):""}
   ${japan?`<path d="${p(japan)}" fill="#fff"/>`:""}
-  ${sel?`<path d="${p(sel)}" fill="#ff5c7a" stroke="#fff" stroke-width="${cur.jp?.6:1.5}"/>`:""}
+  ${sel?`<path d="${p(sel)}" fill="#e88c8c" stroke="#fff" stroke-width="${cur.jp?.6:1.5}"/>`:""}
   <path d="${p({type:"LineString",coordinates:[TOKYO,cur.cc]})||""}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
   <circle cx="${W/2}" cy="${H/2}" r="${R}" fill="none" stroke="#ffffff55" stroke-width="2"/>
-  ${pin(TOKYO,"#fff",5)}${pin(cur.cc,"#ff5c7a",7)}${lab(TOKYO,"東京")}${lab(cur.cc,short(cur.n))}`;
+  ${pin(TOKYO,"#fff",5)}${pin(cur.cc,"#e88c8c",7)}${lab(TOKYO,"東京")}${lab(cur.cc,short(cur.n))}`;
 }
 function turn(){
   if(!window.d3||!land110)return;
@@ -534,15 +557,15 @@ function drawMarks(){
   const spN=new Set(c.spots.map(s=>s[0]));
   const myp=pins.filter(q=>q.k===c.k&&q.lon!=null&&!spN.has(q.name));
   const spq=s=>pins.find(z=>z.k===c.k&&z.name===s[0]);
-  const spc=s=>{const q=spq(s);return q?(q.st==="been"?"#2a9a80":"#e8a400"):"#6e1a2b"};
+  const spc=s=>{const q=spq(s);return q?(q.st==="been"?"#7fa077":"#d9a441"):"#a87b86"};
   const sp=c.spots.map((s,i)=>{const[x,y]=P([s[2],s[3]]);return{x,y,i,col:spc(s)}});
-  document.querySelectorAll("#spots li").forEach(li=>{const n=li.querySelector(".num"),s0=c.spots[+li.dataset.i];if(!n||!s0)return;const q=spq(s0);n.style.background=q?(q.st==="been"?"#2a9a80":"#e8a400"):"";n.style.color=q?(q.st==="been"?"#fff":"#3a2300"):""});
+  document.querySelectorAll("#spots li").forEach(li=>{const n=li.querySelector(".num"),s0=c.spots[+li.dataset.i];if(!n||!s0)return;const q=spq(s0);n.style.background=q?(q.st==="been"?"#7fa077":"#d9a441"):"";n.style.color=q?(q.st==="been"?"#fff":"#3a2300"):""});
   const [cx,cy]=P(c.cc);
   const label=(x,y,tx)=>{const l=x>W*.62;return `<text x="${x+(l?-12:12)}" y="${y+5}" text-anchor="${l?"end":"start"}" font-size="14" font-weight="700" fill="var(--ink)" stroke="var(--seaL)" stroke-width="4" paint-order="stroke">${esc(tx)}</text>`};
-  $("#mk").innerHTML=`<path d="${[...Array(10)].map((_,j)=>{const r=j%2?3.6:8.5,a=Math.PI/5*j-Math.PI/2;return (j?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1)}).join("")}Z" fill="#f2b632" stroke="#7a4b00" stroke-width="1.2" stroke-linejoin="round"><title>首都 ${esc(c.cap)}</title></path>
-  ${sp.map(s=>{const on=s.i===hi;return `<g class="pin" data-i="${s.i}" style="cursor:pointer"><circle cx="${s.x}" cy="${s.y}" r="14" fill="transparent"/><circle cx="${s.x}" cy="${s.y}" r="${on?4:2.3}" fill="${on?"#ff5c7a":s.col}" stroke="${s.col==="#6e1a2b"?"#fff":"#3a2a10"}" stroke-width=".4"/></g>`}).join("")}
+  $("#mk").innerHTML=`<path d="${[...Array(10)].map((_,j)=>{const r=j%2?3.6:8.5,a=Math.PI/5*j-Math.PI/2;return (j?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1)}).join("")}Z" fill="#e6bf6a" stroke="#7a4b00" stroke-width="1.2" stroke-linejoin="round"><title>首都 ${esc(c.cap)}</title></path>
+  ${sp.map(s=>{const on=s.i===hi;return `<g class="pin" data-i="${s.i}" style="cursor:pointer"><circle cx="${s.x}" cy="${s.y}" r="14" fill="transparent"/><circle cx="${s.x}" cy="${s.y}" r="${on?4:2.3}" fill="${on?"#e88c8c":s.col}" stroke="${s.col==="#a87b86"?"#fff":"#3a2a10"}" stroke-width=".4"/></g>`}).join("")}
   ${hi>=0&&sp[hi]?label(sp[hi].x+8,sp[hi].y,short(c.spots[hi][0])):""}
-  ${myp.map(q=>{const[x,y]=P([q.lon,q.lat]);const on=q.id===editId||popSel&&popSel.id===q.id;const col=q.st==="been"?"#2a9a80":"#e8a400";return `<g class="mp" data-id="${q.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?4:2.3}" fill="${on?"#ff5c7a":col}" stroke="#3a2a10" stroke-width=".4"/>${on?label(x+2,y,q.name):""}</g>`}).join("")}`;
+  ${myp.map(q=>{const[x,y]=P([q.lon,q.lat]);const on=q.id===editId||popSel&&popSel.id===q.id;const col=q.st==="been"?"#7fa077":"#d9a441";return `<g class="mp" data-id="${q.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?4:2.3}" fill="${on?"#e88c8c":col}" stroke="#3a2a10" stroke-width=".4"/>${on?label(x+2,y,q.name):""}</g>`}).join("")}`;
   drawPop(P,W,H);
 }
 function zoomBy(k){if(zoomB)d3.select(ms).transition().duration(reduce?0:300).call(zoomB.scaleBy,k)}
@@ -606,7 +629,7 @@ document.querySelector(".nav").addEventListener("click",e=>{const a=e.target.clo
 if($("#spotsD")){$("#spotsD").open=localStorage.getItem("cg-spots-open")==="1";$("#spotsD").addEventListener("toggle",()=>{try{localStorage.setItem("cg-spots-open",$("#spotsD").open?"1":"0")}catch(e){}})}
 function drawPop(pr,W,H){const el=$("#pop");if(!popSel||!cur){el.hidden=true;return}
   const c=cur;let x,y,h;
-  if(popSel.grp){const it=popSel.grp.map(g=>{if(g.i!=null){const sp=c.spots[g.i];if(!sp)return null;const pq=pins.find(z=>z.k===c.k&&z.name===sp[0]);return{a:`data-i="${g.i}"`,ph:phBox(sp[0],[sp[2],sp[3]],2,c.k),n:short(sp[0]),ll:[sp[2],sp[3]],col:pq?(pq.st==="been"?"#2a9a80":"#e8a400"):"#6e1a2b",m:"観光地"+(pq?"・"+stL(pq):"")}}const q=pins.find(z=>z.id===g.id);if(q&&popSel.grp.some(o=>o.i!=null&&c.spots[o.i]&&c.spots[o.i][0]===q.name))return null;return q&&q.lon!=null&&{a:`data-id="${esc(q.id)}"`,ph:phBox(q.name,q.approx?null:[q.lon,q.lat],2,q.k),n:q.name,ll:[q.lon,q.lat],col:q.st==="been"?"#2a9a80":"#e8a400",m:stL(q)+"（自分のピン）"}}).filter(Boolean);
+  if(popSel.grp){const it=popSel.grp.map(g=>{if(g.i!=null){const sp=c.spots[g.i];if(!sp)return null;const pq=pins.find(z=>z.k===c.k&&z.name===sp[0]);return{a:`data-i="${g.i}"`,ph:phBox(sp[0],[sp[2],sp[3]],2,c.k),n:short(sp[0]),ll:[sp[2],sp[3]],col:pq?(pq.st==="been"?"#7fa077":"#d9a441"):"#a87b86",m:"観光地"+(pq?"・"+stL(pq):"")}}const q=pins.find(z=>z.id===g.id);if(q&&popSel.grp.some(o=>o.i!=null&&c.spots[o.i]&&c.spots[o.i][0]===q.name))return null;return q&&q.lon!=null&&{a:`data-id="${esc(q.id)}"`,ph:phBox(q.name,q.approx?null:[q.lon,q.lat],2,q.k),n:q.name,ll:[q.lon,q.lat],col:q.st==="been"?"#7fa077":"#d9a441",m:stL(q)+"（自分のピン）"}}).filter(Boolean);
     if(!it.length){el.hidden=true;return}[x,y]=pr(it[0].ll);
     el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>この辺りに${it.length}か所</b><ul class="gl">${it.map(v=>giBtn(v.a,v.col,v.n,v.m,v.ph)).join("")}</ul>`;place(el,x,y,W,H);fillPh(el);return}
   if(popSel.i!=null){const s=c.spots[popSel.i];if(!s){el.hidden=true;return}[x,y]=pr([s[2],s[3]]);
@@ -624,7 +647,7 @@ $("#pop").addEventListener("click",e=>{
 /* my pins */
 let mapPr=null,adding=false,editId=null,moveId=null;
 const CAT=["観光","食べ物","体験","自然","買い物","宿","その他"];
-const PINc=c=>`<svg class="pinI" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22 L6 12 A7 7 0 1 1 18 12 Z" fill="${c}"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>`;const pinOf=q=>PINc(q.st==="been"?"#2a9a80":"#e8a400");const stL=q=>q.st==="been"?"行った":"行きたい";
+const PINc=c=>`<svg class="pinI" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22 L6 12 A7 7 0 1 1 18 12 Z" fill="${c}"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>`;const pinOf=q=>PINc(q.st==="been"?"#7fa077":"#d9a441");const stL=q=>q.st==="been"?"行った":"行きたい";
 const stars=n=>"★".repeat(+n||0);
 let addSt="want";
 function setAdding(on,st){adding=on;if(on){const mw=document.querySelector("#s-map .wrap.folded");if(mw)mw.querySelector(".fh").click()}if(st)addSt=st;$(".map").classList.toggle("adding",on);[["#addPin","want","＋ 行きたい場所"],["#addBeen","been","＋ 行った場所"]].forEach(([id,v,t])=>{const a=on&&addSt===v;$(id).setAttribute("aria-pressed",a);$(id).textContent=a?"地図をタップ（もう一度押すと中止）":t})}
@@ -728,7 +751,7 @@ $("#geoBtn").addEventListener("click",async()=>{const addr=$("#f-addr").value.tr
   if(r){formLL=r.ll;formLLsrc="geo";m.textContent=`「${r.place||addr||name}」の場所が見つかりました。保存すると地図に点が立ちます。ずれていたら保存後に「地図で位置を選び直す」で直せます。`;showFound(r.ll)}
   else{const q=encodeURIComponent((addr||name)+" "+short(cur.n));m.innerHTML=`見つかりませんでした。${cur.jp?"「〇〇市〇〇町」のように市区町村から書く":"都市名（例：バンコク）を住所に入れる"}と見つかりやすいです。<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Googleマップで確認</a>`}
   b.disabled=false});
-function showFound(ll){if(!mapBase)return;const t=zt||d3.zoomIdentity;const q=mapBase.pr(ll);if(!q)return;const[x,y]=t.apply(q);const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.innerHTML=`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="#2f6fd0" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="4" fill="#2f6fd0"/>`;$("#mk").appendChild(g)}
+function showFound(ll){if(!mapBase)return;const t=zt||d3.zoomIdentity;const q=mapBase.pr(ll);if(!q)return;const[x,y]=t.apply(q);const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.innerHTML=`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="#c98a84" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="4" fill="#c98a84"/>`;$("#mk").appendChild(g)}
 /* offline address lookup */
 const jn=t=>String(t||"").normalize("NFKC").replace(/\s+/g,"").replace(/[ァィゥェォャュョヮ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)+1)).replace(/ヶ/g,"ケ").replace(/ヴ/g,"ブ").toLowerCase();
 const addrCache={};
@@ -845,7 +868,7 @@ function drawWorld(){
   const W=ws.clientWidth,H=ws.clientHeight;
   const pr=d3.geoEqualEarth().rotate([-150,0]).fitExtent([[6,6],[W-6,H-6]],{type:"Sphere"}),p=d3.geoPath(pr);
   const byId={};CW.forEach(c=>{const f=feat(c);if(f)byId[f.id+"|"+f.properties.name]=c});
-  wBase(pr,W,H,`<path d="${p({type:"Sphere"})}" fill="var(--seaL)"/>`+world.features.map(f=>{const c=byId[f.id+"|"+f.properties.name];const fill=f.id==="392"?"#ffffff":c&&isBeen(c.k)?bcol(c.k):c&&isWant(c.k)?"#f2b632":"var(--landL)";
+  wBase(pr,W,H,`<path d="${p({type:"Sphere"})}" fill="var(--seaL)"/>`+world.features.map(f=>{const c=byId[f.id+"|"+f.properties.name];const fill=f.id==="392"?"#ffffff":c&&isBeen(c.k)?bcol(c.k):c&&isWant(c.k)?"#e6bf6a":"var(--landL)";
     return `<path class="${c?"c":""}" ${c?`data-k="${c.k}"`:""} d="${p(f)||""}" fill="${fill}" stroke="var(--landS)" stroke-width=".5" vector-effect="non-scaling-stroke">${c?`<title>${esc(short(c.n))}</title>`:""}</path>`}).join(""),pins.filter(q=>q.lon!=null),1.2);
 }
 /* world/japan overview zoom: land scales in #wzl, dots are redrawn at screen size */
@@ -860,14 +883,14 @@ function wBase(pr,W,H,land,list,r){
 function wApply(){if(!wB)return;const t=wt||d3.zoomIdentity,{pr,W,H,list,r}=wB;
   $("#wzl").setAttribute("transform",t.toString());ws.style.touchAction=t.k>1.01?"none":"pan-y";$("#wzr").hidden=t.k<=1.01;
   const P=ll=>{const q=pr(ll);return q?t.apply(q):null};
-  $("#wmk").innerHTML=list.map(q=>{const xy=P([q.lon,q.lat]);if(!xy||xy[0]<-10||xy[1]<-10||xy[0]>W+10||xy[1]>H+10)return "";const on=wSel===q.id;return `<g class="wp" data-id="${q.id}" style="cursor:pointer"><circle cx="${xy[0]}" cy="${xy[1]}" r="9" fill="transparent"/><circle cx="${xy[0]}" cy="${xy[1]}" r="${on?3.2:r}" fill="${on?"#ff5c7a":q.st==="been"?"#2a9a80":"#e8a400"}" stroke="#3a2a10" stroke-width=".3"/></g>`}).join("");
+  $("#wmk").innerHTML=list.map(q=>{const xy=P([q.lon,q.lat]);if(!xy||xy[0]<-10||xy[1]<-10||xy[0]>W+10||xy[1]>H+10)return "";const on=wSel===q.id;return `<g class="wp" data-id="${q.id}" style="cursor:pointer"><circle cx="${xy[0]}" cy="${xy[1]}" r="9" fill="transparent"/><circle cx="${xy[0]}" cy="${xy[1]}" r="${on?3.2:r}" fill="${on?"#e88c8c":q.st==="been"?"#7fa077":"#d9a441"}" stroke="#3a2a10" stroke-width=".3"/></g>`}).join("");
   wPop(P,W,H);
 }
 function wZoomBy(k){if(wZoom)d3.select(ws).transition().duration(reduce?0:300).call(wZoom.scaleBy,k)}
 $("#wzi").addEventListener("click",()=>wZoomBy(2));$("#wzo").addEventListener("click",()=>wZoomBy(.5));$("#wzr").addEventListener("click",()=>{if(wZoom)d3.select(ws).transition().duration(reduce?0:300).call(wZoom.transform,d3.zoomIdentity)});
 function wPop(pr,W,H){
   const el=$("#wpop"),q=wSel&&pins.find(z=>z.id===wSel);
-  if(wGrp&&!wSel){const L=wGrp.map(id=>pins.find(z=>z.id===id)).filter(z=>z&&z.lon!=null);if(L.length){const xy=pr([L[0].lon,L[0].lat]);if(xy){el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>この辺りに${L.length}か所</b><ul class="gl">${L.map(z=>{const c=C.find(v=>v.k===z.k);return giBtn(`data-id="${esc(z.id)}"`,z.st==="been"?"#2a9a80":"#e8a400",z.name,[c?short(c.n):"",stL(z)].filter(Boolean).join("・"),phBox(z.name,z.approx?null:[z.lon,z.lat],2,z.k))}).join("")}</ul>`;place(el,xy[0],xy[1],W,H);fillPh(el);return}}}
+  if(wGrp&&!wSel){const L=wGrp.map(id=>pins.find(z=>z.id===id)).filter(z=>z&&z.lon!=null);if(L.length){const xy=pr([L[0].lon,L[0].lat]);if(xy){el.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>この辺りに${L.length}か所</b><ul class="gl">${L.map(z=>{const c=C.find(v=>v.k===z.k);return giBtn(`data-id="${esc(z.id)}"`,z.st==="been"?"#7fa077":"#d9a441",z.name,[c?short(c.n):"",stL(z)].filter(Boolean).join("・"),phBox(z.name,z.approx?null:[z.lon,z.lat],2,z.k))}).join("")}</ul>`;place(el,xy[0],xy[1],W,H);fillPh(el);return}}}
   if(q&&q.lon!=null&&pr([q.lon,q.lat])){const c=C.find(z=>z.k===q.k);const[x,y]=pr([q.lon,q.lat]);el.innerHTML=`<button class="x" aria-label="閉じる">×</button>${phBox(q.name,q.approx?null:[q.lon,q.lat],1,q.k)}<b>${esc(q.name)}</b><div class="meta">${esc([c?short(c.n):"",stL(q),q.st==="been"?"":stars(q.pri),q.when].filter(Boolean).join("・"))}</div>${q.todo?`<p>${esc(q.todo)}</p>`:""}<div class="sb"><button class="ed2" data-k="${q.k}" data-id="${q.id}">${c&&c.jp?"この県":"この国"}のページで見る</button></div>`;if(wGrp)el.querySelector(".x").insertAdjacentHTML("afterend",'<button class="bk">← 近くの一覧に戻る</button>');place(el,x,y,W,H);fillPh(el)}else el.hidden=true;
 }
 let wSel=null,wGrp=null;
@@ -885,7 +908,7 @@ function drawJapan(){
   const byId={};CJ.forEach(c=>byId[c.id]=c);
   const nb=world?world.features.filter(f=>["410","408","156","643","158"].includes(f.id)):[];
   wBase(pr,W,H,`<rect x="${-W*12}" y="${-H*12}" width="${W*25}" height="${H*25}" fill="var(--seaL)"/>`+nb.map(f=>`<path d="${p(f)||""}" fill="var(--landL)" stroke="var(--landS)" stroke-width=".5" vector-effect="non-scaling-stroke" opacity=".55"/>`).join("")
-    +jpf.features.map(f=>{const c=byId[f.id];const fill=c&&isBeen(c.k)?bcol(c.k):c&&isWant(c.k)?"#f2b632":"var(--landL)";return `<path class="${c?"c":""}" ${c?`data-k="${c.k}"`:""} d="${p(f)||""}" fill="${fill}" stroke="var(--landS)" stroke-width=".7" vector-effect="non-scaling-stroke">${c?`<title>${esc(c.n)}</title>`:""}</path>`}).join(""),pins.filter(q=>q.lon!=null&&String(q.k).startsWith("jp-")),1.5);
+    +jpf.features.map(f=>{const c=byId[f.id];const fill=c&&isBeen(c.k)?bcol(c.k):c&&isWant(c.k)?"#e6bf6a":"var(--landL)";return `<path class="${c?"c":""}" ${c?`data-k="${c.k}"`:""} d="${p(f)||""}" fill="${fill}" stroke="var(--landS)" stroke-width=".7" vector-effect="non-scaling-stroke">${c?`<title>${esc(c.n)}</title>`:""}</path>`}).join(""),pins.filter(q=>q.lon!=null&&String(q.k).startsWith("jp-")),1.5);
 }
 const ro3=new ResizeObserver(()=>drawWorld());ro3.observe(ws);
 Promise.all([...FILES.map(([k])=>getJSON("data/"+k+".json").then(a=>a.map(c=>Object.assign(c,{r:k})))),getJSON("data/japan.json").then(a=>a.map(c=>Object.assign(c,{r:"jp",jp:true})))]).then(all=>{
