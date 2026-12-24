@@ -331,10 +331,26 @@ input[type=search]{border-color:#e6d6cc;background:#fffaf6;color:#4a3b3a}
 @media(max-width:350px){#spots .sb>*,#foods .sb>*,#mlist .mup>*,#mlist .ed{font-size:10px;padding:0;letter-spacing:-.03em}}
 /* やりたいことリスト */
 body:not([data-view=todo]) .tview{display:none!important}
-body[data-view=todo] .hview,body[data-view=todo] .cview,body[data-view=country] .mode{display:none!important}
+body:not([data-view=top]) .lview{display:none!important}
+body[data-view=todo] .hview,body[data-view=todo] .cview,body[data-view=top] .hview,body[data-view=top] .cview,body[data-view=country] .mode{display:none!important}
 .mode button{white-space:nowrap}
-@media(max-width:600px){.mode button{padding:0 14px;font-size:15px}}
-@media(max-width:350px){.mode button{padding:0 9px}}
+@media(max-width:600px){.mode{gap:2px;max-width:100%}.mode button{padding:0 9px;font-size:15px}}
+@media(max-width:374px){.mode button{padding:0 6px;font-size:13px}}
+.tdsort{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card);max-width:340px;margin-bottom:12px}
+.tdsort button{flex:1;font:inherit;font-size:14px;font-weight:700;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--sub);cursor:pointer}
+.tdsort button[aria-pressed=true]{background:#a85f58;color:#fff}
+.tdo small.due{color:var(--ink)}.tdo small.due.near{color:light-dark(#8a5a00,#f0c870);font-weight:700}.tdo small.due.over{color:light-dark(#b3392c,#ff9a8c);font-weight:700}
+.tddue{display:flex;gap:8px;align-items:center}.tds .tddue input{flex:1;-webkit-appearance:none;appearance:none;text-align:left}.tddue .bt{flex:none}.tddue .bt[hidden]{display:none}
+.tdtop{width:100%}.tdtop[aria-pressed=true]{background:#e6bf6a;border-color:#e6bf6a;color:#3a2300}
+.tdst{color:light-dark(#a06f12,#e6bf6a);margin-right:4px}
+.t5s{margin:6px 0 0;font-size:15px;color:#6d5754}
+.t5{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:640px}
+.t5 li{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.t5 .no{flex:none;width:52px;display:grid;place-items:center;font-size:26px;font-weight:900;color:light-dark(#a06f12,#e6bf6a)}
+.t5 .tdo{min-height:76px}.t5 .tdo b{font-size:18px;font-weight:700}
+.t5 .dn b{text-decoration:line-through;color:var(--sub)}
+.t5 .em{border-style:dashed;background:transparent}.t5 .em .no{opacity:.55}.t5 .em .tdo{color:var(--sub);font-weight:700}
+#tp{position:fixed;inset:0;background:rgba(70,50,50,.4);z-index:60;display:flex;align-items:flex-end;justify-content:center}#tp[hidden]{display:none}
 .tdadd{display:grid;gap:8px;margin-top:16px;max-width:640px}
 .tdadd textarea{font:inherit;font-size:16px;line-height:1.6;width:100%;min-height:76px;resize:vertical;padding:11px 14px;border:1px solid #e6d6cc;border-radius:14px;background:#fffaf6;color:#4a3b3a}
 .tdadd textarea::placeholder{color:#8a7671}
@@ -385,7 +401,7 @@ body[data-view=todo] .hview,body[data-view=todo] .cview,body[data-view=country] 
 <header class="cover band">
 <div class="wrap">
   <button class="back cview" id="back">← 一覧・マイマップに戻る</button>
-  <div class="mode" role="group" aria-label="世界・日本・やりたいことリストの切り替え"><button data-m="world" aria-pressed="true">世界</button><button data-m="jp" aria-pressed="false">日本</button><button data-m="list" aria-pressed="false">やりたいことリスト</button></div>
+  <div class="mode" role="group" aria-label="人生の5つ・世界・日本・やりたいことリストの切り替え"><button data-m="top" aria-pressed="false">人生の5つ</button><button data-m="world" aria-pressed="true">世界</button><button data-m="jp" aria-pressed="false">日本</button><button data-m="list" aria-pressed="false">やりたいことリスト</button></div>
   <div class="top hview">
     <div><h1 id="h1">世界の国ガイド</h1><p id="count">日本のパスポートで行ける国と地域を、場所・観光地・食べ物・知っておきたいことでまとめた自分用メモ</p></div>
     <div class="ctrl">
@@ -393,6 +409,7 @@ body[data-view=todo] .hview,body[data-view=todo] .cview,body[data-view=country] 
       <button class="tog" id="onlyBeen" aria-pressed="false">行った国だけ</button><button class="tog" id="onlyWant" aria-pressed="false">★ 行きたい国だけ</button>
     </div>
   </div>
+  <div class="lview"><h1>人生で必ずやりたい5つ</h1><p class="t5s" id="t5S"></p></div>
   <div class="tview"><h1>やりたいことリスト</h1>
     <form class="tdadd" id="tdF"><textarea id="tdIn" maxlength="3000" aria-label="やりたいこと" placeholder="例：オーロラを見たい&#10;改行すると、まとめて追加できます"></textarea>
       <div class="row"><button class="bt pri" type="submit">追加する</button><span class="fmsg" id="tdMsg" role="status"></span></div></form></div>
@@ -461,16 +478,22 @@ body[data-view=todo] .hview,body[data-view=todo] .cview,body[data-view=country] 
   <section class="sec band" id="s-entry"><div class="wrap"><h3>入国・お金・電源</h3><p class="sub">観光で短期滞在する場合の目安</p><table class="place"><tbody id="entryT"></tbody></table>
     <p class="note">入国ルールや手数料は2026年12月時点の目安です。よく変わるので、出発前に<a href="https://www.anzen.mofa.go.jp/" target="_blank" rel="noopener">外務省 海外安全ホームページ</a>や各国大使館で最新情報と危険情報を確認してください。パスポートの残存期間や予防接種の条件も国ごとに違います。</p></div></section>
 </main>
-<main class="band tview"><div class="wrap"><div class="tdf" id="tdFl" role="group" aria-label="ジャンルで絞り込み"></div><div id="tdL"></div>
+<main class="band lview"><div class="wrap"><ol class="t5" id="t5L"></ol></div></main>
+<main class="band tview"><div class="wrap"><div class="tdsort" id="tdSo" role="group" aria-label="並べ方"><button type="button" data-o="">ジャンル別</button><button type="button" data-o="due">期限順</button></div><div class="tdf" id="tdFl" role="group" aria-label="ジャンルで絞り込み"></div><div id="tdL"></div>
   <p class="note">リストはこのスマホ（このブラウザ）の中にだけ保存されます。「世界」「日本」の画面のいちばん下にある「記録を全部コピー」で、バックアップや別の端末への移動ができます。</p></div></main>
 <div id="td" hidden><div class="tds" role="dialog" aria-modal="true" aria-label="やりたいことの詳細">
   <div class="tdh"><b>やりたいこと</b><button type="button" id="tdX" aria-label="閉じる">×</button></div>
   <label><textarea id="tdT" rows="1" maxlength="200" aria-label="やりたいこと"></textarea></label>
   <label>ジャンル<select id="tdG"></select></label>
+  <label for="tdDu">期限<span class="tddue"><input type="date" id="tdDu" min="2000-01-01" max="2199-12-31"><button class="bt" type="button" id="tdDx">期限を消す</button></span></label>
+  <button class="bt tdtop" type="button" id="tdTo"></button>
   <h4>実現するために必要な条件<small id="tdN"></small></h4>
   <form class="tdcf" id="tdCF"><input id="tdCI" maxlength="200" autocomplete="off" aria-label="必要な条件"><button class="bt pri" type="submit">追加</button></form>
   <ul class="tdcl" id="tdCL"></ul>
   <div class="row"><button class="bt pri gr" type="button" id="tdD"></button><button class="bt del" type="button" id="tdR">削除</button></div>
+</div></div>
+<div id="tp" hidden><div class="tds" role="dialog" aria-modal="true" aria-label="人生の5つに入れるものを選ぶ">
+  <div class="tdh"><b>リストから選ぶ</b><button type="button" id="tpX" aria-label="閉じる">×</button></div><ul class="tdl" id="tpL"></ul>
 </div></div>
 <section class="band hview tools"><div class="wrap"><details><summary>ピンのまとめ入力・バックアップ</summary>
     <div class="fmt">
@@ -558,8 +581,8 @@ function render(){
   if(!!c.jp!==(mode==="jp"))setMode(c.jp?"jp":"world",true);if(c.jp){if(jreg!==c.g&&!$("#q").value){jreg=c.g;tabs()}}else if(region!==c.r&&!$("#q").value){region=c.r;tabs()}
   chips();turn();drawMap();drawWorld();
 }
-function setView(v){document.body.dataset.view=v;modeUI();try{if(v==="todo")localStorage.setItem("cg-tab","list");else if(v==="home")localStorage.removeItem("cg-tab")}catch(e){}}
-function modeUI(){const m=document.body.dataset.view==="todo"?"list":mode;document.querySelectorAll(".mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m))}
+function setView(v){document.body.dataset.view=v;modeUI();try{if(v==="todo"||v==="top")localStorage.setItem("cg-tab",v==="top"?"top":"list");else if(v==="home")localStorage.removeItem("cg-tab")}catch(e){}}
+function modeUI(){const v=document.body.dataset.view,m=v==="todo"?"list":v==="top"?"top":mode;document.querySelectorAll(".mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m))}
 function setMode(m,quiet){mode=m;try{localStorage.setItem("cg-mode",m)}catch(e){}
   const jp=m==="jp";modeUI();
   $("#h1").textContent=jp?"日本の都道府県ガイド":"世界の国ガイド";
@@ -574,8 +597,8 @@ function pick(k){const c=C.find(x=>x.k===k);if(c){const was=document.body.datase
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){if(mode==="jp")jreg=b.dataset.r;else region=b.dataset.r;$("#q").value="";tabs();chips()}});
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)location.hash=b.dataset.k});
 $("#q").addEventListener("input",chips);
-document.querySelector(".mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m,inTodo=document.body.dataset.view==="todo";
-  if(m==="list"){if(!inTodo)location.hash="todo";return}
+document.querySelector(".mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m,v=document.body.dataset.view,inTodo=v==="todo"||v==="top";
+  if(m==="list"||m==="top"){const h=m==="list"?"todo":"top5";if(v!==(m==="list"?"todo":"top")){if(location.hash==="#"+h)m==="list"?showTodo():showTop();else location.hash=h}return}
   if(inTodo){history.pushState("",document.title,location.pathname+location.search);setView("home")}if(m!==mode)setMode(m);if(inTodo)goHome()});
 $("#onlyWant").addEventListener("click",()=>{onlyWant=!onlyWant;$("#onlyWant").setAttribute("aria-pressed",onlyWant);chips()});
 function beenUI(k){const l=+been[k]||0;document.querySelectorAll("#been .been-b").forEach(b=>{const on=+b.dataset.l===l;b.setAttribute("aria-pressed",on);b.textContent=(on?"✓ ":"")+LV[+b.dataset.l]})}
@@ -584,7 +607,7 @@ $("#onlyBeen").addEventListener("click",()=>{onlyBeen=!onlyBeen;$("#onlyBeen").s
 $("#want").addEventListener("click",()=>{if(!cur)return;if(want[cur.k])delete want[cur.k];else want[cur.k]=1;saveWant();render()});
 $("#spots").addEventListener("click",e=>{const sb=e.target.closest(".sp");if(sb){spotPin(+sb.dataset.i,sb.dataset.st);return}if(e.target.closest("a"))return;const li=e.target.closest("li");if(!li)return;hi=+li.dataset.i;popSel={i:hi};document.querySelectorAll("#spots li").forEach(x=>x.classList.toggle("on",+x.dataset.i===hi));drawMap();if(innerWidth<=820)$(".map").scrollIntoView({behavior:"smooth",block:"center"})});
 document.querySelector(".nav").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const t=a.dataset.s==="top"?document.body:document.getElementById(a.dataset.s);t.scrollIntoView({behavior:"smooth"})});
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="todo")showTodo();else if(!h||!pick(h))goHome()});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="todo")showTodo();else if(h==="top5")showTop();else if(!h||!pick(h))goHome()});
 $("#back").addEventListener("click",()=>{history.pushState("",document.title,location.pathname+location.search);goHome()});
 
 /* globe */
@@ -1233,11 +1256,37 @@ function tdClass(text,skip){
   const m=Math.max(...sc);return m>0?sc.indexOf(m):TG.length-1}
 const tdNew=(t,g)=>({id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),t,g,man:false,done:false,c:[]});
 function showTodo(){loadPlaces().then(()=>{tdPl=null});setView("todo");document.title="やりたいことリスト";renderTd();window.scrollTo(0,0)}
-function renderTd(){
+function showTop(){setView("top");document.title="人生で必ずやりたい5つ";renderTop();window.scrollTo(0,0)}
+/* 期限は "YYYY-MM-DD"。端末の日付どうしで日数を数える */
+let tdOrd="";try{tdOrd=localStorage.getItem("cg-tdord")==="due"?"due":""}catch(e){}
+const tdDays=d=>{const[y,m,n]=d.split("-").map(Number),t=new Date();return Math.round((Date.UTC(y,m-1,n)-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5)};
+const tdDueT=x=>{if(!x.due)return"";const f=x.due.split("-").map(Number).join("/");if(x.done)return`期限 ${f}`;const n=tdDays(x.due);return`期限 ${f}（${n>0?`あと${n}日`:n===0?"今日まで":`${-n}日過ぎています`}）`};
+const tdDueH=x=>{if(!x.due)return"";const n=tdDays(x.due);return`<small class="due${x.done?"":n<0?" over":n<=30?" near":""}">${tdDueT(x)}</small>`};
+const tdByDue=(a,b)=>(a.due||"9999").localeCompare(b.due||"9999");
+const tdSub=x=>{const d=x.c.filter(c=>c.d).length;return x.done?"達成！":x.c.length?d===x.c.length?`条件 ${d}/${x.c.length} すべてそろいました`:`条件 ${d}/${x.c.length}`:"タップして条件を書く"};
+const tdTops=()=>todos.filter(x=>x.top).sort((a,b)=>a.top-b.top);
+const tdRow=(x,g)=>`<li class="${x.done?"dn":""}" data-id="${esc(x.id)}"><button type="button" class="tdc" aria-pressed="${!!x.done}" aria-label="達成した：${esc(x.t)}"></button><button type="button" class="tdo"><span><b>${x.top?'<span class="tdst" role="img" aria-label="人生の5つ">★</span>':""}${esc(x.t)}</b>${tdDueH(x)}<small>${g?TG[x.g][0]+"・":""}${tdSub(x)}</small></span></button></li>`;
+function renderTd(){renderTop();
   const n=TG.map((_,i)=>todos.filter(x=>x.g===i).length);if(tdFil!==""&&!n[tdFil])tdFil="";
+  $("#tdSo").style.display=todos.length?"":"none";document.querySelectorAll("#tdSo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===tdOrd));
   $("#tdFl").innerHTML=todos.length?`<button type="button" data-g="" aria-pressed="${tdFil===""}">すべて ${todos.length}</button>`+TG.map((g,i)=>n[i]?`<button type="button" data-g="${i}" aria-pressed="${tdFil===i}">${g[0]} ${n[i]}</button>`:"").join(""):"";
-  $("#tdL").innerHTML=todos.length?TG.map((g,i)=>!n[i]||(tdFil!==""&&tdFil!==i)?"":`<section class="tdg"><h3><i style="background:${g[1]}"></i>${g[0]}<small>${n[i]}件</small></h3><ul class="tdl">${todos.filter(x=>x.g===i).sort((a,b)=>a.done-b.done).map(x=>{const d=x.c.filter(c=>c.d).length;
-    return `<li class="${x.done?"dn":""}" data-id="${esc(x.id)}"><button type="button" class="tdc" aria-pressed="${!!x.done}" aria-label="達成した：${esc(x.t)}"></button><button type="button" class="tdo"><span><b>${esc(x.t)}</b><small>${x.done?"達成！":x.c.length?d===x.c.length?`条件 ${d}/${x.c.length} すべてそろいました`:`条件 ${d}/${x.c.length}`:"タップして条件を書く"}</small></span></button></li>`}).join("")}</ul></section>`).join(""):'<p class="tde">まだ何もありません。上の欄に、やりたいことを思いつくまま書いてみてください。ジャンルは自動で分かれます。</p>'}
+  const L=todos.filter(x=>tdFil===""||x.g===tdFil),sec=(name,col,a,g)=>a.length?`<section class="tdg"><h3>${col?`<i style="background:${col}"></i>`:""}${name}<small>${a.length}件</small></h3><ul class="tdl">${a.map(x=>tdRow(x,g)).join("")}</ul></section>`:"";
+  $("#tdL").innerHTML=!todos.length?'<p class="tde">まだ何もありません。上の欄に、やりたいことを思いつくまま書いてみてください。ジャンルは自動で分かれます。</p>'
+    :tdOrd==="due"?sec("期限が近い順","",L.filter(x=>x.due&&!x.done).sort(tdByDue),1)+sec("期限なし","",L.filter(x=>!x.due&&!x.done),1)+sec("達成したもの","",L.filter(x=>x.done).sort(tdByDue),1)
+    :TG.map((g,i)=>sec(g[0],g[1],L.filter(x=>x.g===i).sort((a,b)=>a.done-b.done))).join("")}
+function renderTop(){const T=tdTops(),d=T.filter(x=>x.done).length;
+  $("#t5S").textContent=!T.length?"やりたいことリストから、これだけは必ず叶えたいものを5つまで選べます。":d?`${T.length}つのうち${d}つ達成`:T.length<5?`あと${5-T.length}つ選べます`:"";
+  $("#t5L").innerHTML=T.map((x,i)=>`<li class="${x.done?"dn":""}" data-id="${esc(x.id)}"><span class="no">${i+1}</span><button type="button" class="tdo"><span><b>${esc(x.t)}</b>${tdDueH(x)}<small>${TG[x.g][0]}・${tdSub(x)}</small></span></button></li>`).join("")
+    +Array.from({length:Math.max(0,5-T.length)},(_,i)=>`<li class="em"><span class="no">${T.length+i+1}</span><button type="button" class="tdo"><span>${todos.length?"リストから選ぶ":"やりたいことリストに書く"}</span></button></li>`).join("")}
+const tdPick=x=>{x.top=Math.max(0,...todos.map(z=>z.top||0))+1};
+const tpClose=()=>{if($("#tp").hidden)return;$("#tp").hidden=true;document.body.style.overflow=""};
+$("#t5L").addEventListener("click",e=>{if(!e.target.closest(".tdo"))return;const li=e.target.closest("li");if(li.dataset.id){tdOpen(li.dataset.id);return}
+  if(!todos.length){location.hash="todo";return}
+  const L=todos.filter(x=>!x.top&&!x.done);$("#tpL").innerHTML=L.length?L.map(x=>`<li data-id="${esc(x.id)}"><button type="button" class="tdo" style="padding-left:14px"><span><b>${esc(x.t)}</b><small>${TG[x.g][0]}</small></span></button></li>`).join(""):'<li style="padding:14px">選べるものがありません。やりたいことリストに書き足してください。</li>';
+  $("#tp").hidden=false;document.body.style.overflow="hidden";$("#tp .tds").scrollTop=0;$("#tpX").focus({preventScroll:true})});
+$("#tpL").addEventListener("click",e=>{const b=e.target.closest(".tdo");if(!b)return;const x=todos.find(z=>z.id===b.closest("li").dataset.id);if(x&&tdTops().length<5){tdPick(x);saveTd()}tpClose();renderTd()});
+$("#tpX").addEventListener("click",tpClose);$("#tp").addEventListener("click",e=>{if(e.target===$("#tp"))tpClose()});
+$("#tdSo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tdOrd=b.dataset.o;try{localStorage.setItem("cg-tdord",tdOrd)}catch(_){}renderTd()});
 $("#tdF").addEventListener("submit",e=>{e.preventDefault();const L=$("#tdIn").value.split(/\r?\n/).map(x=>x.replace(/^[\s・●○■□*\-–]+/,"").trim().slice(0,200)).filter(Boolean);
   if(!L.length){$("#tdMsg").textContent="やりたいことを書いてください";$("#tdIn").focus();return}
   const add=[];L.forEach(t=>{if(todos.some(x=>x.t===t))return;const x=tdNew(t,tdClass(t));todos.push(x);add.push(x)});tdFil="";
@@ -1247,10 +1296,11 @@ $("#tdL").addEventListener("click",e=>{const li=e.target.closest("li");if(!li)re
 const tdCur=()=>todos.find(x=>x.id===tdId);
 function tdOpen(id){tdId=id;const x=tdCur();$("#tdT").value=x.t;$("#tdCI").value="";$("#tdR").textContent="削除";$("#td").hidden=false;document.body.style.overflow="hidden";tdSheet();$(".tds").scrollTop=0;$("#tdX").focus({preventScroll:true})}
 function tdClose(){if($("#td").hidden)return;const x=tdCur(),v=$("#tdCI").value.trim();if(x&&v){x.c.push({t:v,d:false});saveTd()}
-  const id=tdId;tdId=null;$("#td").hidden=true;document.body.style.overflow="";renderTd();const b=[...document.querySelectorAll("#tdL li")].find(l=>l.dataset.id===id);if(b)b.querySelector(".tdo").focus({preventScroll:true})}
+  const id=tdId;tdId=null;$("#td").hidden=true;document.body.style.overflow="";renderTd();const b=[...document.querySelectorAll(document.body.dataset.view==="top"?"#t5L li":"#tdL li")].find(l=>l.dataset.id===id);if(b)b.querySelector(".tdo").focus({preventScroll:true})}
 function tdSheet(){const x=tdCur();if(!x)return;
   $("#tdG").innerHTML=`<option value="">自動で分類（${TG[x.man?tdClass(x.t,x.id):x.g][0]}）</option>`+TG.map((g,i)=>`<option value="${i}">${g[0]}</option>`).join("");$("#tdG").value=x.man?String(x.g):"";
-  $("#tdCI").placeholder=TG[x.g][2];$("#tdD").textContent=x.done?"達成を取り消す":"達成した！";
+  $("#tdCI").placeholder=TG[x.g][2];$("#tdDu").value=x.due||"";$("#tdDx").hidden=!x.due;
+  const full=!x.top&&tdTops().length>=5;$("#tdTo").disabled=full;$("#tdTo").setAttribute("aria-pressed",!!x.top);$("#tdTo").textContent=x.top?"★ 人生の5つに入っています（押すと外す）":full?"人生の5つはいっぱいです":"☆ 人生の5つに入れる";$("#tdD").textContent=x.done?"達成を取り消す":"達成した！";
   $("#tdN").textContent=x.c.length?`${x.c.filter(c=>c.d).length}/${x.c.length}`:"";
   $("#tdCL").innerHTML=x.c.map((c,i)=>`<li data-i="${i}" class="${c.d?"dn":""}"><label class="ck"><input type="checkbox" ${c.d?"checked":""} aria-label="そろった：${esc(c.t)}"></label><input value="${esc(c.t)}" maxlength="200" aria-label="条件${i+1}"><button type="button" class="rm" aria-label="この条件を消す：${esc(c.t)}">×</button></li>`).join("")}
 $("#tdCF").addEventListener("submit",e=>{e.preventDefault();const x=tdCur(),v=$("#tdCI").value.trim();if(!x||!v)return;x.c.push({t:v,d:false});$("#tdCI").value="";saveTd();tdSheet();$("#tdCI").focus()});
@@ -1259,21 +1309,26 @@ $("#tdCL").addEventListener("change",e=>{const x=tdCur(),li=e.target.closest("li
 $("#tdCL").addEventListener("click",e=>{const b=e.target.closest(".rm"),x=tdCur();if(!b||!x)return;x.c.splice(+b.closest("li").dataset.i,1);saveTd();tdSheet()});
 $("#tdT").addEventListener("change",e=>{const x=tdCur();if(!x)return;const v=e.target.value.replace(/\s*\n\s*/g," ").trim();if(v){x.t=v;if(!x.man)x.g=tdClass(v,x.id)}e.target.value=x.t;saveTd();tdSheet()});
 $("#tdG").addEventListener("change",e=>{const x=tdCur();if(!x)return;x.man=e.target.value!=="";x.g=x.man?+e.target.value:tdClass(x.t,x.id);saveTd();tdSheet()});
+$("#tdDu").addEventListener("change",e=>{const x=tdCur();if(!x)return;if(e.target.value)x.due=e.target.value;else delete x.due;saveTd();$("#tdDx").hidden=!x.due});
+$("#tdDx").addEventListener("click",()=>{const x=tdCur();if(!x)return;delete x.due;saveTd();tdSheet()});
+$("#tdTo").addEventListener("click",()=>{const x=tdCur();if(!x)return;if(x.top)delete x.top;else if(tdTops().length<5)tdPick(x);saveTd();tdSheet()});
 $("#tdD").addEventListener("click",()=>{const x=tdCur();if(!x)return;x.done=!x.done;saveTd();tdClose()});
 $("#tdR").addEventListener("click",e=>{if(e.target.textContent==="削除"){e.target.textContent="もう一度押すと削除";return}$("#tdCI").value="";todos=todos.filter(x=>x.id!==tdId);saveTd();tdClose()});
 $("#tdX").addEventListener("click",tdClose);$("#td").addEventListener("click",e=>{if(e.target===$("#td"))tdClose()});
-addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.isComposing)tdClose()});addEventListener("hashchange",tdClose);
-const tdText=()=>["【やりたいことリスト】",...todos.flatMap(x=>[`■[${x.done?"x":" "}] ${TG[x.g][0]}｜${x.t}`,...x.c.map(c=>`・[${c.d?"x":" "}] ${c.t}`)])].join("\n");
-function tdImport(b){let x=null,n=0;b.split("\n").forEach(l=>{let m=l.match(/^\s*■\[(.?)\]\s*([^｜]*)｜(.+)$/);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.isComposing){tdClose();tpClose()}});addEventListener("hashchange",()=>{tdClose();tpClose()});
+const tdText=()=>["【やりたいことリスト】",...todos.flatMap(x=>[`■[${x.done?"x":" "}] ${TG[x.g][0]}｜${x.t}`,...(x.due?["　期限: "+x.due]:[]),...(x.top?["　人生の5つ: "+(tdTops().indexOf(x)+1)]:[]),...x.c.map(c=>`・[${c.d?"x":" "}] ${c.t}`)])].join("\n");
+function tdImport(b){let x=null,n=0;const tp=[];b.split("\n").forEach(l=>{let m=l.match(/^\s*■\[(.?)\]\s*([^｜]*)｜(.+)$/);
     if(m){const t=m[3].trim(),g=TG.findIndex(z=>z[0]===m[2].trim());x=todos.find(z=>z.t===t);if(!x){const a=tdClass(t);x=tdNew(t,g<0?a:g);x.man=g>=0&&g!==a;todos.push(x)}if(m[1]==="x")x.done=true;n++;return}
+    m=l.match(/^\s*期限\s*[:：]\s*(\d{4}-\d\d-\d\d)\s*$/);if(m&&x){if(!x.due)x.due=m[1];return}
+    m=l.match(/^\s*人生の5つ\s*[:：]\s*(\d)/);if(m&&x){if(!x.top)tp.push([+m[1],x]);return}
     m=l.match(/^\s*・\[(.?)\]\s*(.+)$/);if(m&&x){const t=m[2].trim(),c=x.c.find(z=>z.t===t);if(!c)x.c.push({t,d:m[1]==="x"});else if(m[1]==="x")c.d=true}});
-  saveTd();return n}
+  tp.sort((a,b)=>a[0]-b[0]).forEach(([,z])=>{if(!z.top&&tdTops().length<5)tdPick(z)});saveTd();return n}
 
 const ro3=new ResizeObserver(()=>drawWorld());ro3.observe(ws);
 Promise.all([...FILES.map(([k])=>getJSON("data/"+k+".json").then(a=>a.map(c=>Object.assign(c,{r:k})))),getJSON("data/japan.json").then(a=>a.map(c=>Object.assign(c,{r:"jp",jp:true})))]).then(all=>{
   C=all.flat();
   setMode(mode,true);
-  const h=location.hash.slice(1);if(h==="todo"||(!h&&localStorage.getItem("cg-tab")==="list"))showTodo();else if(!(h&&pick(h)))goHome();
+  const h=location.hash.slice(1),lt=h?"":localStorage.getItem("cg-tab");if(h==="todo"||lt==="list")showTodo();else if(h==="top5"||lt==="top")showTop();else if(!(h&&pick(h)))goHome();
 }).catch(()=>{$("#chips").innerHTML='<p class="empty">データを読み込めませんでした。ページを再読み込みしてください。</p>'});
 
 window.addEventListener("load",()=>{
