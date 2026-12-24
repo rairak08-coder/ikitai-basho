@@ -296,6 +296,39 @@ input[type=search]{border-color:#e6d6cc;background:#fffaf6;color:#4a3b3a}
 .inf{grid-column:1/-1;margin:4px 0 2px}.infx{font-size:13px;line-height:1.7;color:#5b4646;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}.infx.open{-webkit-line-clamp:unset;display:block}.infn{color:#8f807b;cursor:default}
 .infs{display:block;font-size:11px;color:#a8998f;margin-top:2px}.infl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}.infl a{font-size:12px;font-weight:700;color:#b0645f;text-decoration:underline;text-underline-offset:2px}
 .pop .inf{margin:6px 0}
+/* 国ページのカードを約1/4の大きさに（2列・小さい写真・小さい文字） */
+#spots,#foods,#tips,#mlist{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+#spots li,#mlist li:not(.mempty){grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto;gap:2px 5px;padding:7px;border-radius:10px;align-content:start}
+#spots li{grid-template-rows:auto 1fr}
+#spots li>div{grid-column:1/-1;display:flex;flex-direction:column}
+#spots .num{width:18px;height:18px;font-size:11px;grid-row:auto}
+#spots b,#foods h4,#mlist b,#tips b{font-size:13px;line-height:1.35}
+#spots p,#foods p,#tips span{font-size:11.5px;line-height:1.4}
+#spots p{flex:1}
+#foods .card{padding:7px;border-radius:10px}
+#foods h4{margin:0}
+#foods h4::before{width:7px;height:7px;margin-right:5px;vertical-align:1px}
+#tips li{padding:8px 10px;border-left-width:3px}
+#spots .ph,#foods .ph,#mlist li>.ph{height:56px;margin:2px 0;border-radius:6px}
+#spots .sb,#foods .sb,#mlist .mup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:4px}
+#spots .sb>*,#foods .sb>*,#mlist .mup>*,#mlist .ed{width:100%;min-height:27px;margin:0;padding:0 2px;font-size:11px;line-height:1.2;justify-content:center;white-space:nowrap}
+#spots .sb svg,#foods .sb svg,#mlist .mup svg{display:none}
+#mlist li:not(.mempty){grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;position:relative}
+#mlist .mup{display:contents}#mlist .mup>*{order:8}
+#mlist .pinI{position:absolute;left:6px;top:8px;width:15px;height:15px;margin:0}
+#mlist li:not(.mempty)>div:not([class]){grid-column:1/-1;padding-left:17px}
+#mlist b{display:block}
+#mlist small{font-size:11px;line-height:1.4}
+#mlist .mempty,#mlist .inf{grid-column:1/-1}
+#mlist .ed{order:9}
+#mlist .inf{margin:0}#mlist .infx{font-size:11px;line-height:1.5;-webkit-line-clamp:2}#mlist .infx.open{-webkit-line-clamp:unset}#mlist .infl{gap:0 8px;margin-top:2px}#mlist .infl a{font-size:11px;line-height:1.6;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#spots .phPos,#foods .phPos,#mlist .phPos{left:3px;top:3px;font-size:9px;padding:2px 6px}
+#spots .ph a,#foods .ph a,#mlist .ph a{font-size:8px;padding:0 4px}
+#spots .phDel,#foods .phDel,#mlist .phDel{right:3px;bottom:3px;font-size:9px;padding:2px 6px}
+#spots .phHint,#foods .phHint,#mlist .phHint{font-size:9px;line-height:1.3;padding:2px 4px}
+#spots .phDone,#foods .phDone,#mlist .phDone{right:3px;bottom:3px;font-size:11px;padding:3px 10px}
+@media(max-width:600px){#spots,#foods,#tips,#mlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){#spots .sb>*,#foods .sb>*,#mlist .mup>*,#mlist .ed{font-size:10px;padding:0;letter-spacing:-.03em}}
 /* やりたいことリスト */
 body:not([data-view=todo]) .tview{display:none!important}
 body[data-view=todo] .hview,body[data-view=todo] .cview,body[data-view=country] .mode{display:none!important}
