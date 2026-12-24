@@ -333,9 +333,11 @@ input[type=search]{border-color:#e6d6cc;background:#fffaf6;color:#4a3b3a}
 body:not([data-view=todo]) .tview{display:none!important}
 body:not([data-view=top]) .lview,body:not([data-view=top]):not([data-view=todo]) .ltab{display:none!important}
 body[data-view=todo] .hview,body[data-view=todo] .cview,body[data-view=top] .hview,body[data-view=top] .cview,body[data-view=country] .mode{display:none!important}
-.mode button{white-space:nowrap}
-@media(max-width:600px){.mode button{padding:0 14px;font-size:15px}}
-@media(max-width:350px){.mode button{padding:0 9px}}
+.mode button{white-space:nowrap;line-height:1.2}
+.mode button small{display:block;font-size:11px;font-weight:500}
+@media(max-width:600px){.mode button{padding:0 7px;font-size:14px}body[data-kind=give] #tdH1{font-size:min(7.3vw,36px);white-space:nowrap}}
+@media(max-width:389px){.mode button{padding:0 5px;font-size:12.5px}}
+body:not([data-kind=give]) .gvo,body[data-kind=give] .tko{display:none!important}
 .tdsort{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card);max-width:640px;margin-top:14px}
 .tdsort button{flex:1;font:inherit;font-size:14px;font-weight:700;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--sub);cursor:pointer}
 .tdsort button[aria-pressed=true]{background:#a85f58;color:#fff}
@@ -401,7 +403,7 @@ body[data-view=todo] .hview,body[data-view=todo] .cview,body[data-view=top] .hvi
 <header class="cover band">
 <div class="wrap">
   <button class="back cview" id="back">← 一覧・マイマップに戻る</button>
-  <div class="mode" role="group" aria-label="世界・日本・やりたいことリストの切り替え"><button data-m="world" aria-pressed="true">世界</button><button data-m="jp" aria-pressed="false">日本</button><button data-m="list" aria-pressed="false">やりたいことリスト</button></div>
+  <div class="mode" role="group" aria-label="世界・日本・やりたいことリスト・やってあげたいことリストの切り替え"><button data-m="world" aria-pressed="true">世界</button><button data-m="jp" aria-pressed="false">日本</button><button data-m="list" aria-pressed="false">やりたいこと<small>take list</small></button><button data-m="give" aria-pressed="false">やってあげたいこと<small>give list</small></button></div>
   <div class="top hview">
     <div><h1 id="h1">世界の国ガイド</h1><p id="count">日本のパスポートで行ける国と地域を、場所・観光地・食べ物・知っておきたいことでまとめた自分用メモ</p></div>
     <div class="ctrl">
@@ -409,7 +411,7 @@ body[data-view=todo] .hview,body[data-view=todo] .cview,body[data-view=top] .hvi
       <button class="tog" id="onlyBeen" aria-pressed="false">行った国だけ</button><button class="tog" id="onlyWant" aria-pressed="false">★ 行きたい国だけ</button>
     </div>
   </div>
-  <div class="ltab"><h1>やりたいことリスト</h1><div class="tdsort" id="tdSo" role="group" aria-label="表示の切り替え"><button type="button" data-o="top">人生の5つ</button><button type="button" data-o="">ジャンル別</button><button type="button" data-o="due">期限順</button></div></div>
+  <div class="ltab"><h1 id="tdH1">やりたいことリスト</h1><div class="tdsort" id="tdSo" role="group" aria-label="表示の切り替え"><button type="button" class="tko" data-o="top">人生の5つ</button><button type="button" data-o="">ジャンル別</button><button type="button" class="gvo" data-o="who">人別</button><button type="button" data-o="due">期限順</button></div></div>
   <div class="tview">
     <form class="tdadd" id="tdF"><textarea id="tdIn" maxlength="3000" aria-label="やりたいこと" placeholder="例：オーロラを見たい&#10;改行すると、まとめて追加できます"></textarea>
       <div class="row"><button class="bt pri" type="submit">追加する</button><span class="fmsg" id="tdMsg" role="status"></span></div></form></div>
@@ -481,12 +483,13 @@ body[data-view=todo] .hview,body[data-view=todo] .cview,body[data-view=top] .hvi
 <main class="band lview"><div class="wrap"><h2 class="t5h">人生で必ずやりたい5つ</h2><p class="t5s" id="t5S"></p><ol class="t5" id="t5L"></ol></div></main>
 <main class="band tview"><div class="wrap"><div class="tdf" id="tdFl" role="group" aria-label="ジャンルで絞り込み"></div><div id="tdL"></div>
   <p class="note">リストはこのスマホ（このブラウザ）の中にだけ保存されます。「世界」「日本」の画面のいちばん下にある「記録を全部コピー」で、バックアップや別の端末への移動ができます。</p></div></main>
-<div id="td" hidden><div class="tds" role="dialog" aria-modal="true" aria-label="やりたいことの詳細">
-  <div class="tdh"><b>やりたいこと</b><button type="button" id="tdX" aria-label="閉じる">×</button></div>
+<div id="td" hidden><div class="tds" role="dialog" aria-modal="true" aria-labelledby="tdHd">
+  <div class="tdh"><b id="tdHd">やりたいこと</b><button type="button" id="tdX" aria-label="閉じる">×</button></div>
   <label><textarea id="tdT" rows="1" maxlength="200" aria-label="やりたいこと"></textarea></label>
+  <label class="gvo">だれに<input id="tdW" list="tdWL" maxlength="40" autocomplete="off" placeholder="例：お母さん、友達"><datalist id="tdWL"></datalist></label>
   <label>ジャンル<select id="tdG"></select></label>
   <label for="tdDu">期限<span class="tddue"><input type="date" id="tdDu" min="2000-01-01" max="2199-12-31"><button class="bt" type="button" id="tdDx">期限を消す</button></span></label>
-  <button class="bt tdtop" type="button" id="tdTo"></button>
+  <button class="bt tdtop tko" type="button" id="tdTo"></button>
   <h4>実現するために必要な条件<small id="tdN"></small></h4>
   <form class="tdcf" id="tdCF"><input id="tdCI" maxlength="200" autocomplete="off" aria-label="必要な条件"><button class="bt pri" type="submit">追加</button></form>
   <ul class="tdcl" id="tdCL"></ul>
@@ -507,12 +510,12 @@ body[data-view=todo] .hview,body[data-view=todo] .cview,body[data-view=top] .hvi
 種類: 観光
 住所: バンコク パーシーチャルーン区
 メモ: MRTバーンパイ駅から徒歩</pre>
-        <div class="row" style="margin-top:10px"><button class="bt" id="cpTpl">フォーマットをコピー</button><button class="bt" id="cpAll">記録を全部コピー（行った国・行きたい国・ピン・やりたいこと）</button></div></div>
+        <div class="row" style="margin-top:10px"><button class="bt" id="cpTpl">フォーマットをコピー</button><button class="bt" id="cpAll">記録を全部コピー（行った国・行きたい国・ピン・やりたいこと・やってあげたいこと）</button></div></div>
       <div><h4>貼り付けて取り込む</h4><textarea id="imp" aria-label="フォーマットで書いた内容を貼り付け" placeholder="フォーマットどおりでも、メモをそのまま貼っても大丈夫です"></textarea>
         <div class="row" style="margin-top:10px"><button class="bt pri" id="doImp">取り込む</button></div><p class="ok" id="impMsg" role="status"></p></div>
     </div>
     <p class="note" id="geoNote" hidden>住所や地名から場所を探す機能と、自由に書いた文章を振り分ける機能は、裏でClaudeに問い合わせています。初めて使うときに許可の確認が出ます。まれに位置がずれることがあるので、気になるときは地図で確認してください。</p>
-    <p class="note">記録（行った・行きたい・自分のピン・やりたいことリスト）は、このスマホ（このブラウザ）の中にだけ保存され、どこにも送られません。機種変更や別の端末に移すときは「記録を全部コピー」を押して、移したい端末の取り込み欄に貼り付けてください。</p>
+    <p class="note">記録（行った・行きたい・自分のピン・やりたいことリスト・やってあげたいことリスト）は、このスマホ（このブラウザ）の中にだけ保存され、どこにも送られません。機種変更や別の端末に移すときは「記録を全部コピー」を押して、移したい端末の取り込み欄に貼り付けてください。</p>
 </details></div></section>
 <footer class="band"><div class="wrap">世界の国ガイド。時差は日本との差（サマータイム期間は1時間ずれます）。飛行時間は東京からのおおよその目安です。北朝鮮は日本政府が渡航自粛を要請しているため載せていません。<br>出典：地図・都市データ <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>（パブリックドメイン、<a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">world-atlas</a>経由）。住所データ <a href="https://github.com/geolonia/japanese-addresses" target="_blank" rel="noopener">Geolonia 住所データ</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>、都市単位・町単位に集計して加工）。最寄駅の検索に <a href="https://express.heartrails.com/" target="_blank" rel="noopener">HeartRails Express</a>、<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>（Overpass API）、Wikidata。地図の描画に <a href="https://d3js.org/" target="_blank" rel="noopener">D3</a>・<a href="https://github.com/topojson/topojson-client" target="_blank" rel="noopener">TopoJSON</a>（ISCライセンス）、文字に Zen Kaku Gothic New（SIL Open Font License）を使っています。場所の写真は名前から <a href="https://ja.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> の記事の画像を自動で表示しています（各写真の作者・ライセンスは写真の下のリンク先に載っています）。観光地・入国情報などの文章はこのサイト独自の目安で、最新情報は公式サイトで確認してください。</div></footer>
 
@@ -581,8 +584,8 @@ function render(){
   if(!!c.jp!==(mode==="jp"))setMode(c.jp?"jp":"world",true);if(c.jp){if(jreg!==c.g&&!$("#q").value){jreg=c.g;tabs()}}else if(region!==c.r&&!$("#q").value){region=c.r;tabs()}
   chips();turn();drawMap();drawWorld();
 }
-function setView(v){document.body.dataset.view=v;modeUI();try{if(v==="todo"||v==="top")localStorage.setItem("cg-tab","list");else if(v==="home")localStorage.removeItem("cg-tab")}catch(e){}}
-function modeUI(){const v=document.body.dataset.view,m=v==="todo"||v==="top"?"list":mode;document.querySelectorAll(".mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m))}
+function setView(v){document.body.dataset.view=v;modeUI();try{if(v==="todo"||v==="top")localStorage.setItem("cg-tab",tdK==="give"?"give":"list");else if(v==="home")localStorage.removeItem("cg-tab")}catch(e){}}
+function modeUI(){const v=document.body.dataset.view,m=v==="todo"||v==="top"?(tdK==="give"?"give":"list"):mode;document.querySelectorAll(".mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m))}
 function setMode(m,quiet){mode=m;try{localStorage.setItem("cg-mode",m)}catch(e){}
   const jp=m==="jp";modeUI();
   $("#h1").textContent=jp?"日本の都道府県ガイド":"世界の国ガイド";
@@ -599,6 +602,7 @@ $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)
 $("#q").addEventListener("input",chips);
 document.querySelector(".mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m,v=document.body.dataset.view,inTodo=v==="todo"||v==="top";
   if(m==="list"){if(v!=="top"){if(location.hash==="#top5")showTop();else location.hash="top5"}return}
+  if(m==="give"){if(!(v==="todo"&&tdK==="give")){if(location.hash==="#give")showGive();else location.hash="give"}return}
   if(inTodo){history.pushState("",document.title,location.pathname+location.search);setView("home")}if(m!==mode)setMode(m);if(inTodo)goHome()});
 $("#onlyWant").addEventListener("click",()=>{onlyWant=!onlyWant;$("#onlyWant").setAttribute("aria-pressed",onlyWant);chips()});
 function beenUI(k){const l=+been[k]||0;document.querySelectorAll("#been .been-b").forEach(b=>{const on=+b.dataset.l===l;b.setAttribute("aria-pressed",on);b.textContent=(on?"✓ ":"")+LV[+b.dataset.l]})}
@@ -607,7 +611,7 @@ $("#onlyBeen").addEventListener("click",()=>{onlyBeen=!onlyBeen;$("#onlyBeen").s
 $("#want").addEventListener("click",()=>{if(!cur)return;if(want[cur.k])delete want[cur.k];else want[cur.k]=1;saveWant();render()});
 $("#spots").addEventListener("click",e=>{const sb=e.target.closest(".sp");if(sb){spotPin(+sb.dataset.i,sb.dataset.st);return}if(e.target.closest("a"))return;const li=e.target.closest("li");if(!li)return;hi=+li.dataset.i;popSel={i:hi};document.querySelectorAll("#spots li").forEach(x=>x.classList.toggle("on",+x.dataset.i===hi));drawMap();if(innerWidth<=820)$(".map").scrollIntoView({behavior:"smooth",block:"center"})});
 document.querySelector(".nav").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const t=a.dataset.s==="top"?document.body:document.getElementById(a.dataset.s);t.scrollIntoView({behavior:"smooth"})});
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="todo")showTodo();else if(h==="top5")showTop();else if(!h||!pick(h))goHome()});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="todo")showTodo();else if(h==="give")showGive();else if(h==="top5")showTop();else if(!h||!pick(h))goHome()});
 $("#back").addEventListener("click",()=>{history.pushState("",document.title,location.pathname+location.search);goHome()});
 
 /* globe */
@@ -1127,7 +1131,7 @@ function mkPin(o,c,ll,approx){return{st:/行った|済|been/i.test(o.st||"")?"be
 $("#doImp").addEventListener("click",async()=>{
   const btn=$("#doImp"),msg=$("#impMsg");
   const blocks=$("#imp").value.replace(/\r/g,"").split(/\n\s*\n|^-{3,}$/m).map(b=>b.trim()).filter(Boolean);const added=[],errs=[],free=[],geo=[];
-  let recN=0;let tdN=0;blocks.forEach((b,i)=>{if(/^【やりたいことリスト】/.test(b)){tdN+=tdImport(b);return}if(/^\s*【記録】|^\s*(行ったことがある|行きたい|住んだことがある|泊まったことがある)\s*[:：]/m.test(b)&&!/^\s*場所\s*[:：]/m.test(b)){b.split("\n").forEach(l=>{const m=l.match(/^\s*(行ったことがある|行きたい|住んだことがある|泊まったことがある)\s*[:：]\s*(.*)$/);if(!m)return;const tgt=m[1]==="行きたい"?want:been,v=m[1]==="住んだことがある"?3:m[1]==="泊まったことがある"?2:1;m[2].split(/[、,，]/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const c=findC(x);if(c&&(+tgt[c.k]||0)<v){tgt[c.k]=v;recN++}})});saveWant();return}
+  let recN=0;let tdN=0,gvN=0;blocks.forEach((b,i)=>{if(/^【やりたいことリスト】/.test(b)){tdN+=tdWith("take",()=>tdImport(b));return}if(/^【やってあげたいことリスト】/.test(b)){gvN+=tdWith("give",()=>tdImport(b));return}if(/^\s*【記録】|^\s*(行ったことがある|行きたい|住んだことがある|泊まったことがある)\s*[:：]/m.test(b)&&!/^\s*場所\s*[:：]/m.test(b)){b.split("\n").forEach(l=>{const m=l.match(/^\s*(行ったことがある|行きたい|住んだことがある|泊まったことがある)\s*[:：]\s*(.*)$/);if(!m)return;const tgt=m[1]==="行きたい"?want:been,v=m[1]==="住んだことがある"?3:m[1]==="泊まったことがある"?2:1;m[2].split(/[、,，]/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const c=findC(x);if(c&&(+tgt[c.k]||0)<v){tgt[c.k]=v;recN++}})});saveWant();return}
     const o={};b.split("\n").forEach(l=>{const m=l.match(/^\s*([^:：]+)[:：]\s*(.*)$/);if(m&&KEY[m[1].trim()])o[KEY[m[1].trim()]]=m[2].trim()});
     const c=o.k&&findC(o.k);if(!o.name||!c){if(sampleFn)free.push(b);else errs.push(`${i+1}件目：${!o.name?"「場所」":"国・都道府県"}が読み取れません`);return}
     const ll0=parseLL(o.ll)||parseLL(o.addr);const au=ll0?null:autoLL(c,o.name);
@@ -1144,12 +1148,12 @@ $("#doImp").addEventListener("click",async()=>{
     for(const q of left.filter(q=>q.approx)){const c=C.find(x=>x.k===q.k);let r=null;try{r=await localFind(c,q.addr)||await localFind(c,q.name)}catch(e){}if(r)setQ(q,r)}}
   btn.disabled=false;const apx=added.filter(q=>q.approx).length;
   savePins();drawMap();drawWorld();chips();drawGlobe();
-  msg.style.color=errs.length?"#c0392b":"";msg.textContent=(tdN?`やりたいことを${tdN}件取り込みました。`:"")+(recN?`行った・行きたいの記録を${recN}件取り込みました。`:"")+(added.length?`${added.length}件のピンを追加しました（${[...new Set(added.map(q=>short(C.find(x=>x.k===q.k).n)))].join("・")}）。`+(apx?`そのうち${apx}件は場所が分からなかったので仮に首都・県庁所在地に立てています。`:""):"")+(errs.length?" 取り込めなかったもの："+errs.join("、"):"");if((added.length||recN||tdN)&&!errs.length)$("#imp").value="";
+  msg.style.color=errs.length?"#c0392b":"";msg.textContent=(tdN?`やりたいことを${tdN}件取り込みました。`:"")+(gvN?`やってあげたいことを${gvN}件取り込みました。`:"")+(recN?`行った・行きたいの記録を${recN}件取り込みました。`:"")+(added.length?`${added.length}件のピンを追加しました（${[...new Set(added.map(q=>short(C.find(x=>x.k===q.k).n)))].join("・")}）。`+(apx?`そのうち${apx}件は場所が分からなかったので仮に首都・県庁所在地に立てています。`:""):"")+(errs.length?" 取り込めなかったもの："+errs.join("、"):"");if((added.length||recN||tdN||gvN)&&!errs.length)$("#imp").value="";
 });
 async function copy(txt,btn){const old=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent="コピーしました"}catch(e){$("#imp").value=txt;$("#imp").select();btn.textContent="下の欄に表示しました。手動でコピーしてください"}setTimeout(()=>btn.textContent=old,2500)}
 $("#cpTpl").addEventListener("click",e=>copy($("#tpl").textContent,e.currentTarget));
 function recText(){const nm=o=>Object.keys(o).map(k=>C.find(c=>c.k===k)).filter(Boolean).map(c=>short(c.n)).join("、");
-  const by=l=>Object.fromEntries(Object.keys(been).filter(k=>(+been[k]||1)===l).map(k=>[k,1]));const head=["【記録】",`住んだことがある: ${nm(by(3))}`,`泊まったことがある: ${nm(by(2))}`,`行ったことがある: ${nm(by(1))}`,`行きたい: ${nm(want)}`].join("\n");return [head,...pins.map(toText),...(todos.length?[tdText()]:[])].join("\n\n")}
+  const by=l=>Object.fromEntries(Object.keys(been).filter(k=>(+been[k]||1)===l).map(k=>[k,1]));const head=["【記録】",`住んだことがある: ${nm(by(3))}`,`泊まったことがある: ${nm(by(2))}`,`行ったことがある: ${nm(by(1))}`,`行きたい: ${nm(want)}`].join("\n");return [head,...pins.map(toText),...["take","give"].map(k=>tdWith(k,()=>todos.length?tdText():"")).filter(Boolean)].join("\n\n")}
 $("#cpAll").addEventListener("click",e=>copy(recText(),e.currentTarget));
 function renderAll(){return;
   $("#apH").textContent=`自分のピン（${pins.length}件）`;
@@ -1214,8 +1218,8 @@ function drawJapan(){
     +jpf.features.map(f=>{const c=byId[f.id];const fill=c&&isBeen(c.k)?bcol(c.k):c&&isWant(c.k)?"#e6bf6a":"var(--landL)";return `<path class="${c?"c":""}" ${c?`data-k="${c.k}"`:""} d="${p(f)||""}" fill="${fill}" stroke="var(--landS)" stroke-width=".7" vector-effect="non-scaling-stroke">${c?`<title>${esc(c.n)}</title>`:""}</path>`}).join(""),pins.filter(q=>q.lon!=null&&String(q.k).startsWith("jp-")),1.5);
 }
 /* やりたいことリスト: ジャンルは端末内の言葉のルールで決める。手で直したもの(man)は、似た内容を次に書いたときのお手本にもなる */
-const TG=[["旅行・おでかけ","#7fa9b8","例：パスポートを更新する、5日間の休みを取る"],["グルメ・カフェ","#d99a5b","例：お店を予約する、一緒に行く人を誘う"],["体験・チャレンジ","#c98a84","例：体験教室を調べる、体力をつける"],["学び・スキル","#8d8fc0","例：毎日30分勉強する、教材を買う"],["仕事・お金","#b89b4a","例：毎月3万円ためる、必要な手続きを調べる"],["美容・健康","#d58fa8","例：週2回運動する、クリニックを探す"],["買い物・ほしいもの","#a87b86","例：5万円ためる、お店で実物を見る"],["暮らし・住まい","#9fb894","例：休みの日に半日あける、道具をそろえる"],["人・家族・恋愛","#e08e7a","例：予定を聞く、プレゼントを用意する"],["趣味・エンタメ","#7f8fb0","例：チケットを取る、発売日を調べる"],["その他","#a8998f","例：お金、時間、準備するもの"]];
-const TR=[
+let TG=[["旅行・おでかけ","#7fa9b8","例：パスポートを更新する、5日間の休みを取る"],["グルメ・カフェ","#d99a5b","例：お店を予約する、一緒に行く人を誘う"],["体験・チャレンジ","#c98a84","例：体験教室を調べる、体力をつける"],["学び・スキル","#8d8fc0","例：毎日30分勉強する、教材を買う"],["仕事・お金","#b89b4a","例：毎月3万円ためる、必要な手続きを調べる"],["美容・健康","#d58fa8","例：週2回運動する、クリニックを探す"],["買い物・ほしいもの","#a87b86","例：5万円ためる、お店で実物を見る"],["暮らし・住まい","#9fb894","例：休みの日に半日あける、道具をそろえる"],["人・家族・恋愛","#e08e7a","例：予定を聞く、プレゼントを用意する"],["趣味・エンタメ","#7f8fb0","例：チケットを取る、発売日を調べる"],["その他","#a8998f","例：お金、時間、準備するもの"]];
+let TR=[
 [0,3,/旅行|海外|国内旅|旅(?!館業)|温泉|オーロラ|世界遺産|観光|絶景|リゾート|ホテル|旅館|ディズニー|ユニバ|usj|テーマパーク|遊園地|水族館|動物園|神社|お寺|夜景|花火|紅葉|花見|花畑|桜|イルミネーション|ピラミッド|クルーズ|寝台|ドライブ|ビーチ|離島|一周|ワーホリ|ワーキングホリデー|飛行機|ファーストクラス|ビジネスクラス|美術館|博物館/g],
 [0,1,/行きたい|行く|行って|訪れ|巡り|めぐり|泊まり|泊まる|おでかけ|お出かけ|散歩|海|島|城/g],
 [1,3,/カフェ|グルメ|レストラン|ランチ|ディナー|スイーツ|ケーキ|パフェ|ラーメン|寿司|鮨|焼肉|焼き肉|居酒屋|アフタヌーンティー|ビュッフェ|食べ放題|パン屋|屋台|ミシュラン|フレンチ|イタリアン|ワイン|日本酒|ビール|コーヒー|抹茶|フルコース|うなぎ|カニ|海鮮|餃子|チョコ|アイス(?!スケート)|かき氷/g],
@@ -1242,9 +1246,35 @@ const TR=[
 [8,3,/ウェディング|ウエディング|披露宴|前撮り|妊|子育て|育児|孫と|孫に|(?:^|[^丈])夫[とに]|妻と|妻に|旦那|パートナー|好きな人|家庭を|告白|親(?!子丼)|兄|姉|妹|弟|仲間|みんなで|集まる|集まり|女子会|飲み会|パーティー|家族写真|恩師|ありがとう/g],
 [9,3,/本屋|図書館|ディズニー映画|俳優|アイドル|k-?pop|武道館|ドーム|甲子園|オリンピック|ワールドカップ|w杯|f1|試合|相撲|落語|将棋|囲碁|麻雀|ボードゲーム|パズル|レゴ|プラモ|フィギュア|刺繍|編み|塗り絵|ウクレレ|ドラム|バイオリン|作詞|詩を|小説|シリーズ|全巻|一気見|制覇|コンプリート|ポケモン|ジブリ/g]
 ];
-let todos=[];try{const a=JSON.parse(localStorage.getItem("cg-todo")||"[]");if(Array.isArray(a))todos=a}catch(e){}
+/* やってあげたいことリスト(give)は、同じ画面・同じ処理をデータとジャンルだけ入れ替えて使う。ジャンルは番号で保存するので並べ替えない */
+const GG=[["プレゼント・サプライズ","#c98a84","例：好きなものを聞く、予算を決める"],["ごはん・料理","#d99a5b","例：好きな食べ物を聞く、お店を予約する"],["旅行・おでかけ","#7fa9b8","例：予定を聞く、宿を予約する"],["お祝い・記念日","#b89b4a","例：日にちを確認する、お店を予約する"],["お手伝い・お世話","#9fb894","例：都合のいい日を聞く、休みを取る"],["言葉・気持ち","#d58fa8","例：便せんを買う、会う日を決める"],["応援・相談","#8d8fc0","例：ゆっくり話せる時間をつくる"],["寄付・ボランティア","#7f8fb0","例：団体を調べる、申し込む"],["その他","#a8998f","例：お金、時間、準備するもの"]];
+const GR=[
+[0,4,/プレゼント|サプライズ|贈り物|ギフト|贈(?:る|り|って)|花束|お花|お土産|おみやげ|買って|買う|編んで|手作り|アルバム|指輪|時計|バッグ|財布/g],
+[0,2,/(?:^|[^てで])あげ(?:る|たい)|渡(?:す|し)|手袋|マフラー|アクセサリー/g],
+[1,4,/ごはん|ご飯|料理|ご馳走|ごちそう|おご(?:る|り|って)|奢|食べさせ|食べに|お弁当|ケーキ|お菓子|クッキー|ランチ|ディナー|レストラン|お寿司|寿司|焼肉|カフェ|手料理|朝食|夕食|お酒|飲みに/g],
+[2,4,/旅行|温泉|連れて|ディズニー|ユニバ|usj|ドライブ|おでかけ|お出かけ|遊園地|水族館|動物園|ホテル|旅館|海外|案内|コンサート|ライブ|映画|クルーズ|花見|花火|観光/g],
+[3,4,/お祝い|祝(?:う|い|って)|記念日|誕生日|還暦|古希|喜寿|米寿|結婚式|銀婚|金婚|母の日|父の日|敬老の日|クリスマス|バレンタイン|ホワイトデー|入学|卒業|成人式|出産|パーティー|七五三/g],
+[4,4,/手伝|掃除|片付け|片づけ|家事|洗濯|皿洗い|買い物|送り迎え|送迎|迎えに|送って|介護|看病|お世話|世話|子守|面倒を|肩もみ|肩たたき|肩を|マッサージ|修理|直して|設定|草むしり|引っ越し|代わりに|預か|散歩/g],
+[5,4,/手紙|言って|感謝|ありがとう|伝え|電話|メッセージ|褒め|ほめ|ハグ|抱きしめ|謝|ごめん|会いに|顔を見せ|連絡|寄せ書き|親孝行|笑顔|大好き/g],
+[6,4,/応援|相談|話を聞|励ま|はげま|教え|アドバイス|支え|協力|付き添|見守|勉強を|紹介|背中を押|サポート|力にな/g],
+[7,5,/寄付|募金|ボランティア|献血|ゴミ拾い|ごみ拾い|被災|支援|里親|保護犬|保護猫|フードバンク|ヘアドネーション|地域/g]
+];
+const TK={take:{n:"やりたいこと",key:"cg-todo",ok:"cg-tdord",TG,TR,trip:0,ords:["","due"],ph:"例：オーロラを見たい",done:"達成した！",undo:"達成を取り消す",fin:"達成",past:"達成したもの"},
+  give:{n:"やってあげたいこと",key:"cg-give",ok:"cg-gvord",TG:GG,TR:GR,trip:2,ords:["","who","due"],ph:"例：お母さんを温泉に連れて行く",done:"してあげた！",undo:"「してあげた」を取り消す",fin:"してあげた",past:"してあげたもの"}};
+Object.values(TK).forEach(L=>{L.items=[];L.ord="";L.draft="";try{const a=JSON.parse(localStorage.getItem(L.key)||"[]");if(Array.isArray(a))L.items=a;const o=localStorage.getItem(L.ok);if(L.ords.includes(o))L.ord=o}catch(e){}});
+var tdK="take";let todos=TK.take.items,tdOrd=TK.take.ord;
+const tdSet=k=>{const o=TK[tdK],n=TK[k];o.items=todos;o.ord=tdOrd;tdK=k;todos=n.items;tdOrd=n.ord;TG=n.TG;TR=n.TR};
+const tdWith=(k,f)=>{const o=tdK;tdSet(k);try{return f()}finally{tdSet(o)}};
+/* 画面に出すリストを切り替える。開いたままの詳細は、元のリストのうちに閉じて保存する */
+function tdUse(k){if(k!==tdK){tdClose();tpClose();TK[tdK].draft=$("#tdIn").value;tdSet(k);$("#tdIn").value=TK[k].draft;$("#tdMsg").textContent="";tdFil=""}
+  const L=TK[k];document.body.dataset.kind=k;document.title=$("#tdH1").textContent=L.n+"リスト";$("#tdHd").textContent=L.n;["#tdIn","#tdT"].forEach(q=>$(q).setAttribute("aria-label",L.n));$("#tdIn").placeholder=L.ph+"\n改行すると、まとめて追加できます"}
+/* だれに: 文の中の呼び方から拾う。前に書いた名前があればそれを優先 */
+const GW=/おばあちゃん|おじいちゃん|おばあさん|おじいさん|お母さん|お父さん|お姉ちゃん|お姉さん|お兄ちゃん|お兄さん|祖父母|祖母|祖父|両親|家族|ママ|パパ|母|父|兄弟|姉妹|姉|兄|妹|弟|旦那さん|旦那|奥さん|妻|彼氏|彼女|恋人|パートナー|子どもたち|子供たち|子ども|子供|息子|娘|孫|赤ちゃん|甥っ子|姪っ子|甥|姪|親友|友達|友だち|友人|同僚|上司|先輩|後輩|恩師|先生|愛犬|愛猫|みんな/;
+function tdWho(t){const u=[...new Set(todos.map(x=>x.w).filter(w=>w&&w.length>1))].sort((a,b)=>b.length-a.length).find(w=>t.includes(w));if(u)return u;
+  const n=t.match(/(?:^|[\s、。にをがはのとへで])([^\s、。にをがはのとへで]{1,8}(?:さん|ちゃん|くん|君|様|先輩|先生))(?=[にをのとへがは]|$)/);if(n&&!/たくさん$|屋さん$/.test(n[1]))return n[1];
+  const m=t.match(GW);if(m)return m[0];return/(?:^|[^丈工])夫[にをのとへ]/.test(t)?"夫":""}
 let tdFil="",tdId=null,tdPl=null;
-const saveTd=()=>{try{localStorage.setItem("cg-todo",JSON.stringify(todos));return true}catch(e){$("#tdMsg").textContent="保存できませんでした。スマホの空き容量を確認してください";return false}};
+const saveTd=()=>{try{localStorage.setItem(TK[tdK].key,JSON.stringify(todos));return true}catch(e){$("#tdMsg").textContent="保存できませんでした。スマホの空き容量を確認してください";return false}};
 const tdNorm=t=>t.normalize("NFKC").toLowerCase();
 const tdBi=t=>{const s=tdNorm(t).replace(/[\s、。!?・]/g,"").replace(/[にをがではへと]?(行きたい|行ってみたい|してみたい|てみたい|やりたい|したい|たい|する)$/,"");const b=new Set();for(let i=0;i<s.length-1;i++)b.add(s.slice(i,i+2));return b};
 /* カタカナの国名は、別の単語の一部（マリ→マリン など）を拾わないよう前後もカタカナでないことを確かめる */
@@ -1252,27 +1282,28 @@ function tdPlace(t){if(!tdPl&&C.length)tdPl=[...new Set(C.flatMap(c=>[short(c.n)
   const K=/[ァ-ヶー]/;return(tdPl||[]).some(n=>{let i=-1;while((i=t.indexOf(n,i+1))>=0){const a=t[i-1]||"",b=t[i+n.length]||"";if(b!=="語"&&!(K.test(n[0])&&K.test(a))&&!(K.test(n[n.length-1])&&K.test(b)))return true}return false})}
 function tdClass(text,skip){
   const b=tdBi(text);let best=.5,g=-1;if(b.size)todos.forEach(x=>{if(!x.man||x.id===skip)return;const o=tdBi(x.t);let n=0;b.forEach(v=>{if(o.has(v))n++});const d=2*n/(b.size+o.size||1);if(d>=best){best=d;g=x.g}});if(g>=0)return g;
-  const t=tdNorm(text),sc=TG.map(()=>0);TR.forEach(([i,w,re])=>{sc[i]+=w*new Set(t.match(re)||[]).size});if(tdPlace(t))sc[0]+=2.5;
+  const t=tdNorm(text),sc=TG.map(()=>0);TR.forEach(([i,w,re])=>{sc[i]+=w*new Set(t.match(re)||[]).size});if(tdPlace(t))sc[TK[tdK].trip]+=2.5;
   const m=Math.max(...sc);return m>0?sc.indexOf(m):TG.length-1}
-const tdNew=(t,g)=>({id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),t,g,man:false,done:false,c:[]});
-function showTodo(){loadPlaces().then(()=>{tdPl=null});setView("todo");document.title="やりたいことリスト";renderTd();window.scrollTo(0,0)}
-function showTop(){setView("top");document.title="やりたいことリスト";renderTop();window.scrollTo(0,0)}
+const tdNew=(t,g)=>({id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),t,g,man:false,done:false,c:[],...(tdK==="give"?{w:tdWho(t)}:{})});
+function showList(k){loadPlaces().then(()=>{tdPl=null});tdUse(k);setView("todo");renderTd();window.scrollTo(0,0)}
+const showTodo=()=>showList("take"),showGive=()=>showList("give");
+function showTop(){tdUse("take");setView("top");renderTop();window.scrollTo(0,0)}
 /* 期限は "YYYY-MM-DD"。端末の日付どうしで日数を数える */
-let tdOrd="";try{tdOrd=localStorage.getItem("cg-tdord")==="due"?"due":""}catch(e){}
 const tdDays=d=>{const[y,m,n]=d.split("-").map(Number),t=new Date();return Math.round((Date.UTC(y,m-1,n)-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5)};
 const tdDueT=x=>{if(!x.due)return"";const f=x.due.split("-").map(Number).join("/");if(x.done)return`期限 ${f}`;const n=tdDays(x.due);return`期限 ${f}（${n>0?`あと${n}日`:n===0?"今日まで":`${-n}日過ぎています`}）`};
 const tdDueH=x=>{if(!x.due)return"";const n=tdDays(x.due);return`<small class="due${x.done?"":n<0?" over":n<=30?" near":""}">${tdDueT(x)}</small>`};
 const tdByDue=(a,b)=>(a.due||"9999").localeCompare(b.due||"9999");
-const tdSub=x=>{const d=x.c.filter(c=>c.d).length;return x.done?"達成！":x.c.length?d===x.c.length?`条件 ${d}/${x.c.length} すべてそろいました`:`条件 ${d}/${x.c.length}`:"タップして条件を書く"};
+const tdSub=x=>{const d=x.c.filter(c=>c.d).length;return x.done?TK[tdK].fin+"！":x.c.length?d===x.c.length?`条件 ${d}/${x.c.length} すべてそろいました`:`条件 ${d}/${x.c.length}`:"タップして条件を書く"};
 const tdTops=()=>todos.filter(x=>x.top).sort((a,b)=>a.top-b.top);
-const tdRow=(x,g)=>`<li class="${x.done?"dn":""}" data-id="${esc(x.id)}"><button type="button" class="tdc" aria-pressed="${!!x.done}" aria-label="達成した：${esc(x.t)}"></button><button type="button" class="tdo"><span><b>${x.top?'<span class="tdst" role="img" aria-label="人生の5つ">★</span>':""}${esc(x.t)}</b>${tdDueH(x)}<small>${g?TG[x.g][0]+"・":""}${tdSub(x)}</small></span></button></li>`;
+const tdRow=(x,g)=>`<li class="${x.done?"dn":""}" data-id="${esc(x.id)}"><button type="button" class="tdc" aria-pressed="${!!x.done}" aria-label="${TK[tdK].fin}：${esc(x.t)}"></button><button type="button" class="tdo"><span><b>${x.top?'<span class="tdst" role="img" aria-label="人生の5つ">★</span>':""}${esc(x.t)}</b>${tdDueH(x)}<small>${x.w&&tdOrd!=="who"?esc(x.w)+"へ・":""}${g?TG[x.g][0]+"・":""}${tdSub(x)}</small></span></button></li>`;
 function renderTd(){renderTop();
   const n=TG.map((_,i)=>todos.filter(x=>x.g===i).length);if(tdFil!==""&&!n[tdFil])tdFil="";
   
   $("#tdFl").innerHTML=todos.length?`<button type="button" data-g="" aria-pressed="${tdFil===""}">すべて ${todos.length}</button>`+TG.map((g,i)=>n[i]?`<button type="button" data-g="${i}" aria-pressed="${tdFil===i}">${g[0]} ${n[i]}</button>`:"").join(""):"";
   const L=todos.filter(x=>tdFil===""||x.g===tdFil),sec=(name,col,a,g)=>a.length?`<section class="tdg"><h3>${col?`<i style="background:${col}"></i>`:""}${name}<small>${a.length}件</small></h3><ul class="tdl">${a.map(x=>tdRow(x,g)).join("")}</ul></section>`:"";
-  $("#tdL").innerHTML=!todos.length?'<p class="tde">まだ何もありません。上の欄に、やりたいことを思いつくまま書いてみてください。ジャンルは自動で分かれます。</p>'
-    :tdOrd==="due"?sec("期限が近い順","",L.filter(x=>x.due&&!x.done).sort(tdByDue),1)+sec("期限なし","",L.filter(x=>!x.due&&!x.done),1)+sec("達成したもの","",L.filter(x=>x.done).sort(tdByDue),1)
+  $("#tdL").innerHTML=!todos.length?`<p class="tde">まだ何もありません。上の欄に、${TK[tdK].n}を思いつくまま書いてみてください。ジャンルは自動で分かれます。</p>`
+    :tdOrd==="who"?[...new Set(L.map(x=>x.w||""))].sort((a,b)=>!a-!b).map(w=>sec(w?esc(w)+"へ":"だれに：まだ書いていません","",L.filter(x=>(x.w||"")===w).sort((a,b)=>a.done-b.done),1)).join("")
+    :tdOrd==="due"?sec("期限が近い順","",L.filter(x=>x.due&&!x.done).sort(tdByDue),1)+sec("期限なし","",L.filter(x=>!x.due&&!x.done),1)+sec(TK[tdK].past,"",L.filter(x=>x.done).sort(tdByDue),1)
     :TG.map((g,i)=>sec(g[0],g[1],L.filter(x=>x.g===i).sort((a,b)=>a.done-b.done))).join("")}
 function renderTop(){const o=document.body.dataset.view==="top"?"top":tdOrd;document.querySelectorAll("#tdSo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===o));
   const T=tdTops(),d=T.filter(x=>x.done).length;
@@ -1287,28 +1318,29 @@ $("#t5L").addEventListener("click",e=>{if(!e.target.closest(".tdo"))return;const
   $("#tp").hidden=false;document.body.style.overflow="hidden";$("#tp .tds").scrollTop=0;$("#tpX").focus({preventScroll:true})});
 $("#tpL").addEventListener("click",e=>{const b=e.target.closest(".tdo");if(!b)return;const x=todos.find(z=>z.id===b.closest("li").dataset.id);if(x&&tdTops().length<5){tdPick(x);saveTd()}tpClose();renderTd()});
 $("#tpX").addEventListener("click",tpClose);$("#tp").addEventListener("click",e=>{if(e.target===$("#tp"))tpClose()});
-$("#tdSo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const o=b.dataset.o;if(o==="top"){location.hash="top5";return}tdOrd=o;try{localStorage.setItem("cg-tdord",tdOrd)}catch(_){}if(document.body.dataset.view==="todo")renderTd();else location.hash="todo"});
+$("#tdSo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const o=b.dataset.o;if(o==="top"){location.hash="top5";return}tdOrd=o;try{localStorage.setItem(TK[tdK].ok,tdOrd)}catch(_){}if(document.body.dataset.view==="todo")renderTd();else location.hash="todo"});
 $("#tdF").addEventListener("submit",e=>{e.preventDefault();const L=$("#tdIn").value.split(/\r?\n/).map(x=>x.replace(/^[\s・●○■□*\-–]+/,"").trim().slice(0,200)).filter(Boolean);
-  if(!L.length){$("#tdMsg").textContent="やりたいことを書いてください";$("#tdIn").focus();return}
+  if(!L.length){$("#tdMsg").textContent=TK[tdK].n+"を書いてください";$("#tdIn").focus();return}
   const add=[];L.forEach(t=>{if(todos.some(x=>x.t===t))return;const x=tdNew(t,tdClass(t));todos.push(x);add.push(x)});tdFil="";
   if(saveTd()){$("#tdIn").value="";$("#tdMsg").textContent=!add.length?"もうリストに入っています":add.length===1?`「${TG[add[0].g][0]}」に入れました`:`${add.length}件を追加して分類しました`}renderTd()});
 $("#tdFl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tdFil=b.dataset.g===""?"":+b.dataset.g;const l=$("#tdFl").scrollLeft;renderTd();$("#tdFl").scrollLeft=l});
 $("#tdL").addEventListener("click",e=>{const li=e.target.closest("li");if(!li)return;const x=todos.find(z=>z.id===li.dataset.id);if(!x)return;if(e.target.closest(".tdc")){x.done=!x.done;saveTd();renderTd()}else if(e.target.closest(".tdo"))tdOpen(x.id)});
 const tdCur=()=>todos.find(x=>x.id===tdId);
-function tdOpen(id){tdId=id;const x=tdCur();$("#tdT").value=x.t;$("#tdCI").value="";$("#tdR").textContent="削除";$("#td").hidden=false;document.body.style.overflow="hidden";tdSheet();$(".tds").scrollTop=0;$("#tdX").focus({preventScroll:true})}
+function tdOpen(id){tdId=id;const x=tdCur();$("#tdT").value=x.t;$("#tdWL").innerHTML=[...new Set(todos.map(z=>z.w).filter(Boolean))].map(w=>`<option value="${esc(w)}"></option>`).join("");$("#tdCI").value="";$("#tdR").textContent="削除";$("#td").hidden=false;document.body.style.overflow="hidden";tdSheet();$(".tds").scrollTop=0;$("#tdX").focus({preventScroll:true})}
 function tdClose(){if($("#td").hidden)return;const x=tdCur(),v=$("#tdCI").value.trim();if(x&&v){x.c.push({t:v,d:false});saveTd()}
   const id=tdId;tdId=null;$("#td").hidden=true;document.body.style.overflow="";renderTd();const b=[...document.querySelectorAll(document.body.dataset.view==="top"?"#t5L li":"#tdL li")].find(l=>l.dataset.id===id);if(b)b.querySelector(".tdo").focus({preventScroll:true})}
 function tdSheet(){const x=tdCur();if(!x)return;
   $("#tdG").innerHTML=`<option value="">自動で分類（${TG[x.man?tdClass(x.t,x.id):x.g][0]}）</option>`+TG.map((g,i)=>`<option value="${i}">${g[0]}</option>`).join("");$("#tdG").value=x.man?String(x.g):"";
-  $("#tdCI").placeholder=TG[x.g][2];$("#tdDu").value=x.due||"";$("#tdDx").hidden=!x.due;
-  const full=!x.top&&tdTops().length>=5;$("#tdTo").disabled=full;$("#tdTo").setAttribute("aria-pressed",!!x.top);$("#tdTo").textContent=x.top?"★ 人生の5つに入っています（押すと外す）":full?"人生の5つはいっぱいです":"☆ 人生の5つに入れる";$("#tdD").textContent=x.done?"達成を取り消す":"達成した！";
+  $("#tdW").value=x.w||"";$("#tdCI").placeholder=TG[x.g][2];$("#tdDu").value=x.due||"";$("#tdDx").hidden=!x.due;
+  const full=!x.top&&tdTops().length>=5;$("#tdTo").disabled=full;$("#tdTo").setAttribute("aria-pressed",!!x.top);$("#tdTo").textContent=x.top?"★ 人生の5つに入っています（押すと外す）":full?"人生の5つはいっぱいです":"☆ 人生の5つに入れる";$("#tdD").textContent=x.done?TK[tdK].undo:TK[tdK].done;
   $("#tdN").textContent=x.c.length?`${x.c.filter(c=>c.d).length}/${x.c.length}`:"";
   $("#tdCL").innerHTML=x.c.map((c,i)=>`<li data-i="${i}" class="${c.d?"dn":""}"><label class="ck"><input type="checkbox" ${c.d?"checked":""} aria-label="そろった：${esc(c.t)}"></label><input value="${esc(c.t)}" maxlength="200" aria-label="条件${i+1}"><button type="button" class="rm" aria-label="この条件を消す：${esc(c.t)}">×</button></li>`).join("")}
 $("#tdCF").addEventListener("submit",e=>{e.preventDefault();const x=tdCur(),v=$("#tdCI").value.trim();if(!x||!v)return;x.c.push({t:v,d:false});$("#tdCI").value="";saveTd();tdSheet();$("#tdCI").focus()});
 $("#tdCL").addEventListener("change",e=>{const x=tdCur(),li=e.target.closest("li");if(!x||!li)return;const c=x.c[+li.dataset.i];if(!c)return;
   if(e.target.type==="checkbox"){c.d=e.target.checked;li.classList.toggle("dn",c.d);$("#tdN").textContent=`${x.c.filter(z=>z.d).length}/${x.c.length}`}else{const v=e.target.value.trim();if(v)c.t=v;else e.target.value=c.t}saveTd()});
 $("#tdCL").addEventListener("click",e=>{const b=e.target.closest(".rm"),x=tdCur();if(!b||!x)return;x.c.splice(+b.closest("li").dataset.i,1);saveTd();tdSheet()});
-$("#tdT").addEventListener("change",e=>{const x=tdCur();if(!x)return;const v=e.target.value.replace(/\s*\n\s*/g," ").trim();if(v){x.t=v;if(!x.man)x.g=tdClass(v,x.id)}e.target.value=x.t;saveTd();tdSheet()});
+$("#tdT").addEventListener("change",e=>{const x=tdCur();if(!x)return;const v=e.target.value.replace(/\s*\n\s*/g," ").trim();if(v){x.t=v;if(!x.man)x.g=tdClass(v,x.id);if(tdK==="give"&&!x.w)x.w=tdWho(v)}e.target.value=x.t;saveTd();tdSheet()});
+$("#tdW").addEventListener("change",e=>{const x=tdCur();if(!x)return;e.target.value=x.w=e.target.value.trim();saveTd()});
 $("#tdG").addEventListener("change",e=>{const x=tdCur();if(!x)return;x.man=e.target.value!=="";x.g=x.man?+e.target.value:tdClass(x.t,x.id);saveTd();tdSheet()});
 $("#tdDu").addEventListener("change",e=>{const x=tdCur();if(!x)return;if(e.target.value)x.due=e.target.value;else delete x.due;saveTd();$("#tdDx").hidden=!x.due});
 $("#tdDx").addEventListener("click",()=>{const x=tdCur();if(!x)return;delete x.due;saveTd();tdSheet()});
@@ -1317,9 +1349,10 @@ $("#tdD").addEventListener("click",()=>{const x=tdCur();if(!x)return;x.done=!x.d
 $("#tdR").addEventListener("click",e=>{if(e.target.textContent==="削除"){e.target.textContent="もう一度押すと削除";return}$("#tdCI").value="";todos=todos.filter(x=>x.id!==tdId);saveTd();tdClose()});
 $("#tdX").addEventListener("click",tdClose);$("#td").addEventListener("click",e=>{if(e.target===$("#td"))tdClose()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.isComposing){tdClose();tpClose()}});addEventListener("hashchange",()=>{tdClose();tpClose()});
-const tdText=()=>["【やりたいことリスト】",...todos.flatMap(x=>[`■[${x.done?"x":" "}] ${TG[x.g][0]}｜${x.t}`,...(x.due?["　期限: "+x.due]:[]),...(x.top?["　人生の5つ: "+(tdTops().indexOf(x)+1)]:[]),...x.c.map(c=>`・[${c.d?"x":" "}] ${c.t}`)])].join("\n");
+const tdText=()=>[`【${TK[tdK].n}リスト】`,...todos.flatMap(x=>[`■[${x.done?"x":" "}] ${TG[x.g][0]}｜${x.t}`,...(x.w?["　だれに: "+x.w]:[]),...(x.due?["　期限: "+x.due]:[]),...(x.top?["　人生の5つ: "+(tdTops().indexOf(x)+1)]:[]),...x.c.map(c=>`・[${c.d?"x":" "}] ${c.t}`)])].join("\n");
 function tdImport(b){let x=null,n=0;const tp=[];b.split("\n").forEach(l=>{let m=l.match(/^\s*■\[(.?)\]\s*([^｜]*)｜(.+)$/);
     if(m){const t=m[3].trim(),g=TG.findIndex(z=>z[0]===m[2].trim());x=todos.find(z=>z.t===t);if(!x){const a=tdClass(t);x=tdNew(t,g<0?a:g);x.man=g>=0&&g!==a;todos.push(x)}if(m[1]==="x")x.done=true;n++;return}
+    m=l.match(/^\s*だれに\s*[:：]\s*(.+)$/);if(m&&x&&tdK==="give"){x.w=m[1].trim().slice(0,40);return}
     m=l.match(/^\s*期限\s*[:：]\s*(\d{4}-\d\d-\d\d)\s*$/);if(m&&x){if(!x.due)x.due=m[1];return}
     m=l.match(/^\s*人生の5つ\s*[:：]\s*(\d)/);if(m&&x){if(!x.top)tp.push([+m[1],x]);return}
     m=l.match(/^\s*・\[(.?)\]\s*(.+)$/);if(m&&x){const t=m[2].trim(),c=x.c.find(z=>z.t===t);if(!c)x.c.push({t,d:m[1]==="x"});else if(m[1]==="x")c.d=true}});
@@ -1329,7 +1362,7 @@ const ro3=new ResizeObserver(()=>drawWorld());ro3.observe(ws);
 Promise.all([...FILES.map(([k])=>getJSON("data/"+k+".json").then(a=>a.map(c=>Object.assign(c,{r:k})))),getJSON("data/japan.json").then(a=>a.map(c=>Object.assign(c,{r:"jp",jp:true})))]).then(all=>{
   C=all.flat();
   setMode(mode,true);
-  const h=location.hash.slice(1),lt=h?"":localStorage.getItem("cg-tab");if(h==="todo")showTodo();else if(h==="top5"||lt==="list"||lt==="top")showTop();else if(!(h&&pick(h)))goHome();
+  const h=location.hash.slice(1),lt=h?"":localStorage.getItem("cg-tab");if(h==="todo")showTodo();else if(h==="give"||lt==="give")showGive();else if(h==="top5"||lt==="list"||lt==="top")showTop();else if(!(h&&pick(h)))goHome();
 }).catch(()=>{$("#chips").innerHTML='<p class="empty">データを読み込めませんでした。ページを再読み込みしてください。</p>'});
 
 window.addEventListener("load",()=>{
